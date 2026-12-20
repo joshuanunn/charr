@@ -58,13 +58,13 @@ cleanup() {
   trap - SIGINT SIGTERM ERR EXIT
   if [[ $keep_asm -eq 0 ]]; then
     for f in "${assembly_files[@]}"; do
-      [[ -f $f ]] && rm -f "$f";
+      rm -f "$f"
     done
   fi
 
   if [[ $keep_obj -eq 0 ]]; then
     for f in "${object_files[@]}"; do
-      [[ -f $f ]] && rm -f "$f";
+      rm -f "$f"
     done
   fi
 }
