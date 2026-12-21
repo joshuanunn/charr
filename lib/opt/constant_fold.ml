@@ -1,7 +1,7 @@
 (** Constant folding pass *)
 
 let fold_unop (op : Ir.unary_operator) (c : Ctype.const) : Ctype.const option =
-  let n = Ctype.const_to_int64 c in
+  let n = Ctype.const_integer_to_int64 c in
   match op with
   | Negate -> Some (Ctype.const_of_int64 (Ctype.const_type c) (Int64.neg n))
   | BwNot -> Some (Ctype.const_of_int64 (Ctype.const_type c) (Int64.lognot n))
@@ -12,7 +12,9 @@ let fold_unop (op : Ir.unary_operator) (c : Ctype.const) : Ctype.const option =
 
 let fold_binop (op : Ir.binary_operator) (c1 : Ctype.const) (c2 : Ctype.const) :
     Ctype.const option =
-  let n1, n2 = (Ctype.const_to_int64 c1, Ctype.const_to_int64 c2) in
+  let n1, n2 =
+    (Ctype.const_integer_to_int64 c1, Ctype.const_integer_to_int64 c2)
+  in
   match op with
   | BwLeftShift ->
       Some
@@ -21,7 +23,8 @@ let fold_binop (op : Ir.binary_operator) (c1 : Ctype.const) (c2 : Ctype.const) :
   | BwRightShift ->
       let c1_typ = Ctype.const_type c1 in
       let result =
-        if Ctype.is_signed c1_typ then Int64.shift_right n1 (Int64.to_int n2)
+        if Ctype.is_integer_signed c1_typ then
+          Int64.shift_right n1 (Int64.to_int n2)
         else Int64.shift_right_logical n1 (Int64.to_int n2)
       in
       Some (Ctype.const_of_int64 c1_typ result)
@@ -72,7 +75,7 @@ let apply (i : Ir.instruction) (te : Analysis.Tenv.t) : Ir.instruction option =
       | Some v -> Some (Copy { src = Constant v; dst })
       | None -> Some i)
   | JumpIfZero { condition = Constant c; target } ->
-      if Ctype.is_zero c then Some (Jump { target }) else None
+      if Ctype.is_integer_zero c then Some (Jump { target }) else None
   | JumpIfNotZero { condition = Constant c; target } ->
-      if Ctype.is_zero c then None else Some (Jump { target })
+      if Ctype.is_integer_zero c then None else Some (Jump { target })
   | ins -> Some ins

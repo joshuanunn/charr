@@ -5,7 +5,7 @@ let should_copy_propagate src dst te =
   let src_typ = Ir.get_value_type src te in
   let dst_typ = Ir.get_value_type dst te in
   Ctype.equal src_typ dst_typ
-  || Ctype.is_signed src_typ = Ctype.is_signed dst_typ
+  || Ctype.is_integer_signed src_typ = Ctype.is_integer_signed dst_typ
 
 let get_block_copies (n : Cfg.node) (te : Analysis.Tenv.t) : Cfg.CopySet.t =
   match n with

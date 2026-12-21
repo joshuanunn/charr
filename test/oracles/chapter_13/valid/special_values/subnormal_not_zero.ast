@@ -1,0 +1,98 @@
+(Ast.Program
+   [(Ast.FunDecl
+       { Ast.name = (Ast.Identifier "non_zero");
+         params = [(Ast.Identifier "d")];
+         body =
+         (Some (Ast.Block
+                  [(Ast.S
+                      (Ast.Return
+                         { Ast.e =
+                           Ast.Unary {op = Ast.Not;
+                             exp =
+                             { Ast.e = (Ast.Var (Ast.Identifier "d"));
+                               typ = None }};
+                           typ = None }))
+                    ]));
+         fun_type = Ctype.FunType {params = [Ctype.Double]; ret = Ctype.Int};
+         storage = None });
+     (Ast.FunDecl
+        { Ast.name = (Ast.Identifier "multiply_by_large_num");
+          params = [(Ast.Identifier "d")];
+          body =
+          (Some (Ast.Block
+                   [(Ast.S
+                       (Ast.Return
+                          { Ast.e =
+                            Ast.Binary {op = Ast.Multiply;
+                              left =
+                              { Ast.e = (Ast.Var (Ast.Identifier "d"));
+                                typ = None };
+                              right =
+                              { Ast.e =
+                                (Ast.Constant (Ctype.ConstDouble 2e+20));
+                                typ = None }};
+                            typ = None }))
+                     ]));
+          fun_type =
+          Ctype.FunType {params = [Ctype.Double]; ret = Ctype.Double};
+          storage = None });
+     (Ast.FunDecl
+        { Ast.name = (Ast.Identifier "main"); params = [];
+          body =
+          (Some (Ast.Block
+                   [(Ast.D
+                       (Ast.VarDecl
+                          { Ast.name = (Ast.Identifier "subnormal");
+                            init =
+                            (Some { Ast.e =
+                                    (Ast.Constant
+                                       (Ctype.ConstDouble 2.49997216796e-320));
+                                    typ = None });
+                            var_type = Ctype.Double; storage = None }));
+                     (Ast.S
+                        Ast.If {
+                          cond_exp =
+                          { Ast.e =
+                            Ast.Binary {op = Ast.NotEqual;
+                              left =
+                              { Ast.e =
+                                Ast.FunctionCall {
+                                  name =
+                                  (Ast.Identifier "multiply_by_large_num");
+                                  args =
+                                  [{ Ast.e =
+                                     (Ast.Var (Ast.Identifier "subnormal"));
+                                     typ = None }
+                                    ]};
+                                typ = None };
+                              right =
+                              { Ast.e =
+                                (Ast.Constant
+                                   (Ctype.ConstDouble 4.99994433591e-300));
+                                typ = None }};
+                            typ = None };
+                          then_smt =
+                          (Ast.Compound
+                             (Ast.Block
+                                [(Ast.S
+                                    (Ast.Return
+                                       { Ast.e =
+                                         (Ast.Constant (Ctype.ConstInt 2l));
+                                         typ = None }))
+                                  ]));
+                          else_smt = None});
+                     (Ast.S
+                        (Ast.Return
+                           { Ast.e =
+                             Ast.FunctionCall {
+                               name = (Ast.Identifier "non_zero");
+                               args =
+                               [{ Ast.e =
+                                  (Ast.Var (Ast.Identifier "subnormal"));
+                                  typ = None }
+                                 ]};
+                             typ = None }))
+                     ]));
+          fun_type = Ctype.FunType {params = []; ret = Ctype.Int};
+          storage = None })
+     ])

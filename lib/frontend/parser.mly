@@ -91,6 +91,7 @@ let mk_int_const i = Ast.unsuffixed_int_const i
 let mk_uint_const i = Ast.unsuffixed_uint_const i
 let mk_long_const i = Ast.suffixed_long_const i
 let mk_ulong_const i = Ast.suffixed_ulong_const i
+let mk_double_const f = Ast.untyped_expr (Ast.Constant (Ctype.ConstDouble f))
 %}
 
 %token <string> IDENTIFIER
@@ -198,6 +199,7 @@ type_specifier:
   | KW_LONG { Ast.TSLong }
   | KW_SIGNED { Ast.TSSigned }
   | KW_UNSIGNED { Ast.TSUnsigned }
+  | KW_DOUBLE { Ast.TSDouble }
   ;
 
 specifier:
@@ -424,4 +426,5 @@ constant:
   | LITERAL_LONG { mk_long_const $1 }
   | LITERAL_UINT { mk_uint_const $1 }
   | LITERAL_ULONG { mk_ulong_const $1 }
+  | LITERAL_DOUBLE { mk_double_const $1 }
   ;

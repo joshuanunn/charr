@@ -6,6 +6,7 @@ let type_str (t : Charr.Ctype.t) =
     | Charr.Ctype.Long -> "long"
     | Charr.Ctype.UInt -> "unsigned int"
     | Charr.Ctype.ULong -> "unsigned long"
+    | Charr.Ctype.Double -> "double"
     | Charr.Ctype.FunType { params; ret } ->
         "(" ^ String.concat ", " (List.map go params) ^ ") -> " ^ go ret
   in
@@ -14,7 +15,7 @@ let type_str (t : Charr.Ctype.t) =
 let type_str_opt = function None -> None | Some t -> Some (type_str t)
 
 let const_str (c : Charr.Ctype.const) =
-  let v = Charr.Ctype.const_to_int64 c in
+  let v = Charr.Ctype.const_integer_to_int64 c in
   match c with
   | Charr.Ctype.ConstInt _ -> Int64.to_string v
   | Charr.Ctype.ConstLong _ -> Int64.to_string v ^ "L"

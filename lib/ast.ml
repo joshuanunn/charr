@@ -1,5 +1,7 @@
 type storage_class = Static | Extern [@@deriving show]
-type type_specifier = TSInt | TSLong | TSSigned | TSUnsigned [@@deriving show]
+
+type type_specifier = TSInt | TSLong | TSSigned | TSUnsigned | TSDouble
+[@@deriving show]
 
 type specifier = SpecType of type_specifier | SpecStorage of storage_class
 [@@deriving show]
@@ -118,28 +120,43 @@ let get_type e =
   | None -> failwith "Internal error: expression not typed"
 
 let extract_type types =
-  let width =
-    match
-      List.filter (function TSInt | TSLong -> true | _ -> false) types
-    with
-    | [] | [ TSInt ] -> Ctype.Int
-    | [ TSLong; TSInt ] | [ TSInt; TSLong ] | [ TSLong ] -> Ctype.Long
-    | _ -> failwith "Invalid type specifier: multiple type keywords"
-  in
-  let is_signed =
-    match
-      List.filter (function TSSigned | TSUnsigned -> true | _ -> false) types
-    with
-    | [] | [ TSSigned ] -> true
-    | [ TSUnsigned ] -> false
-    | _ -> failwith "Invalid type specifier: conflicting signed/unsigned"
-  in
-  match (width, is_signed) with
-  | Ctype.Int, true -> Ctype.Int
-  | Ctype.Int, false -> Ctype.UInt
-  | Ctype.Long, true -> Ctype.Long
-  | Ctype.Long, false -> Ctype.ULong
-  | _ -> failwith "internal error: not able to determine type width"
+  if List.mem TSDouble types then begin
+    match types with
+    | [ TSDouble ] -> Ctype.Double
+    | _ ->
+        failwith
+          "Invalid type specifier: can't combine 'double' with other type \
+           specifiers"
+  end
+  else begin
+    let width =
+      match
+        List.filter
+          (function TSInt | TSLong | TSDouble -> true | _ -> false)
+          types
+      with
+      | [] | [ TSInt ] -> Ctype.Int
+      | [ TSLong; TSInt ] | [ TSInt; TSLong ] | [ TSLong ] -> Ctype.Long
+      | [ TSDouble ] -> Ctype.Double
+      | _ -> failwith "Invalid type specifier: multiple type keywords"
+    in
+    let is_signed =
+      match
+        List.filter
+          (function TSSigned | TSUnsigned -> true | _ -> false)
+          types
+      with
+      | [] | [ TSSigned ] -> true
+      | [ TSUnsigned ] -> false
+      | _ -> failwith "Invalid type specifier: conflicting signed/unsigned"
+    in
+    match (width, is_signed) with
+    | Ctype.Int, true -> Ctype.Int
+    | Ctype.Int, false -> Ctype.UInt
+    | Ctype.Long, true -> Ctype.Long
+    | Ctype.Long, false -> Ctype.ULong
+    | _ -> failwith "internal error: not able to determine type width"
+  end
 
 let extract_specifiers (sl : specifier list) : decl_specs =
   let types, storages =
@@ -176,7 +193,7 @@ let suffixed_ulong_const (i : int64) : expr =
 
 let literal_to_int64 l =
   match l.e with
-  | Constant c -> Ctype.const_to_int64 c
+  | Constant c -> Ctype.const_integer_to_int64 c
   | _ -> failwith "Expected constant"
 
 let identifier_name = function

@@ -1,0 +1,25 @@
+(Ast.Program
+   [(Ast.FunDecl
+       { Ast.name = (Ast.Identifier "fun"); params = [(Ast.Identifier "x")];
+         body = None;
+         fun_type =
+         Ctype.FunType {params = [Ctype.Double]; ret = Ctype.Double};
+         storage = None });
+     (Ast.FunDecl
+        { Ast.name = (Ast.Identifier "main"); params = [];
+          body =
+          (Some (Ast.Block
+                   [(Ast.S
+                       (Ast.Return
+                          { Ast.e =
+                            Ast.FunctionCall {name = (Ast.Identifier "fun");
+                              args =
+                              [{ Ast.e =
+                                 (Ast.Constant (Ctype.ConstDouble 1.));
+                                 typ = None }
+                                ]};
+                            typ = None }))
+                     ]));
+          fun_type = Ctype.FunType {params = []; ret = Ctype.Int};
+          storage = None })
+     ])

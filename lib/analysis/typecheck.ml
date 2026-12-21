@@ -1,9 +1,11 @@
 (* Rules defined in "usual arithmetic conversions" from the C standard *)
 let get_common_type t1 t2 =
   if Ctype.equal t1 t2 then t1
+  else if Ctype.equal t1 Ctype.Double || Ctype.equal t2 Ctype.Double then
+    Ctype.Double
   else
-    match Ctype.compare_size t1 t2 with
-    | 0 -> if Ctype.is_signed t1 then t2 else t1
+    match Ctype.compare_integer_size t1 t2 with
+    | 0 -> if Ctype.is_integer_signed t1 then t2 else t1
     | n when n > 0 -> t1
     | _ -> t2
 
@@ -26,7 +28,8 @@ let rec type_fscope_var_decl (v : Ast.var_decl) (te : Tenv.t) : Ast.var_decl =
         | ConstInt i -> Tenv.Initial (Ctype.IntInit i)
         | ConstLong l -> Tenv.Initial (Ctype.LongInit l)
         | ConstUInt i -> Tenv.Initial (Ctype.UIntInit i)
-        | ConstULong l -> Tenv.Initial (Ctype.ULongInit l))
+        | ConstULong l -> Tenv.Initial (Ctype.ULongInit l)
+        | ConstDouble f -> Tenv.Initial (Ctype.DoubleInit f))
     | None -> (
         match storage with
         | Some Extern -> Tenv.NoInitialiser
@@ -113,6 +116,7 @@ and type_local_var_decl (v : Ast.var_decl) (te : Tenv.t) : Ast.var_decl =
             | Ctype.Long -> Tenv.Initial (Ctype.LongInit 0L)
             | Ctype.UInt -> Tenv.Initial (Ctype.UIntInit 0l)
             | Ctype.ULong -> Tenv.Initial (Ctype.ULongInit 0L)
+            | Ctype.Double -> Tenv.Initial (Ctype.DoubleInit 0.0)
             | Ctype.FunType _ ->
                 failwith "internal error: variable with function type")
         | Some { e = Ast.Constant c; _ } -> (
@@ -120,7 +124,8 @@ and type_local_var_decl (v : Ast.var_decl) (te : Tenv.t) : Ast.var_decl =
             | ConstInt i -> Tenv.Initial (Ctype.IntInit i)
             | ConstLong l -> Tenv.Initial (Ctype.LongInit l)
             | ConstUInt i -> Tenv.Initial (Ctype.UIntInit i)
-            | ConstULong l -> Tenv.Initial (Ctype.ULongInit l))
+            | ConstULong l -> Tenv.Initial (Ctype.ULongInit l)
+            | ConstDouble f -> Tenv.Initial (Ctype.DoubleInit f))
         | Some _ -> failwith "non-constant initialiser on local static variable"
       in
       Tenv.add te v.name
@@ -194,7 +199,8 @@ and type_expr (e : Ast.expr) (te : Tenv.t) : Ast.expr =
       | Ctype.ConstInt _ -> Ast.set_type e Ctype.Int
       | Ctype.ConstLong _ -> Ast.set_type e Ctype.Long
       | Ctype.ConstUInt _ -> Ast.set_type e Ctype.UInt
-      | Ctype.ConstULong _ -> Ast.set_type e Ctype.ULong)
+      | Ctype.ConstULong _ -> Ast.set_type e Ctype.ULong
+      | Ctype.ConstDouble _ -> Ast.set_type e Ctype.Double)
   | Var v -> (
       match Tenv.find te v with
       | Some { c_type = Ctype.FunType _; _ } ->
@@ -210,6 +216,10 @@ and type_expr (e : Ast.expr) (te : Tenv.t) : Ast.expr =
       let unary_exp = Ast.Unary { op; exp = typed_inner } in
       match op with
       | Not -> Ast.typed_expr unary_exp Ctype.Int
+      | BwNot ->
+          if Ctype.equal (Ast.get_type typed_inner) Ctype.Double then
+            failwith "can't take the bitwise complement of a double"
+          else Ast.typed_expr unary_exp (Ast.get_type typed_inner)
       | _ -> Ast.typed_expr unary_exp (Ast.get_type typed_inner))
   | Binary { op; left; right } -> (
       let typed_left = type_expr left te in
@@ -220,8 +230,12 @@ and type_expr (e : Ast.expr) (te : Tenv.t) : Ast.expr =
       match op with
       | And | Or -> binary typed_left typed_right Ctype.Int
       | BwLeftShift | BwRightShift ->
-          (* shifts retain left's type *)
-          binary typed_left typed_right (Ast.get_type typed_left)
+          let l_type = Ast.get_type typed_left in
+          let r_type = Ast.get_type typed_right in
+          if Ctype.equal l_type Ctype.Double || Ctype.equal r_type Ctype.Double
+          then failwith "bitshift operands must be integers"
+          else
+            binary typed_left typed_right l_type (* shifts retain left's type *)
       | _ ->
           let common_type =
             get_common_type (Ast.get_type typed_left) (Ast.get_type typed_right)
@@ -230,9 +244,12 @@ and type_expr (e : Ast.expr) (te : Tenv.t) : Ast.expr =
           let converted_right = convert_to typed_right common_type in
           let result =
             match op with
-            | Add | Subtract | Multiply | Divide | Remainder | BwAnd | BwXor
-            | BwOr ->
-                common_type
+            | Add | Subtract | Multiply | Divide -> common_type
+            | Remainder | BwAnd | BwXor | BwOr ->
+                if Ctype.equal common_type Ctype.Double then
+                  failwith
+                    "bitwise and remainder operators require integer operands"
+                else common_type
             | Equal | NotEqual | LessOrEqual | GreaterOrEqual | LessThan
             | GreaterThan ->
                 Ctype.Int (* comparisons *)
@@ -332,11 +349,14 @@ and type_stmt (s : Ast.stmt) (ret : Ctype.t) (swt : Ctype.t option)
       let cond' = type_expr cond te in
       (match Ast.get_type cond' with
       | Ctype.Int | Ctype.Long | Ctype.UInt | Ctype.ULong -> ()
+      | Ctype.Double -> failwith "switch condition must have integer type"
       | Ctype.FunType _ ->
           failwith "internal error: switch condition resolved to function type");
       let switch_type = Some (Ast.get_type cond') in
       let body' = type_stmt body ret switch_type te in
       Ast.Switch { cond = cond'; body = body'; id }
+  | Case { value = { e = Constant (Ctype.ConstDouble _); _ }; _ } ->
+      failwith "case label must be a constant integer expression"
   | Case { value = { e = Constant c; _ }; body; id } ->
       (* convert case values to the switch's controlling type *)
       let t =
