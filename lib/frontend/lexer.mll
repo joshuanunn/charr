@@ -36,9 +36,9 @@ let convert_ulong s =
   convert_unsigned (String.sub s 0 (String.length s - 2))
 
 let convert_double s =
-  let f = float_of_string s in
-  if Float.is_finite f then f
-  else raise (Lexing_error ("floating-point constant " ^ s ^ " out of range"))
+  match float_of_string_opt s with
+  | Some f -> f
+  | None -> raise (Lexing_error ("malformed floating-point constant " ^ s))
 }
 
 let whitespace = [' ' '\t' '\r']+
