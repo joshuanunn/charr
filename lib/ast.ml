@@ -120,7 +120,8 @@ let get_type e =
   | None -> failwith "Internal error: expression not typed"
 
 let extract_type types =
-  if List.mem TSDouble types then begin
+  if types = [] then failwith "Invalid declaration: missing type specifier"
+  else if List.mem TSDouble types then begin
     match types with
     | [ TSDouble ] -> Ctype.Double
     | _ ->
