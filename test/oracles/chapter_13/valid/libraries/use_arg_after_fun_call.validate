@@ -1,0 +1,95 @@
+(Ast.Program
+   [(Ast.FunDecl
+       { Ast.name = (Ast.Identifier "fun");
+         params = [(Ast.Identifier "x.0")];
+         body =
+         (Some (Ast.Block
+                  [(Ast.S
+                      Ast.If {
+                        cond_exp =
+                        { Ast.e =
+                          Ast.Binary {op = Ast.GreaterThan;
+                            left =
+                            { Ast.e = (Ast.Var (Ast.Identifier "x.0"));
+                              typ = (Some Ctype.Double) };
+                            right =
+                            { Ast.e =
+                              Ast.Cast {target_type = Ctype.Double;
+                                exp =
+                                { Ast.e = (Ast.Constant (Ctype.ConstInt 2l));
+                                  typ = (Some Ctype.Int) }};
+                              typ = (Some Ctype.Double) }};
+                          typ = (Some Ctype.Int) };
+                        then_smt =
+                        (Ast.Return
+                           { Ast.e = (Ast.Var (Ast.Identifier "x.0"));
+                             typ = (Some Ctype.Double) });
+                        else_smt =
+                        (Some (Ast.Compound
+                                 (Ast.Block
+                                    [(Ast.D
+                                        (Ast.VarDecl
+                                           { Ast.name =
+                                             (Ast.Identifier "ret.1");
+                                             init =
+                                             (Some { Ast.e =
+                                                     Ast.FunctionCall {
+                                                       name =
+                                                       (Ast.Identifier "fun");
+                                                       args =
+                                                       [{ Ast.e =
+                                                          Ast.Binary {
+                                                            op = Ast.Add;
+                                                            left =
+                                                            { Ast.e =
+                                                              (Ast.Var
+                                                                 (Ast.Identifier
+                                                                    "x.0"));
+                                                              typ =
+                                                              (Some Ctype.Double)
+                                                              };
+                                                            right =
+                                                            { Ast.e =
+                                                              Ast.Cast {
+                                                                target_type =
+                                                                Ctype.Double;
+                                                                exp =
+                                                                { Ast.e =
+                                                                  (Ast.Constant
+                                                                    (Ctype.ConstInt
+                                                                    2l));
+                                                                  typ =
+                                                                  (Some Ctype.Int)
+                                                                  }};
+                                                              typ =
+                                                              (Some Ctype.Double)
+                                                              }};
+                                                          typ =
+                                                          (Some Ctype.Double)
+                                                          }
+                                                         ]};
+                                                     typ =
+                                                     (Some Ctype.Double) });
+                                             var_type = Ctype.Double;
+                                             storage = None }));
+                                      (Ast.S
+                                         (Ast.Return
+                                            { Ast.e =
+                                              Ast.Binary {op = Ast.Add;
+                                                left =
+                                                { Ast.e =
+                                                  (Ast.Var
+                                                     (Ast.Identifier "ret.1"));
+                                                  typ = (Some Ctype.Double) };
+                                                right =
+                                                { Ast.e =
+                                                  (Ast.Var
+                                                     (Ast.Identifier "x.0"));
+                                                  typ = (Some Ctype.Double) }};
+                                              typ = (Some Ctype.Double) }))
+                                      ])))})
+                    ]));
+         fun_type =
+         Ctype.FunType {params = [Ctype.Double]; ret = Ctype.Double};
+         storage = None })
+     ])
