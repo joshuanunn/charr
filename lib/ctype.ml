@@ -119,6 +119,10 @@ let const_type = function
 
 let is_integer_zero c = const_integer_to_int64 c = 0L
 
+let is_zero = function
+  | ConstDouble f -> f = 0.0
+  | c -> const_integer_to_int64 c = 0L
+
 let integer_size_bytes = function
   | Int -> 4
   | UInt -> 4
@@ -130,6 +134,8 @@ let integer_size_bytes = function
 let compare_integer_size t1 t2 =
   Int.compare (integer_size_bytes t1) (integer_size_bytes t2)
 
+let integer_bit_width t = Int64.of_int (integer_size_bytes t * 8)
+
 let is_integer_signed = function
   | Int -> true
   | UInt -> false
@@ -137,3 +143,17 @@ let is_integer_signed = function
   | ULong -> false
   | Double -> failwith "internal error: double type has no sign"
   | FunType _ -> failwith "internal error: function type has no sign"
+
+let compare_integer_const c1 c2 =
+  match (c1, c2) with
+  | ConstInt a, ConstInt b -> Int32.compare a b
+  | ConstUInt a, ConstUInt b -> Int32.unsigned_compare a b
+  | ConstLong a, ConstLong b -> Int64.compare a b
+  | ConstULong a, ConstULong b -> Int64.unsigned_compare a b
+  | _ -> failwith "internal error: integer types must match for comparison"
+
+let compare_const a b =
+  match (a, b) with
+  | ConstDouble x, ConstDouble y ->
+      Int64.compare (Int64.bits_of_float x) (Int64.bits_of_float y)
+  | _ -> Stdlib.compare a b

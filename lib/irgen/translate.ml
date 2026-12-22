@@ -50,6 +50,25 @@ let convert_binop (u : Ast.binop) : Ir.binary_operator =
   | GreaterThan -> GreaterThan
   | _ -> failwith "cannot compile AST binary operator to IR binary"
 
+let cast_instruction (src_t : Ctype.t) (dst_t : Ctype.t) src dst :
+    Ir.instruction =
+  match (src_t, dst_t) with
+  | (Ctype.Int | Ctype.Long), Ctype.Double -> Ir.IntToDouble { src; dst }
+  | (Ctype.UInt | Ctype.ULong), Ctype.Double -> Ir.UIntToDouble { src; dst }
+  | Ctype.Double, (Ctype.Int | Ctype.Long) -> Ir.DoubleToInt { src; dst }
+  | Ctype.Double, (Ctype.UInt | Ctype.ULong) -> Ir.DoubleToUInt { src; dst }
+  | ( (Ctype.Int | Ctype.Long | Ctype.UInt | Ctype.ULong),
+      (Ctype.Int | Ctype.Long | Ctype.UInt | Ctype.ULong) ) ->
+      let size_cmp = Ctype.compare_integer_size dst_t src_t in
+      if size_cmp = 0 then Ir.Copy { src; dst }
+      else if size_cmp < 0 then Ir.Truncate { src; dst }
+      else if Ctype.is_integer_signed src_t then Ir.SignExtend { src; dst }
+      else Ir.ZeroExtend { src; dst }
+  | Ctype.Double, Ctype.Double ->
+      failwith "internal error: no-op cast in cast_instruction"
+  | Ctype.FunType _, _ | _, Ctype.FunType _ ->
+      failwith "internal error: cast involving function type"
+
 (** Collect all [case] and [default] labels inside a statement AST node. *)
 let rec collect_cases (s : Ast.stmt) : (Ast.expr option * string) list =
   match s with
@@ -89,13 +108,8 @@ let rec convert_expr (e : Ast.expr) (ns : Ir.Namespace.t) (te : Analysis.Tenv.t)
         (* no-op: exp is already of target_type *)
       else
         let dst = make_tmp ns te target_type in
-        if Ctype.compare_size target_type inner_type = 0 then
-          (dst, result_instructions @ [ Ir.Copy { src = result; dst } ])
-        else if Ctype.compare_size target_type inner_type < 0 then
-          (dst, result_instructions @ [ Ir.Truncate { src = result; dst } ])
-        else if Ctype.is_signed inner_type then
-          (dst, result_instructions @ [ Ir.SignExtend { src = result; dst } ])
-        else (dst, result_instructions @ [ Ir.ZeroExtend { src = result; dst } ])
+        let cast_ins = cast_instruction inner_type target_type result dst in
+        (dst, result_instructions @ [ cast_ins ])
   | Unary { op : Ast.unop; exp : Ast.expr } -> (
       let src, src_instructions = convert_expr exp ns te in
       match op with
@@ -465,6 +479,7 @@ let convert_symbols (te : Analysis.Tenv.t) : Ir.top_level list =
             | Ctype.Long -> Ctype.LongInit 0L
             | Ctype.UInt -> Ctype.UIntInit 0l
             | Ctype.ULong -> Ctype.ULongInit 0L
+            | Ctype.Double -> Ctype.DoubleInit 0.0
             | Ctype.FunType _ ->
                 failwith "internal error: static variable with function type"
           in

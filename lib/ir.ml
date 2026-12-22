@@ -29,11 +29,24 @@ type binary_operator =
 
 type value = Constant of Ctype.const | Var of string [@@deriving show]
 
+let compare_value a b =
+  match (a, b) with
+  | Constant x, Constant y -> Ctype.compare_const x y
+  | Var x, Var y -> String.compare x y
+  | Constant _, Var _ -> -1
+  | Var _, Constant _ -> 1
+
+let value_equal a b = compare_value a b = 0
+
 type instruction =
   | Return of value
   | SignExtend of { src : value; dst : value }
   | Truncate of { src : value; dst : value }
   | ZeroExtend of { src : value; dst : value }
+  | DoubleToInt of { src : value; dst : value }
+  | DoubleToUInt of { src : value; dst : value }
+  | IntToDouble of { src : value; dst : value }
+  | UIntToDouble of { src : value; dst : value }
   | Unary of { op : unary_operator; src : value; dst : value }
   | Binary of { op : binary_operator; src1 : value; src2 : value; dst : value }
   | Copy of { src : value; dst : value }

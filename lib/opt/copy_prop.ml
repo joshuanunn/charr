@@ -1,11 +1,15 @@
 (** Copy propagation pass *)
 
+let same_signedness a b =
+  match (a, b) with
+  | Ctype.Double, _ | _, Ctype.Double -> false
+  | _ -> Ctype.is_integer_signed a = Ctype.is_integer_signed b
+
 (** Copies only propagate when src/dst same type or signedness. *)
 let should_copy_propagate src dst te =
   let src_typ = Ir.get_value_type src te in
   let dst_typ = Ir.get_value_type dst te in
-  Ctype.equal src_typ dst_typ
-  || Ctype.is_integer_signed src_typ = Ctype.is_integer_signed dst_typ
+  Ctype.equal src_typ dst_typ || same_signedness src_typ dst_typ
 
 let get_block_copies (n : Cfg.node) (te : Analysis.Tenv.t) : Cfg.CopySet.t =
   match n with
@@ -119,9 +123,15 @@ let transfer (cfg : Cfg.graph) (id : Cfg.node_id) initial_reaching_copies
       | Ir.Binary { dst; _ }
       | Ir.SignExtend { dst; _ }
       | Ir.Truncate { dst; _ }
-      | Ir.ZeroExtend { dst; _ } ->
+      | Ir.ZeroExtend { dst; _ }
+      | Ir.DoubleToInt { dst; _ }
+      | Ir.DoubleToUInt { dst; _ }
+      | Ir.IntToDouble { dst; _ }
+      | Ir.UIntToDouble { dst; _ } ->
           current_reaching_copies := kill_copy_dest dst !current_reaching_copies
-      | _ -> ())
+      | Ir.Return _ | Ir.Jump _ | Ir.JumpIfZero _ | Ir.JumpIfNotZero _
+      | Ir.Label _ ->
+          ())
     block_instructions;
 
   (* Finally, update block (end) reaching copies with surviving copies *)
@@ -156,7 +166,8 @@ let rewrite_instruction (instr : Ir.instruction) (copies : Cfg.CopySet.t) :
         Cfg.CopySet.exists
           (function
             | Ir.Copy { src = s; dst = d } ->
-                (s = src && d = dst) || (s = dst && d = src)
+                (Ir.value_equal s src && Ir.value_equal d dst)
+                || (Ir.value_equal s dst && Ir.value_equal d src)
             | _ -> false)
           copies
       in
@@ -191,6 +202,18 @@ let rewrite_instruction (instr : Ir.instruction) (copies : Cfg.CopySet.t) :
   | Ir.ZeroExtend { src; dst } ->
       let new_src = replace_operand src copies in
       Some (Ir.ZeroExtend { src = new_src; dst })
+  | Ir.DoubleToInt { src; dst } ->
+      let new_src = replace_operand src copies in
+      Some (Ir.DoubleToInt { src = new_src; dst })
+  | Ir.DoubleToUInt { src; dst } ->
+      let new_src = replace_operand src copies in
+      Some (Ir.DoubleToUInt { src = new_src; dst })
+  | Ir.IntToDouble { src; dst } ->
+      let new_src = replace_operand src copies in
+      Some (Ir.IntToDouble { src = new_src; dst })
+  | Ir.UIntToDouble { src; dst } ->
+      let new_src = replace_operand src copies in
+      Some (Ir.UIntToDouble { src = new_src; dst })
 
 let rewrite_block (block_id : int) (instrs : Ir.instruction list)
     (instr_info : Cfg.CopySet.t Cfg.InstrMap.t) : Ir.instruction list =
