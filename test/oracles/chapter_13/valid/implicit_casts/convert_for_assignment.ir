@@ -1,0 +1,66 @@
+(Ir.Program
+   [Ir.Function {name = "check_args"; global = true; params = ["l.0"; "d.1"];
+      body =
+      [Ir.Binary {op = Ir.Equal; src1 = (Ir.Var "l.0");
+         src2 = (Ir.Constant (Ctype.ConstLong 2L));
+         dst = (Ir.Var "check_args.tmp.1")};
+        Ir.JumpIfZero {condition = (Ir.Var "check_args.tmp.1");
+          target = "check_args.and.fl.5"};
+        Ir.Binary {op = Ir.Equal; src1 = (Ir.Var "d.1");
+          src2 = (Ir.Constant (Ctype.ConstDouble -6.));
+          dst = (Ir.Var "check_args.tmp.3")};
+        Ir.JumpIfZero {condition = (Ir.Var "check_args.tmp.3");
+          target = "check_args.and.fl.5"};
+        Ir.Copy {src = (Ir.Constant (Ctype.ConstInt 1l));
+          dst = (Ir.Var "check_args.tmp.4")};
+        Ir.Jump {target = "check_args.and.en.6"};
+        (Ir.Label "check_args.and.fl.5");
+        Ir.Copy {src = (Ir.Constant (Ctype.ConstInt 0l));
+          dst = (Ir.Var "check_args.tmp.4")};
+        (Ir.Label "check_args.and.en.6");
+        (Ir.Return (Ir.Var "check_args.tmp.4"))]};
+     Ir.Function {name = "return_double"; global = true; params = [];
+       body =
+       [(Ir.Return (Ir.Constant (Ctype.ConstDouble 1.84467440737e+19)))]};
+     Ir.Function {name = "check_assignment"; global = true;
+       params = ["arg.2"];
+       body =
+       [Ir.DoubleToInt {src = (Ir.Var "arg.2");
+          dst = (Ir.Var "check_assignment.tmp.0")};
+         Ir.Binary {op = Ir.Equal; src1 = (Ir.Var "check_assignment.tmp.0");
+           src2 = (Ir.Constant (Ctype.ConstInt 4l));
+           dst = (Ir.Var "check_assignment.tmp.1")};
+         (Ir.Return (Ir.Var "check_assignment.tmp.1"))]};
+     Ir.Function {name = "main"; global = true; params = [];
+       body =
+       [Ir.FunCall {fun_name = "check_args";
+          args =
+          [(Ir.Constant (Ctype.ConstLong 2L));
+            (Ir.Constant (Ctype.ConstDouble -6.))];
+          dst = (Ir.Var "main.tmp.3")};
+         Ir.Unary {op = Ir.Not; src = (Ir.Var "main.tmp.3");
+           dst = (Ir.Var "main.tmp.4")};
+         Ir.JumpIfZero {condition = (Ir.Var "main.tmp.4");
+           target = "main.if.en.5"};
+         (Ir.Return (Ir.Constant (Ctype.ConstInt 1l)));
+         (Ir.Label "main.if.en.5");
+         Ir.FunCall {fun_name = "return_double"; args = [];
+           dst = (Ir.Var "main.tmp.6")};
+         Ir.Binary {op = Ir.NotEqual; src1 = (Ir.Var "main.tmp.6");
+           src2 = (Ir.Constant (Ctype.ConstDouble 1.84467440737e+19));
+           dst = (Ir.Var "main.tmp.7")};
+         Ir.JumpIfZero {condition = (Ir.Var "main.tmp.7");
+           target = "main.if.en.8"};
+         (Ir.Return (Ir.Constant (Ctype.ConstInt 2l)));
+         (Ir.Label "main.if.en.8");
+         Ir.FunCall {fun_name = "check_assignment";
+           args = [(Ir.Constant (Ctype.ConstDouble 4.9))];
+           dst = (Ir.Var "main.tmp.9")};
+         Ir.Unary {op = Ir.Not; src = (Ir.Var "main.tmp.9");
+           dst = (Ir.Var "main.tmp.10")};
+         Ir.JumpIfZero {condition = (Ir.Var "main.tmp.10");
+           target = "main.if.en.11"};
+         (Ir.Return (Ir.Constant (Ctype.ConstInt 3l)));
+         (Ir.Label "main.if.en.11");
+         (Ir.Return (Ir.Constant (Ctype.ConstInt 0l)))]}
+     ])

@@ -1,0 +1,18 @@
+(Ir.Program
+   [Ir.Function {name = "main"; global = true; params = [];
+      body =
+      [Ir.Binary {op = Ir.Add; src1 = (Ir.Var "ul");
+         src2 = (Ir.Constant (Ctype.ConstULong -50L));
+         dst = (Ir.Var "main.tmp.2")};
+        Ir.UIntToDouble {src = (Ir.Var "main.tmp.2");
+          dst = (Ir.Var "main.tmp.3")};
+        Ir.Binary {op = Ir.Multiply; src1 = (Ir.Var "main.tmp.3");
+          src2 = (Ir.Constant (Ctype.ConstDouble 3.125));
+          dst = (Ir.Var "main.tmp.4")};
+        Ir.Binary {op = Ir.Equal; src1 = (Ir.Var "main.tmp.4");
+          src2 = (Ir.Constant (Ctype.ConstDouble 31093.75));
+          dst = (Ir.Var "main.tmp.5")};
+        (Ir.Return (Ir.Var "main.tmp.5"))]};
+     Ir.StaticVariable {name = "ul"; global = true; t = Ctype.ULong;
+       init = (Ctype.ULongInit 10000L)}
+     ])

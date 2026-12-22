@@ -1,0 +1,30 @@
+(Ir.Program
+   [Ir.Function {name = "main"; global = true; params = [];
+      body =
+      [Ir.FunCall {fun_name = "fma";
+         args =
+         [(Ir.Constant (Ctype.ConstDouble 5.));
+           (Ir.Constant (Ctype.ConstDouble 1e+22));
+           (Ir.Constant (Ctype.ConstDouble 4000000.))];
+         dst = (Ir.Var "main.tmp.0")};
+        Ir.FunCall {fun_name = "ldexp";
+          args =
+          [(Ir.Constant (Ctype.ConstDouble 9.2e+74));
+            (Ir.Constant (Ctype.ConstInt 5l))];
+          dst = (Ir.Var "main.tmp.1")};
+        Ir.Binary {op = Ir.NotEqual; src1 = (Ir.Var "main.tmp.0");
+          src2 = (Ir.Constant (Ctype.ConstDouble 5e+22));
+          dst = (Ir.Var "main.tmp.2")};
+        Ir.JumpIfZero {condition = (Ir.Var "main.tmp.2");
+          target = "main.if.en.3"};
+        (Ir.Return (Ir.Constant (Ctype.ConstInt 1l)));
+        (Ir.Label "main.if.en.3");
+        Ir.Binary {op = Ir.NotEqual; src1 = (Ir.Var "main.tmp.1");
+          src2 = (Ir.Constant (Ctype.ConstDouble 2.944e+76));
+          dst = (Ir.Var "main.tmp.4")};
+        Ir.JumpIfZero {condition = (Ir.Var "main.tmp.4");
+          target = "main.if.en.5"};
+        (Ir.Return (Ir.Constant (Ctype.ConstInt 2l)));
+        (Ir.Label "main.if.en.5");
+        (Ir.Return (Ir.Constant (Ctype.ConstInt 0l)))]}
+     ])
