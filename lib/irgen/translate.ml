@@ -124,7 +124,7 @@ let rec convert_expr (e : Ast.expr) (ns : Ir.Namespace.t) (te : Analysis.Tenv.t)
                 dst = src;
               }
           in
-          (src, [ ins_adjust_var ])
+          (src, src_instructions @ [ ins_adjust_var ])
       (* Post-update unary ops: adjust variable and return original value *)
       | PostIncrement | PostDecrement ->
           let tmp = make_tmp ns te (Ast.get_type exp) in
@@ -138,7 +138,7 @@ let rec convert_expr (e : Ast.expr) (ns : Ir.Namespace.t) (te : Analysis.Tenv.t)
                 dst = src;
               }
           in
-          (tmp, [ ins_copy_tmp ] @ [ ins_adjust_var ])
+          (tmp, src_instructions @ [ ins_copy_tmp; ins_adjust_var ])
       (* Everything else *)
       | _ ->
           let tmp = make_tmp ns te (Ast.get_type e) in
