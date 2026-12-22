@@ -1,8 +1,0 @@
-(Ast.Program
-   [(Ast.VarDecl
-       { Ast.name = (Ast.Identifier "d");
-         init =
-         (Some { Ast.e = (Ast.Constant (Ctype.ConstDouble 1e+20)); typ = None
-                 });
-         var_type = Ctype.Double; storage = None })
-     ])
