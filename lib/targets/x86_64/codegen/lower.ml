@@ -1,4 +1,7 @@
-let stack_size = function Asm.Longword -> 4 | Asm.Quadword -> 8
+let stack_size = function
+  | Asm.Longword -> 4
+  | Asm.Quadword -> 8
+  | Asm.Double -> 8
 
 (** Round [n] (always <= 0 here) down toward -infinity to the nearest multiple
     of [alignment]. Used to keep Quadword stack slots 8-byte aligned, since
@@ -9,7 +12,7 @@ let align_down (n : int) (alignment : int) : int =
 (** Look up the stack offset for pseudo-register [v] in [fr], assigning one on
     first use. The slot size and alignment come from [typ], looked up in the
     assembly symbol table by the caller. This is based on its assembly type
-    (Longword: 4 bytes; Quadword: 8 bytes, 8-byte aligned).
+    (Longword: 4 bytes; Quadword and Double: 8 bytes, 8-byte aligned).
 
     Offsets are relative to %rbp, which is always 16-byte aligned; locals grow
     downward from it, packed as tightly as each slot's alignment allows. Note
@@ -43,18 +46,14 @@ let align_down (n : int) (alignment : int) : int =
 
     [y]'s tentative offset (-12) isn't a multiple of 8, so it's rounded down to
     -16 to satisfy the System V ABI 8-byte alignment requirement for 8-byte
-    values, leaving the 4-byte gap above it unused.
-
-    **)
+    values, leaving the 4-byte gap above it unused.**)
 let assign_stack_offset (fr : Asm.Frame.t) (v : string)
     (typ : Asm.assembly_type) : int =
   match Asm.Frame.get_offset_opt fr v with
   | Some offset -> offset
   | None ->
-      let tentative = fr.offset - stack_size typ in
-      let offset =
-        if typ = Asm.Quadword then align_down tentative 8 else tentative
-      in
+      let size = stack_size typ in
+      let offset = align_down (fr.offset - size) size in
       Asm.Frame.set_offset fr v offset;
       offset
 
@@ -66,9 +65,9 @@ let lower_operand (o : Asm.operand) (ae : Symtab.t) (fr : Asm.Frame.t) :
   match o with
   | Pseudo v -> (
       match Symtab.find ae v with
-      | Some (ObjEntry { typ; is_static }) ->
-          if is_static then Asm.Data v
-          else Asm.Stack (assign_stack_offset fr v typ)
+      | Some (ObjEntry { is_static = true; _ }) -> Asm.Data v
+      | Some (ObjEntry { typ; is_static = false; _ }) ->
+          Asm.Stack (assign_stack_offset fr v typ)
       | Some (FunEntry _) ->
           failwith
             ("internal error: pseudo-register " ^ v
@@ -112,7 +111,21 @@ let lower_instruction (i : Asm.instruction) (ae : Symtab.t) (fr : Asm.Frame.t) :
   | Idiv { typ; src } -> Idiv { typ; src = lower_operand src ae fr }
   | Div { typ; src } -> Div { typ; src = lower_operand src ae fr }
   | Push src -> Push (lower_operand src ae fr)
-  | _ -> i
+  | Cvttsd2si { dst_typ; src; dst } ->
+      Cvttsd2si
+        {
+          dst_typ;
+          src = lower_operand src ae fr;
+          dst = lower_operand dst ae fr;
+        }
+  | Cvtsi2sd { src_typ; src; dst } ->
+      Cvtsi2sd
+        {
+          src_typ;
+          src = lower_operand src ae fr;
+          dst = lower_operand dst ae fr;
+        }
+  | Cdq _ | Jmp _ | JmpCC _ | Label _ | Call _ | Ret -> i
 
 (** Lowers all pseudo operands in the function [f], where all variables have
     been resolved to stack locations or data-section references. *)
@@ -129,8 +142,8 @@ let lower_func (f : Asm.top_level) (ae : Symtab.t) : Asm.top_level =
           Format.eprintf "=== Frame for %s ===\n%a\n\n" fn.name Asm.Frame.pp
             frame);
       (* Align function stack size to nearest 16 bytes *)
-      let stack_size = -frame.offset in
-      let aligned_size_bytes = Int64.of_int ((stack_size + 15) / 16 * 16) in
+      let frame_bytes = -frame.offset in
+      let aligned_size_bytes = Int64.of_int ((frame_bytes + 15) / 16 * 16) in
       let stack_alloc_instrs =
         if frame.offset <> 0 then
           [
@@ -150,6 +163,7 @@ let lower_func (f : Asm.top_level) (ae : Symtab.t) : Asm.top_level =
           global = fn.global;
           instructions = stack_alloc_instrs @ lowered_instructions;
         }
+  | StaticConstant c -> StaticConstant c
   | StaticVariable v -> StaticVariable v
 
 (** Lowers all pseudo operands in the program [p], with pseudo registers

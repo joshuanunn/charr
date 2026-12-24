@@ -1,6 +1,34 @@
-type reg = AX | CX | DX | DI | SI | R8 | R9 | R10 | R11 | SP [@@deriving show]
+type reg =
+  | AX
+  | CX
+  | DX
+  | DI
+  | SI
+  | R8
+  | R9
+  | R10
+  | R11
+  | SP
+  | XMM0
+  | XMM1
+  | XMM2
+  | XMM3
+  | XMM4
+  | XMM5
+  | XMM6
+  | XMM7
+  | XMM8
+  | XMM9
+  | XMM10
+  | XMM11
+  | XMM12
+  | XMM13
+  | XMM14
+  | XMM15
+[@@deriving show]
+
 type cond_code = E | NE | G | GE | L | LE | A | AE | B | BE [@@deriving show]
-type assembly_type = Longword | Quadword [@@deriving show]
+type assembly_type = Longword | Quadword | Double [@@deriving show]
 
 type operand =
   | Imm of int64
@@ -12,7 +40,7 @@ type operand =
 
 type unary_operator = BwNot | Neg [@@deriving show]
 
-type binary_operator = Add | Sub | Mult | BwAnd | BwXor | BwOr
+type binary_operator = Add | Sub | Mult | DivDouble | BwAnd | BwXor | BwOr
 [@@deriving show]
 
 type instruction =
@@ -40,6 +68,8 @@ type instruction =
   | Push of operand
   | Call of string
   | Ret
+  | Cvttsd2si of { dst_typ : assembly_type; src : operand; dst : operand }
+  | Cvtsi2sd of { src_typ : assembly_type; src : operand; dst : operand }
 [@@deriving show]
 
 type top_level =
@@ -47,6 +77,11 @@ type top_level =
       name : string;
       global : bool;
       instructions : instruction list;
+    }
+  | StaticConstant of {
+      name : string;
+      alignment : int;
+      init : Ctype.static_init;
     }
   | StaticVariable of {
       name : string;
@@ -97,4 +132,47 @@ module Frame = struct
   let set_offset f name offset =
     Hashtbl.replace f.stack_offsets name offset;
     f.offset <- offset
+end
+
+module Pool = struct
+  (** Tracks pool of static constants. *)
+
+  type entry = {
+    index : int;  (** Track declaration order. *)
+    name : string;
+    alignment : int;
+    init : Ctype.static_init;
+  }
+
+  type t = {
+    mutable counter : int;  (** Counter for unique labeling. *)
+    declared : (int64 * int, entry) Hashtbl.t;
+        (** Keyed on (bit pattern, alignment) to distinguish 0.0 and -0.0. *)
+  }
+
+  let make () = { counter = 0; declared = Hashtbl.create 16 }
+
+  (** Declare a double constant, reusing an identical existing one. *)
+  let declare_double (c : t) ~(alignment : int) (f : float) : string =
+    let key = (Int64.bits_of_float f, alignment) in
+    match Hashtbl.find_opt c.declared key with
+    | Some e -> e.name
+    | None ->
+        let index = c.counter in
+        c.counter <- index + 1;
+        let name = Printf.sprintf "const.double.%d" index in
+        Hashtbl.add c.declared key
+          { index; name; alignment; init = Ctype.DoubleInit f };
+        name
+
+  (** List of constants, in declaration order. *)
+  let entries (c : t) : entry list =
+    Hashtbl.fold (fun _ e acc -> e :: acc) c.declared []
+    |> List.sort (fun a b -> Int.compare a.index b.index)
+
+  (** Convert all declared constants to ordered top-level items. *)
+  let to_top_level (c : t) : top_level list =
+    entries c
+    |> List.map (fun e ->
+        StaticConstant { name = e.name; alignment = e.alignment; init = e.init })
 end

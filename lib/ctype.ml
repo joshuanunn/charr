@@ -117,6 +117,13 @@ let const_type = function
   | ConstULong _ -> ULong
   | ConstDouble _ -> Double
 
+let static_init_type = function
+  | IntInit _ -> Int
+  | LongInit _ -> Long
+  | UIntInit _ -> UInt
+  | ULongInit _ -> ULong
+  | DoubleInit _ -> Double
+
 let is_integer_zero c = const_integer_to_int64 c = 0L
 
 let is_zero = function
