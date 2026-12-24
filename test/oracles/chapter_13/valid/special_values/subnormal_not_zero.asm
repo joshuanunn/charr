@@ -1,0 +1,73 @@
+(Asm.Program
+   [Asm.Function {name = "non_zero"; global = true;
+      instructions =
+      [Asm.Binary {op = Asm.Sub; typ = Asm.Quadword; src = (Asm.Imm 16L);
+         dst = (Asm.Reg Asm.SP)};
+        Asm.Mov {typ = Asm.Double; src = (Asm.Reg Asm.XMM0);
+          dst = (Asm.Stack -8)};
+        Asm.Binary {op = Asm.BwXor; typ = Asm.Double;
+          src = (Asm.Reg Asm.XMM0); dst = (Asm.Reg Asm.XMM0)};
+        Asm.Cmp {typ = Asm.Double; src = (Asm.Stack -8);
+          dst = (Asm.Reg Asm.XMM0)};
+        Asm.Mov {typ = Asm.Longword; src = (Asm.Imm 0L);
+          dst = (Asm.Stack -12)};
+        (Asm.SetCC (Asm.E, (Asm.Stack -12)));
+        Asm.Mov {typ = Asm.Longword; src = (Asm.Stack -12);
+          dst = (Asm.Reg Asm.AX)};
+        Asm.Ret]};
+     Asm.Function {name = "multiply_by_large_num"; global = true;
+       instructions =
+       [Asm.Binary {op = Asm.Sub; typ = Asm.Quadword; src = (Asm.Imm 16L);
+          dst = (Asm.Reg Asm.SP)};
+         Asm.Mov {typ = Asm.Double; src = (Asm.Reg Asm.XMM0);
+           dst = (Asm.Stack -8)};
+         Asm.Mov {typ = Asm.Double; src = (Asm.Stack -8);
+           dst = (Asm.Reg Asm.XMM14)};
+         Asm.Mov {typ = Asm.Double; src = (Asm.Reg Asm.XMM14);
+           dst = (Asm.Stack -16)};
+         Asm.Mov {typ = Asm.Double; src = (Asm.Stack -16);
+           dst = (Asm.Reg Asm.XMM15)};
+         Asm.Binary {op = Asm.Mult; typ = Asm.Double;
+           src = (Asm.Data "const.double.0"); dst = (Asm.Reg Asm.XMM15)};
+         Asm.Mov {typ = Asm.Double; src = (Asm.Reg Asm.XMM15);
+           dst = (Asm.Stack -16)};
+         Asm.Mov {typ = Asm.Double; src = (Asm.Stack -16);
+           dst = (Asm.Reg Asm.XMM0)};
+         Asm.Ret]};
+     Asm.Function {name = "main"; global = true;
+       instructions =
+       [Asm.Binary {op = Asm.Sub; typ = Asm.Quadword; src = (Asm.Imm 16L);
+          dst = (Asm.Reg Asm.SP)};
+         Asm.Mov {typ = Asm.Double; src = (Asm.Data "const.double.1");
+           dst = (Asm.Reg Asm.XMM0)};
+         (Asm.Call "multiply_by_large_num");
+         Asm.Mov {typ = Asm.Double; src = (Asm.Reg Asm.XMM0);
+           dst = (Asm.Stack -8)};
+         Asm.Mov {typ = Asm.Double; src = (Asm.Stack -8);
+           dst = (Asm.Reg Asm.XMM15)};
+         Asm.Cmp {typ = Asm.Double; src = (Asm.Data "const.double.2");
+           dst = (Asm.Reg Asm.XMM15)};
+         Asm.Mov {typ = Asm.Longword; src = (Asm.Imm 0L);
+           dst = (Asm.Stack -12)};
+         (Asm.SetCC (Asm.NE, (Asm.Stack -12)));
+         Asm.Cmp {typ = Asm.Longword; src = (Asm.Imm 0L);
+           dst = (Asm.Stack -12)};
+         (Asm.JmpCC (Asm.E, "main.if.en.2"));
+         Asm.Mov {typ = Asm.Longword; src = (Asm.Imm 2L);
+           dst = (Asm.Reg Asm.AX)};
+         Asm.Ret; (Asm.Label "main.if.en.2");
+         Asm.Mov {typ = Asm.Double; src = (Asm.Data "const.double.1");
+           dst = (Asm.Reg Asm.XMM0)};
+         (Asm.Call "non_zero");
+         Asm.Mov {typ = Asm.Longword; src = (Asm.Reg Asm.AX);
+           dst = (Asm.Stack -16)};
+         Asm.Mov {typ = Asm.Longword; src = (Asm.Stack -16);
+           dst = (Asm.Reg Asm.AX)};
+         Asm.Ret]};
+     Asm.StaticConstant {name = "const.double.0"; alignment = 8;
+       init = (Ctype.DoubleInit 2e+20)};
+     Asm.StaticConstant {name = "const.double.1"; alignment = 8;
+       init = (Ctype.DoubleInit 2.49997216796e-320)};
+     Asm.StaticConstant {name = "const.double.2"; alignment = 8;
+       init = (Ctype.DoubleInit 4.99994433591e-300)}
+     ])
