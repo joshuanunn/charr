@@ -23,3 +23,13 @@ let add_fun (a_env : t) (name : string) (defined : bool) : unit =
 
 let find (a_env : t) (name : string) : entry option =
   Hashtbl.find_opt a_env name
+
+let is_constant (a_env : t) (name : string) : bool =
+  match find a_env name with
+  | Some (ObjEntry { is_constant; _ }) -> is_constant
+  | Some (FunEntry _) ->
+      failwith
+        (Printf.sprintf "internal error: '%s' is a function, not data" name)
+  | None ->
+      failwith
+        (Printf.sprintf "internal error: '%s' not in backend symbol table" name)
