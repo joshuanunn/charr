@@ -4,10 +4,10 @@ main:
     pushq       %rbp
     movq        %rsp, %rbp
     subq        $80, %rsp
-    movsd       fifty_fiveE5(%rip), %xmm15
-    comisd      fifty_fourE4(%rip), %xmm15
+    movsd       fifty_fourE4(%rip), %xmm15
+    comisd      fifty_fiveE5(%rip), %xmm15
     movl        $0, -4(%rbp)
-    setb        -4(%rbp)
+    seta        -4(%rbp)
     cmpl        $0, -4(%rbp)
     je          .Lmain.if.en.1
     movl        $1, %eax
@@ -26,10 +26,10 @@ main:
     popq        %rbp
     ret
 .Lmain.if.en.3:
-    movsd       tiny(%rip), %xmm15
-    comisd      .Lconst.double.1(%rip), %xmm15
+    movsd       .Lconst.double.1(%rip), %xmm15
+    comisd      tiny(%rip), %xmm15
     movl        $0, -12(%rbp)
-    setbe       -12(%rbp)
+    setae       -12(%rbp)
     cmpl        $0, -12(%rbp)
     je          .Lmain.if.en.5
     movl        $3, %eax
@@ -52,6 +52,9 @@ main:
     comisd      .Lconst.double.1(%rip), %xmm15
     movl        $0, -20(%rbp)
     sete        -20(%rbp)
+    movl        $0, %eax
+    setnp       %al
+    andl        %eax, -20(%rbp)
     cmpl        $0, -20(%rbp)
     je          .Lmain.if.en.9
     movl        $5, %eax
@@ -63,6 +66,9 @@ main:
     comisd      point_one(%rip), %xmm15
     movl        $0, -24(%rbp)
     setne       -24(%rbp)
+    movl        $0, %eax
+    setp        %al
+    orl         %eax, -24(%rbp)
     cmpl        $0, -24(%rbp)
     je          .Lmain.if.en.11
     movl        $6, %eax
@@ -84,10 +90,10 @@ main:
     popq        %rbp
     ret
 .Lmain.if.en.14:
-    movsd       .Lconst.double.3(%rip), %xmm15
-    comisd      four(%rip), %xmm15
+    movsd       four(%rip), %xmm15
+    comisd      .Lconst.double.3(%rip), %xmm15
     movl        $0, -36(%rbp)
-    setb        -36(%rbp)
+    seta        -36(%rbp)
     cmpl        $0, -36(%rbp)
     movl        $0, -40(%rbp)
     sete        -40(%rbp)
@@ -101,7 +107,7 @@ main:
     movsd       tiny(%rip), %xmm15
     comisd      tiny(%rip), %xmm15
     movl        $0, -44(%rbp)
-    setbe       -44(%rbp)
+    setae       -44(%rbp)
     cmpl        $0, -44(%rbp)
     movl        $0, -48(%rbp)
     sete        -48(%rbp)
@@ -130,6 +136,9 @@ main:
     comisd      point_one(%rip), %xmm15
     movl        $0, -60(%rbp)
     sete        -60(%rbp)
+    movl        $0, %eax
+    setnp       %al
+    andl        %eax, -60(%rbp)
     cmpl        $0, -60(%rbp)
     movl        $0, -64(%rbp)
     sete        -64(%rbp)
@@ -144,6 +153,9 @@ main:
     comisd      .Lconst.double.5(%rip), %xmm15
     movl        $0, -68(%rbp)
     setne       -68(%rbp)
+    movl        $0, %eax
+    setp        %al
+    orl         %eax, -68(%rbp)
     cmpl        $0, -68(%rbp)
     movl        $0, -72(%rbp)
     sete        -72(%rbp)

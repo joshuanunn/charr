@@ -15,6 +15,9 @@ check_args:
     comisd      .Lconst.double.0(%rip), %xmm15
     movl        $0, -24(%rbp)
     sete        -24(%rbp)
+    movl        $0, %eax
+    setnp       %al
+    andl        %eax, -24(%rbp)
     cmpl        $0, -24(%rbp)
     je          .Lcheck_args.and.fl.5
     movl        $1, -28(%rbp)
@@ -77,6 +80,9 @@ main:
     comisd      .Lconst.double.1(%rip), %xmm15
     movl        $0, -20(%rbp)
     setne       -20(%rbp)
+    movl        $0, %eax
+    setp        %al
+    orl         %eax, -20(%rbp)
     cmpl        $0, -20(%rbp)
     je          .Lmain.if.en.8
     movl        $2, %eax

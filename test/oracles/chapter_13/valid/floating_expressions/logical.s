@@ -6,7 +6,9 @@ main:
     subq        $64, %rsp
     xorpd       %xmm0, %xmm0
     comisd      zero(%rip), %xmm0
+    jp          .Lasm.jz.nan.0
     je          .Lmain.if.en.0
+.Lasm.jz.nan.0:
     movl        $1, %eax
     movq        %rbp, %rsp
     popq        %rbp
@@ -14,7 +16,9 @@ main:
 .Lmain.if.en.0:
     xorpd       %xmm0, %xmm0
     comisd      rounded_to_zero(%rip), %xmm0
+    jp          .Lasm.jz.nan.1
     je          .Lmain.if.en.1
+.Lasm.jz.nan.1:
     movl        $2, %eax
     movq        %rbp, %rsp
     popq        %rbp
@@ -22,7 +26,9 @@ main:
 .Lmain.if.en.1:
     xorpd       %xmm0, %xmm0
     comisd      non_zero(%rip), %xmm0
+    jp          .Lasm.jz.nan.2
     je          .Lmain.if.el.3
+.Lasm.jz.nan.2:
     jmp         .Lmain.if.en.2
 .Lmain.if.el.3:
     movl        $3, %eax
@@ -34,6 +40,9 @@ main:
     comisd      non_zero(%rip), %xmm0
     movl        $0, -4(%rbp)
     sete        -4(%rbp)
+    movl        $0, %eax
+    setnp       %al
+    andl        %eax, -4(%rbp)
     cmpl        $0, -4(%rbp)
     je          .Lmain.if.en.6
     movl        $5, %eax
@@ -45,6 +54,9 @@ main:
     comisd      zero(%rip), %xmm0
     movl        $0, -8(%rbp)
     sete        -8(%rbp)
+    movl        $0, %eax
+    setnp       %al
+    andl        %eax, -8(%rbp)
     cmpl        $0, -8(%rbp)
     movl        $0, -12(%rbp)
     sete        -12(%rbp)
@@ -59,6 +71,9 @@ main:
     comisd      rounded_to_zero(%rip), %xmm0
     movl        $0, -16(%rbp)
     sete        -16(%rbp)
+    movl        $0, %eax
+    setnp       %al
+    andl        %eax, -16(%rbp)
     cmpl        $0, -16(%rbp)
     movl        $0, -20(%rbp)
     sete        -20(%rbp)
@@ -71,7 +86,9 @@ main:
 .Lmain.if.en.12:
     xorpd       %xmm0, %xmm0
     comisd      non_zero(%rip), %xmm0
+    jp          .Lasm.jz.nan.3
     je          .Lmain.and.fl.14
+.Lasm.jz.nan.3:
     movl        $1, -24(%rbp)
     jmp         .Lmain.and.en.15
 .Lmain.and.fl.14:
@@ -89,7 +106,9 @@ main:
 .Lmain.if.en.17:
     xorpd       %xmm0, %xmm0
     comisd      zero(%rip), %xmm0
+    jp          .Lasm.jz.nan.4
     je          .Lmain.and.fl.19
+.Lasm.jz.nan.4:
     movl        $1, -32(%rbp)
     jmp         .Lmain.and.en.20
 .Lmain.and.fl.19:
@@ -104,7 +123,9 @@ main:
 .Lmain.if.en.21:
     xorpd       %xmm0, %xmm0
     comisd      rounded_to_zero(%rip), %xmm0
+    jp          .Lasm.jz.nan.5
     je          .Lmain.and.fl.23
+.Lasm.jz.nan.5:
     movl        $1, -36(%rbp)
     jmp         .Lmain.and.en.24
 .Lmain.and.fl.23:
@@ -119,7 +140,9 @@ main:
 .Lmain.if.en.25:
     xorpd       %xmm0, %xmm0
     comisd      zero(%rip), %xmm0
+    jp          .Lasm.jz.nan.6
     je          .Lmain.and.fl.27
+.Lasm.jz.nan.6:
     movl        $1, -40(%rbp)
     jmp         .Lmain.and.en.28
 .Lmain.and.fl.27:
@@ -134,7 +157,9 @@ main:
 .Lmain.if.en.29:
     xorpd       %xmm0, %xmm0
     comisd      non_zero(%rip), %xmm0
+    jp          .Lasm.jz.nan.7
     je          .Lmain.and.fl.31
+.Lasm.jz.nan.7:
     movl        $1, -44(%rbp)
     jmp         .Lmain.and.en.32
 .Lmain.and.fl.31:
@@ -153,9 +178,11 @@ main:
     xorpd       %xmm0, %xmm0
     comisd      zero(%rip), %xmm0
     jne         .Lmain.or.tr.41
+    jp          .Lmain.or.tr.41
     xorpd       %xmm0, %xmm0
     comisd      rounded_to_zero(%rip), %xmm0
     jne         .Lmain.or.tr.41
+    jp          .Lmain.or.tr.41
     movl        $0, -52(%rbp)
     jmp         .Lmain.or.en.42
 .Lmain.or.tr.41:
@@ -171,6 +198,7 @@ main:
     xorpd       %xmm0, %xmm0
     comisd      non_zero(%rip), %xmm0
     jne         .Lmain.or.tr.50
+    jp          .Lmain.or.tr.50
     movl        $0, -56(%rbp)
     jmp         .Lmain.or.en.51
 .Lmain.or.tr.50:

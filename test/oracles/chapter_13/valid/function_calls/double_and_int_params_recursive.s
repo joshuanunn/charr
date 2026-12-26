@@ -32,6 +32,9 @@ fun:
     comisd      -112(%rbp), %xmm15
     movl        $0, -124(%rbp)
     setne       -124(%rbp)
+    movl        $0, %eax
+    setp        %al
+    orl         %eax, -124(%rbp)
     cmpl        $0, -124(%rbp)
     je          .Lfun.if.en.2
     movl        -4(%rbp), %r10d
@@ -290,6 +293,9 @@ fun:
     comisd      -320(%rbp), %xmm15
     movl        $0, -324(%rbp)
     setne       -324(%rbp)
+    movl        $0, %eax
+    setp        %al
+    orl         %eax, -324(%rbp)
     cmpl        $0, -324(%rbp)
     je          .Lfun.if.en.61
     movl        $11, %eax
@@ -306,6 +312,9 @@ fun:
     comisd      -336(%rbp), %xmm15
     movl        $0, -340(%rbp)
     setne       -340(%rbp)
+    movl        $0, %eax
+    setp        %al
+    orl         %eax, -340(%rbp)
     cmpl        $0, -340(%rbp)
     je          .Lfun.if.en.65
     movl        $12, %eax
@@ -322,6 +331,9 @@ fun:
     comisd      -352(%rbp), %xmm15
     movl        $0, -356(%rbp)
     setne       -356(%rbp)
+    movl        $0, %eax
+    setp        %al
+    orl         %eax, -356(%rbp)
     cmpl        $0, -356(%rbp)
     je          .Lfun.if.en.69
     movl        $13, %eax
@@ -338,6 +350,9 @@ fun:
     comisd      -368(%rbp), %xmm15
     movl        $0, -372(%rbp)
     setne       -372(%rbp)
+    movl        $0, %eax
+    setp        %al
+    orl         %eax, -372(%rbp)
     cmpl        $0, -372(%rbp)
     je          .Lfun.if.en.73
     movl        $14, %eax
@@ -354,6 +369,9 @@ fun:
     comisd      -384(%rbp), %xmm15
     movl        $0, -388(%rbp)
     setne       -388(%rbp)
+    movl        $0, %eax
+    setp        %al
+    orl         %eax, -388(%rbp)
     cmpl        $0, -388(%rbp)
     je          .Lfun.if.en.77
     movl        $15, %eax
@@ -370,6 +388,9 @@ fun:
     comisd      -400(%rbp), %xmm15
     movl        $0, -404(%rbp)
     setne       -404(%rbp)
+    movl        $0, %eax
+    setp        %al
+    orl         %eax, -404(%rbp)
     cmpl        $0, -404(%rbp)
     je          .Lfun.if.en.81
     movl        $16, %eax
@@ -386,6 +407,9 @@ fun:
     comisd      -416(%rbp), %xmm15
     movl        $0, -420(%rbp)
     setne       -420(%rbp)
+    movl        $0, %eax
+    setp        %al
+    orl         %eax, -420(%rbp)
     cmpl        $0, -420(%rbp)
     je          .Lfun.if.en.85
     movl        $17, %eax
@@ -402,6 +426,9 @@ fun:
     comisd      -432(%rbp), %xmm15
     movl        $0, -436(%rbp)
     setne       -436(%rbp)
+    movl        $0, %eax
+    setp        %al
+    orl         %eax, -436(%rbp)
     cmpl        $0, -436(%rbp)
     je          .Lfun.if.en.89
     movl        $18, %eax

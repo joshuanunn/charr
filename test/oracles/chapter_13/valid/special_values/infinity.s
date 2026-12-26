@@ -8,6 +8,9 @@ main:
     comisd      .Lconst.double.0(%rip), %xmm15
     movl        $0, -4(%rbp)
     setne       -4(%rbp)
+    movl        $0, %eax
+    setp        %al
+    orl         %eax, -4(%rbp)
     cmpl        $0, -4(%rbp)
     je          .Lmain.if.en.1
     movl        $1, %eax
@@ -15,10 +18,10 @@ main:
     popq        %rbp
     ret
 .Lmain.if.en.1:
-    movsd       inf(%rip), %xmm15
-    comisd      very_large(%rip), %xmm15
+    movsd       very_large(%rip), %xmm15
+    comisd      inf(%rip), %xmm15
     movl        $0, -8(%rbp)
-    setbe       -8(%rbp)
+    setae       -8(%rbp)
     cmpl        $0, -8(%rbp)
     je          .Lmain.if.en.3
     movl        $2, %eax
@@ -35,6 +38,9 @@ main:
     comisd      inf(%rip), %xmm15
     movl        $0, -20(%rbp)
     setne       -20(%rbp)
+    movl        $0, %eax
+    setp        %al
+    orl         %eax, -20(%rbp)
     cmpl        $0, -20(%rbp)
     je          .Lmain.if.en.6
     movl        $3, %eax
@@ -51,6 +57,9 @@ main:
     comisd      inf(%rip), %xmm15
     movl        $0, -36(%rbp)
     setne       -36(%rbp)
+    movl        $0, %eax
+    setp        %al
+    orl         %eax, -36(%rbp)
     cmpl        $0, -36(%rbp)
     je          .Lmain.if.en.9
     movl        $4, %eax
@@ -88,6 +97,9 @@ main:
     comisd      -56(%rbp), %xmm15
     movl        $0, -72(%rbp)
     setne       -72(%rbp)
+    movl        $0, %eax
+    setp        %al
+    orl         %eax, -72(%rbp)
     cmpl        $0, -72(%rbp)
     je          .Lmain.if.en.17
     movl        $6, %eax

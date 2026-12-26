@@ -21,6 +21,9 @@ check_arguments:
     comisd      .Lconst.double.0(%rip), %xmm15
     movl        $0, -92(%rbp)
     setne       -92(%rbp)
+    movl        $0, %eax
+    setp        %al
+    orl         %eax, -92(%rbp)
     cmpl        $0, -92(%rbp)
     je          .Lcheck_arguments.if.en.1
     movl        $1, %eax
@@ -32,6 +35,9 @@ check_arguments:
     comisd      .Lconst.double.1(%rip), %xmm15
     movl        $0, -96(%rbp)
     setne       -96(%rbp)
+    movl        $0, %eax
+    setp        %al
+    orl         %eax, -96(%rbp)
     cmpl        $0, -96(%rbp)
     je          .Lcheck_arguments.if.en.3
     movl        $2, %eax
@@ -43,6 +49,9 @@ check_arguments:
     comisd      .Lconst.double.2(%rip), %xmm15
     movl        $0, -100(%rbp)
     setne       -100(%rbp)
+    movl        $0, %eax
+    setp        %al
+    orl         %eax, -100(%rbp)
     cmpl        $0, -100(%rbp)
     je          .Lcheck_arguments.if.en.5
     movl        $3, %eax
@@ -54,6 +63,9 @@ check_arguments:
     comisd      .Lconst.double.3(%rip), %xmm15
     movl        $0, -104(%rbp)
     setne       -104(%rbp)
+    movl        $0, %eax
+    setp        %al
+    orl         %eax, -104(%rbp)
     cmpl        $0, -104(%rbp)
     je          .Lcheck_arguments.if.en.7
     movl        $4, %eax
@@ -65,6 +77,9 @@ check_arguments:
     comisd      .Lconst.double.4(%rip), %xmm15
     movl        $0, -108(%rbp)
     setne       -108(%rbp)
+    movl        $0, %eax
+    setp        %al
+    orl         %eax, -108(%rbp)
     cmpl        $0, -108(%rbp)
     je          .Lcheck_arguments.if.en.9
     movl        $5, %eax
@@ -76,6 +91,9 @@ check_arguments:
     comisd      .Lconst.double.5(%rip), %xmm15
     movl        $0, -112(%rbp)
     setne       -112(%rbp)
+    movl        $0, %eax
+    setp        %al
+    orl         %eax, -112(%rbp)
     cmpl        $0, -112(%rbp)
     je          .Lcheck_arguments.if.en.11
     movl        $6, %eax
@@ -87,6 +105,9 @@ check_arguments:
     comisd      .Lconst.double.6(%rip), %xmm15
     movl        $0, -116(%rbp)
     setne       -116(%rbp)
+    movl        $0, %eax
+    setp        %al
+    orl         %eax, -116(%rbp)
     cmpl        $0, -116(%rbp)
     je          .Lcheck_arguments.if.en.13
     movl        $7, %eax
@@ -98,6 +119,9 @@ check_arguments:
     comisd      .Lconst.double.7(%rip), %xmm15
     movl        $0, -120(%rbp)
     setne       -120(%rbp)
+    movl        $0, %eax
+    setp        %al
+    orl         %eax, -120(%rbp)
     cmpl        $0, -120(%rbp)
     je          .Lcheck_arguments.if.en.15
     movl        $8, %eax

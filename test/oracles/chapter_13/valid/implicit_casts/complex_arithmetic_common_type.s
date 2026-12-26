@@ -33,6 +33,9 @@ main:
     comisd      .Lconst.double.1(%rip), %xmm15
     movl        $0, -28(%rbp)
     sete        -28(%rbp)
+    movl        $0, %eax
+    setnp       %al
+    andl        %eax, -28(%rbp)
     movl        -28(%rbp), %eax
     movq        %rbp, %rsp
     popq        %rbp

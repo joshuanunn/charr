@@ -37,6 +37,9 @@ main:
     comisd      .Lconst.double.0(%rip), %xmm15
     movl        $0, -12(%rbp)
     setne       -12(%rbp)
+    movl        $0, %eax
+    setp        %al
+    orl         %eax, -12(%rbp)
     cmpl        $0, -12(%rbp)
     je          .Lmain.if.en.4
     movl        $1, %eax
@@ -51,6 +54,9 @@ main:
     comisd      .Lconst.double.1(%rip), %xmm15
     movl        $0, -28(%rbp)
     setne       -28(%rbp)
+    movl        $0, %eax
+    setp        %al
+    orl         %eax, -28(%rbp)
     cmpl        $0, -28(%rbp)
     je          .Lmain.if.en.9
     movl        $2, %eax

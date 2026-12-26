@@ -54,6 +54,11 @@
         Asm.Mov {typ = Asm.Longword; src = (Asm.Imm 0L);
           dst = (Asm.Stack -28)};
         (Asm.SetCC (Asm.E, (Asm.Stack -28)));
+        Asm.Mov {typ = Asm.Longword; src = (Asm.Imm 0L);
+          dst = (Asm.Reg Asm.AX)};
+        (Asm.SetCC (Asm.NP, (Asm.Reg Asm.AX)));
+        Asm.Binary {op = Asm.BwAnd; typ = Asm.Longword;
+          src = (Asm.Reg Asm.AX); dst = (Asm.Stack -28)};
         Asm.Mov {typ = Asm.Longword; src = (Asm.Stack -28);
           dst = (Asm.Reg Asm.AX)};
         Asm.Ret]};

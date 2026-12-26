@@ -13,6 +13,9 @@ addition:
     comisd      .Lconst.double.0(%rip), %xmm15
     movl        $0, -12(%rbp)
     sete        -12(%rbp)
+    movl        $0, %eax
+    setnp       %al
+    andl        %eax, -12(%rbp)
     movl        -12(%rbp), %eax
     movq        %rbp, %rsp
     popq        %rbp
@@ -32,6 +35,9 @@ subtraction:
     comisd      .Lconst.double.2(%rip), %xmm15
     movl        $0, -12(%rbp)
     sete        -12(%rbp)
+    movl        $0, %eax
+    setnp       %al
+    andl        %eax, -12(%rbp)
     movl        -12(%rbp), %eax
     movq        %rbp, %rsp
     popq        %rbp
@@ -51,6 +57,9 @@ multiplication:
     comisd      .Lconst.double.4(%rip), %xmm15
     movl        $0, -12(%rbp)
     sete        -12(%rbp)
+    movl        $0, %eax
+    setnp       %al
+    andl        %eax, -12(%rbp)
     movl        -12(%rbp), %eax
     movq        %rbp, %rsp
     popq        %rbp
@@ -70,6 +79,9 @@ division:
     comisd      .Lconst.double.6(%rip), %xmm15
     movl        $0, -12(%rbp)
     sete        -12(%rbp)
+    movl        $0, %eax
+    setnp       %al
+    andl        %eax, -12(%rbp)
     movl        -12(%rbp), %eax
     movq        %rbp, %rsp
     popq        %rbp
@@ -94,6 +106,9 @@ negation:
     comisd      -16(%rbp), %xmm0
     movl        $0, -20(%rbp)
     sete        -20(%rbp)
+    movl        $0, %eax
+    setnp       %al
+    andl        %eax, -20(%rbp)
     movl        -20(%rbp), %eax
     movq        %rbp, %rsp
     popq        %rbp
@@ -123,6 +138,9 @@ complex_expression:
     comisd      .Lconst.double.10(%rip), %xmm15
     movl        $0, -28(%rbp)
     sete        -28(%rbp)
+    movl        $0, %eax
+    setnp       %al
+    andl        %eax, -28(%rbp)
     movl        -28(%rbp), %eax
     movq        %rbp, %rsp
     popq        %rbp

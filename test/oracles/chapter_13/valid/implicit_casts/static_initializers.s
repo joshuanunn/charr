@@ -8,6 +8,9 @@ main:
     comisd      .Lconst.double.0(%rip), %xmm15
     movl        $0, -4(%rbp)
     setne       -4(%rbp)
+    movl        $0, %eax
+    setp        %al
+    orl         %eax, -4(%rbp)
     cmpl        $0, -4(%rbp)
     je          .Lmain.if.en.1
     movl        $1, %eax
@@ -19,6 +22,9 @@ main:
     comisd      .Lconst.double.1(%rip), %xmm15
     movl        $0, -8(%rbp)
     setne       -8(%rbp)
+    movl        $0, %eax
+    setp        %al
+    orl         %eax, -8(%rbp)
     cmpl        $0, -8(%rbp)
     je          .Lmain.if.en.3
     movl        $2, %eax
@@ -30,6 +36,9 @@ main:
     comisd      .Lconst.double.2(%rip), %xmm15
     movl        $0, -12(%rbp)
     setne       -12(%rbp)
+    movl        $0, %eax
+    setp        %al
+    orl         %eax, -12(%rbp)
     cmpl        $0, -12(%rbp)
     je          .Lmain.if.en.5
     movl        $3, %eax
@@ -41,6 +50,9 @@ main:
     comisd      d3(%rip), %xmm15
     movl        $0, -16(%rbp)
     setne       -16(%rbp)
+    movl        $0, %eax
+    setp        %al
+    orl         %eax, -16(%rbp)
     cmpl        $0, -16(%rbp)
     je          .Lmain.if.en.7
     movl        $4, %eax
@@ -52,6 +64,9 @@ main:
     comisd      .Lconst.double.3(%rip), %xmm15
     movl        $0, -20(%rbp)
     setne       -20(%rbp)
+    movl        $0, %eax
+    setp        %al
+    orl         %eax, -20(%rbp)
     cmpl        $0, -20(%rbp)
     je          .Lmain.if.en.9
     movl        $5, %eax
@@ -63,6 +78,9 @@ main:
     comisd      d3(%rip), %xmm15
     movl        $0, -24(%rbp)
     setne       -24(%rbp)
+    movl        $0, %eax
+    setp        %al
+    orl         %eax, -24(%rbp)
     cmpl        $0, -24(%rbp)
     je          .Lmain.if.en.11
     movl        $6, %eax
@@ -74,6 +92,9 @@ main:
     comisd      d5(%rip), %xmm15
     movl        $0, -28(%rbp)
     setne       -28(%rbp)
+    movl        $0, %eax
+    setp        %al
+    orl         %eax, -28(%rbp)
     cmpl        $0, -28(%rbp)
     je          .Lmain.if.en.13
     movl        $7, %eax
@@ -83,7 +104,9 @@ main:
 .Lmain.if.en.13:
     xorpd       %xmm0, %xmm0
     comisd      uninitialized(%rip), %xmm0
+    jp          .Lasm.jz.nan.0
     je          .Lmain.if.en.14
+.Lasm.jz.nan.0:
     movl        $8, %eax
     movq        %rbp, %rsp
     popq        %rbp

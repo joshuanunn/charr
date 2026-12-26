@@ -9,6 +9,9 @@ non_zero:
     comisd      -8(%rbp), %xmm0
     movl        $0, -12(%rbp)
     sete        -12(%rbp)
+    movl        $0, %eax
+    setnp       %al
+    andl        %eax, -12(%rbp)
     movl        -12(%rbp), %eax
     movq        %rbp, %rsp
     popq        %rbp
@@ -42,6 +45,9 @@ main:
     comisd      .Lconst.double.2(%rip), %xmm15
     movl        $0, -12(%rbp)
     setne       -12(%rbp)
+    movl        $0, %eax
+    setp        %al
+    orl         %eax, -12(%rbp)
     cmpl        $0, -12(%rbp)
     je          .Lmain.if.en.2
     movl        $2, %eax

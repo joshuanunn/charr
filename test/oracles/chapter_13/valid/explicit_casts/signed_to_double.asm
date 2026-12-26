@@ -41,6 +41,11 @@
          Asm.Mov {typ = Asm.Longword; src = (Asm.Imm 0L);
            dst = (Asm.Stack -12)};
          (Asm.SetCC (Asm.NE, (Asm.Stack -12)));
+         Asm.Mov {typ = Asm.Longword; src = (Asm.Imm 0L);
+           dst = (Asm.Reg Asm.AX)};
+         (Asm.SetCC (Asm.P, (Asm.Reg Asm.AX)));
+         Asm.Binary {op = Asm.BwOr; typ = Asm.Longword;
+           src = (Asm.Reg Asm.AX); dst = (Asm.Stack -12)};
          Asm.Cmp {typ = Asm.Longword; src = (Asm.Imm 0L);
            dst = (Asm.Stack -12)};
          (Asm.JmpCC (Asm.E, "main.if.en.4"));
@@ -59,6 +64,11 @@
          Asm.Mov {typ = Asm.Longword; src = (Asm.Imm 0L);
            dst = (Asm.Stack -28)};
          (Asm.SetCC (Asm.NE, (Asm.Stack -28)));
+         Asm.Mov {typ = Asm.Longword; src = (Asm.Imm 0L);
+           dst = (Asm.Reg Asm.AX)};
+         (Asm.SetCC (Asm.P, (Asm.Reg Asm.AX)));
+         Asm.Binary {op = Asm.BwOr; typ = Asm.Longword;
+           src = (Asm.Reg Asm.AX); dst = (Asm.Stack -28)};
          Asm.Cmp {typ = Asm.Longword; src = (Asm.Imm 0L);
            dst = (Asm.Stack -28)};
          (Asm.JmpCC (Asm.E, "main.if.en.9"));

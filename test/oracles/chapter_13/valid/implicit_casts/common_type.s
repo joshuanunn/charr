@@ -8,10 +8,10 @@ lt:
     movsd       %xmm0, -16(%rbp)
     cvtsi2sdq   -8(%rbp), %xmm15
     movsd       %xmm15, -24(%rbp)
-    movsd       -16(%rbp), %xmm15
-    comisd      -24(%rbp), %xmm15
+    movsd       -24(%rbp), %xmm15
+    comisd      -16(%rbp), %xmm15
     movl        $0, -28(%rbp)
-    setb        -28(%rbp)
+    seta        -28(%rbp)
     movl        -28(%rbp), %eax
     movq        %rbp, %rsp
     popq        %rbp
@@ -25,18 +25,20 @@ tern_double_flag:
     movsd       %xmm0, -8(%rbp)
     xorpd       %xmm0, %xmm0
     comisd      -8(%rbp), %xmm0
+    jp          .Lasm.jz.nan.0
     je          .Ltern_double_flag.cond.el.2
+.Lasm.jz.nan.0:
     movq        $-30, -16(%rbp)
     jmp         .Ltern_double_flag.cond.en.1
 .Ltern_double_flag.cond.el.2:
     movq        $10, -16(%rbp)
 .Ltern_double_flag.cond.en.1:
     cmpq        $0, -16(%rbp)
-    jl          .Lasm.ul2d.oor.0
+    jl          .Lasm.ul2d.oor.1
     cvtsi2sdq   -16(%rbp), %xmm15
     movsd       %xmm15, -24(%rbp)
-    jmp         .Lasm.ul2d.end.1
-.Lasm.ul2d.oor.0:
+    jmp         .Lasm.ul2d.end.2
+.Lasm.ul2d.oor.1:
     movq        -16(%rbp), %rax
     movq        %rax, %rdx
     shrq        $1, %rdx
@@ -47,7 +49,7 @@ tern_double_flag:
     movsd       -24(%rbp), %xmm15
     addsd       -24(%rbp), %xmm15
     movsd       %xmm15, -24(%rbp)
-.Lasm.ul2d.end.1:
+.Lasm.ul2d.end.2:
     movsd       -24(%rbp), %xmm0
     movq        %rbp, %rsp
     popq        %rbp
@@ -118,6 +120,9 @@ main:
     comisd      .Lconst.double.5(%rip), %xmm15
     movl        $0, -20(%rbp)
     setne       -20(%rbp)
+    movl        $0, %eax
+    setp        %al
+    orl         %eax, -20(%rbp)
     cmpl        $0, -20(%rbp)
     je          .Lmain.if.en.6
     movl        $2, %eax
@@ -132,6 +137,9 @@ main:
     comisd      .Lconst.double.7(%rip), %xmm15
     movl        $0, -36(%rbp)
     setne       -36(%rbp)
+    movl        $0, %eax
+    setp        %al
+    orl         %eax, -36(%rbp)
     cmpl        $0, -36(%rbp)
     je          .Lmain.if.en.9
     movl        $3, %eax
@@ -146,6 +154,9 @@ main:
     comisd      .Lconst.double.0(%rip), %xmm15
     movl        $0, -52(%rbp)
     setne       -52(%rbp)
+    movl        $0, %eax
+    setp        %al
+    orl         %eax, -52(%rbp)
     cmpl        $0, -52(%rbp)
     je          .Lmain.if.en.12
     movl        $4, %eax
@@ -160,6 +171,9 @@ main:
     comisd      .Lconst.double.1(%rip), %xmm15
     movl        $0, -68(%rbp)
     setne       -68(%rbp)
+    movl        $0, %eax
+    setp        %al
+    orl         %eax, -68(%rbp)
     cmpl        $0, -68(%rbp)
     je          .Lmain.if.en.15
     movl        $5, %eax

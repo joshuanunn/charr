@@ -53,6 +53,9 @@ main:
     comisd      .Lconst.double.0(%rip), %xmm15
     movl        $0, -12(%rbp)
     setne       -12(%rbp)
+    movl        $0, %eax
+    setp        %al
+    orl         %eax, -12(%rbp)
     cmpl        $0, -12(%rbp)
     je          .Lmain.if.en.2
     movl        $1, %eax
@@ -67,6 +70,9 @@ main:
     comisd      .Lconst.double.1(%rip), %xmm15
     movl        $0, -28(%rbp)
     setne       -28(%rbp)
+    movl        $0, %eax
+    setp        %al
+    orl         %eax, -28(%rbp)
     cmpl        $0, -28(%rbp)
     je          .Lmain.if.en.5
     movl        $2, %eax
@@ -81,6 +87,9 @@ main:
     comisd      .Lconst.double.2(%rip), %xmm15
     movl        $0, -44(%rbp)
     setne       -44(%rbp)
+    movl        $0, %eax
+    setp        %al
+    orl         %eax, -44(%rbp)
     cmpl        $0, -44(%rbp)
     je          .Lmain.if.en.8
     movl        $3, %eax
@@ -95,6 +104,9 @@ main:
     comisd      .Lconst.double.3(%rip), %xmm15
     movl        $0, -60(%rbp)
     setne       -60(%rbp)
+    movl        $0, %eax
+    setp        %al
+    orl         %eax, -60(%rbp)
     cmpl        $0, -60(%rbp)
     je          .Lmain.if.en.11
     movl        $4, %eax
@@ -109,6 +121,9 @@ main:
     comisd      .Lconst.double.4(%rip), %xmm15
     movl        $0, -76(%rbp)
     setne       -76(%rbp)
+    movl        $0, %eax
+    setp        %al
+    orl         %eax, -76(%rbp)
     cmpl        $0, -76(%rbp)
     je          .Lmain.if.en.14
     movl        $5, %eax
@@ -123,6 +138,9 @@ main:
     comisd      .Lconst.double.5(%rip), %xmm15
     movl        $0, -92(%rbp)
     setne       -92(%rbp)
+    movl        $0, %eax
+    setp        %al
+    orl         %eax, -92(%rbp)
     cmpl        $0, -92(%rbp)
     je          .Lmain.if.en.17
     movl        $6, %eax
@@ -137,6 +155,9 @@ main:
     comisd      .Lconst.double.4(%rip), %xmm15
     movl        $0, -108(%rbp)
     setne       -108(%rbp)
+    movl        $0, %eax
+    setp        %al
+    orl         %eax, -108(%rbp)
     cmpl        $0, -108(%rbp)
     je          .Lmain.if.en.20
     movl        $7, %eax
@@ -151,6 +172,9 @@ main:
     comisd      .Lconst.double.4(%rip), %xmm15
     movl        $0, -124(%rbp)
     setne       -124(%rbp)
+    movl        $0, %eax
+    setp        %al
+    orl         %eax, -124(%rbp)
     cmpl        $0, -124(%rbp)
     je          .Lmain.if.en.23
     movl        $8, %eax
