@@ -41,6 +41,11 @@ for i in $(seq -f "%02g" 0 20); do
   CHAPTERS+=("$chap")
 done
 
+# Build any helper libraries
+source "$script_dir/_build_helpers.sh"
+build_helper_libs
+trap 'rm -rf "$build_dir"' EXIT
+
 # Run tests
 
 total=0
@@ -99,7 +104,7 @@ for chapter in "${CHAPTERS[@]}"; do
           for opt_flag in "--opt-none" "--opt-all"; do
 
             # Compile executable (always link libm, as some tests require)
-            charr "$test_file" "$opt_flag" -o "$binary_file" -lm
+            charr "$test_file" "$opt_flag" -o "$binary_file" "${helper_link[@]}" -lm
 
             # Capture stdout and exit status
             program_stdout="$("$binary_file" 2>&1)"
@@ -224,7 +229,7 @@ for chapter in "${CHAPTERS[@]}"; do
       cc "$client" -c -o "$sys_client_o"
 
       # Link and run (always link libm, as some tests require)
-      cc "$charr_lib_o" "$sys_client_o" -o "$libdir/a.out" -lm
+      cc "$charr_lib_o" "$sys_client_o" -o "$libdir/a.out" "${helper_link[@]}" -lm
 
       program_stdout="$("$libdir/a.out" 2>&1)"
       program_status=$?
@@ -263,7 +268,7 @@ for chapter in "${CHAPTERS[@]}"; do
       charr "$client" -c -O
 
       # Link and run (always link libm, as some tests require)
-      cc "$sys_lib_o" "$charr_client_o" -o "$libdir/a.out" -lm
+      cc "$sys_lib_o" "$charr_client_o" -o "$libdir/a.out" "${helper_link[@]}" -lm
 
       program_stdout="$("$libdir/a.out" 2>&1)"
       program_status=$?

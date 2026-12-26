@@ -16,6 +16,11 @@ done
 # What phases to generate
 PHASES=("lex" "parse" "validate" "irgen" "codegen" "emit" "exe")
 
+# Build any helper libraries
+source "$script_dir/_build_helpers.sh"
+build_helper_libs
+trap 'rm -rf "$build_dir"' EXIT
+
 # Loop over test files
 for chapter in "${CHAPTERS[@]}"; do
   chapter_dir="$TEST_DIR/$chapter"
@@ -49,7 +54,7 @@ for chapter in "${CHAPTERS[@]}"; do
       if [[ $phase == "exe" ]]; then
         exe_file="${test_file%.c}"
         # Run tests will all compiler optimisations active
-        charr "$test_file" -O -o "$exe_file"
+        charr "$test_file" -O -o "$exe_file" "${helper_link[@]}" -lm
         if [[ -x "$exe_file" ]]; then
           # Capture stdout
           program_stdout="$("$exe_file" 2>&1)"

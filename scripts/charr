@@ -41,6 +41,7 @@ Optimisations [stackable; applied left to right, default: none]:
 
 Linker [stackable, optional]:
  -l<name>                 Link against shared library lib<name> (e.g. -lm)
+ -L<dir>                  Add <dir> to the library search path
 
 Output:
  -S                       Emit assembly only (no assembler, no linker)
@@ -117,6 +118,13 @@ parse_params() {
       lib="${1#-l}"
       [[ -n "$lib" ]] || die "ERROR: missing shared library name after -l"
       lib_flags+=("-l$lib")
+      ;;
+
+    # Library search paths
+    -L*)
+      dir="${1#-L}"
+      [[ -n "$dir" ]] || die "ERROR: missing directory after -L"
+      lib_flags+=("-L$dir")
       ;;
 
     # Compilation stages [mutually exclusive]
