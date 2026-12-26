@@ -27,7 +27,9 @@ type reg =
   | XMM15
 [@@deriving show]
 
-type cond_code = E | NE | G | GE | L | LE | A | AE | B | BE [@@deriving show]
+type cond_code = E | NE | G | GE | L | LE | A | AE | B | BE | P | NP
+[@@deriving show]
+
 type assembly_type = Longword | Quadword | Double [@@deriving show]
 
 type operand =

@@ -134,6 +134,29 @@ let compile_cc (bop : Ir.binary_operator) (is_signed : bool) : Asm.cond_code =
   | GreaterThan -> if is_signed then G else A
   | _ -> failwith "Cannot compile IR binary operator to ASM cond code"
 
+(* For double comparisons, comisd sets ZF=PF=CF=1 for a NaN comparison, so must
+   check parity flag after comparison in [set_double_eq] and [set_double_ne]. *)
+
+(* [a == b]: ZF=1 and PF=0 *)
+let set_double_eq (dst : Asm.operand) : Asm.instruction list =
+  [
+    Asm.Mov { typ = Asm.Longword; src = Imm 0L; dst };
+    SetCC (E, dst);
+    Asm.Mov { typ = Asm.Longword; src = Imm 0L; dst = Reg AX };
+    SetCC (NP, Reg AX);
+    Asm.Binary { op = BwAnd; typ = Asm.Longword; src = Reg AX; dst };
+  ]
+
+(* [a != b]: ZF=0 or PF=1 *)
+let set_double_ne (dst : Asm.operand) : Asm.instruction list =
+  [
+    Asm.Mov { typ = Asm.Longword; src = Imm 0L; dst };
+    SetCC (NE, dst);
+    Asm.Mov { typ = Asm.Longword; src = Imm 0L; dst = Reg AX };
+    SetCC (P, Reg AX);
+    Asm.Binary { op = BwOr; typ = Asm.Longword; src = Reg AX; dst };
+  ]
+
 let compile_return src te consts =
   let asm_val = compile_val src consts in
   let ret_type = get_assembly_type src te in
@@ -163,7 +186,7 @@ let compile_unary_int op src dst te consts : Asm.instruction list =
         Unary { op = compile_unary_op op; typ = src_typ; dst = dst_val };
       ]
 
-let compile_unary_double op src dst te consts : Asm.instruction list =
+let compile_unary_double op src dst consts : Asm.instruction list =
   let src_val = compile_val src consts in
   let dst_val = compile_val dst consts in
   match op with
@@ -176,11 +199,11 @@ let compile_unary_double op src dst te consts : Asm.instruction list =
       ]
   | Ir.Not ->
       [
-        Binary { op = BwXor; typ = Asm.Double; src = Reg XMM0; dst = Reg XMM0 };
-        Cmp { typ = Asm.Double; src = src_val; dst = Reg XMM0 };
-        Mov { typ = get_assembly_type dst te; src = Imm 0L; dst = dst_val };
-        SetCC (E, dst_val);
+        Asm.Binary
+          { op = BwXor; typ = Asm.Double; src = Reg XMM0; dst = Reg XMM0 };
+        Asm.Cmp { typ = Asm.Double; src = src_val; dst = Reg XMM0 };
       ]
+      @ set_double_eq dst_val
   | BwNot | PreIncrement | PreDecrement | PostIncrement | PostDecrement ->
       failwith "internal error: invalid unary operator for double operand"
 
@@ -301,12 +324,24 @@ let compile_binary_double (op : Ir.binary_operator) src1 src2 dst te consts :
   | Subtract -> arith Asm.Sub
   | Multiply -> arith Asm.Mult
   | Divide -> arith Asm.DivDouble
-  | Equal | NotEqual | LessOrEqual | GreaterOrEqual | LessThan | GreaterThan ->
-      [
-        Cmp { typ = Asm.Double; src = src2_val; dst = src1_val };
-        Mov { typ = get_assembly_type dst te; src = Imm 0L; dst = dst_val };
-        SetCC (compile_cc op false, dst_val);
-      ]
+  | Equal | NotEqual | LessOrEqual | GreaterOrEqual | LessThan | GreaterThan
+    -> (
+      let flags_of a b = Asm.Cmp { typ = Asm.Double; src = b; dst = a } in
+      let set_if cc =
+        [
+          Asm.Mov
+            { typ = get_assembly_type dst te; src = Imm 0L; dst = dst_val };
+          Asm.SetCC (cc, dst_val);
+        ]
+      in
+      match op with
+      | Equal -> flags_of src1_val src2_val :: set_double_eq dst_val
+      | NotEqual -> flags_of src1_val src2_val :: set_double_ne dst_val
+      | LessThan -> flags_of src2_val src1_val :: set_if A
+      | LessOrEqual -> flags_of src2_val src1_val :: set_if AE
+      | GreaterThan -> flags_of src1_val src2_val :: set_if A
+      | GreaterOrEqual -> flags_of src1_val src2_val :: set_if AE
+      | _ -> failwith "internal error: not a relational operator")
   | Remainder | BwAnd | BwXor | BwOr | BwLeftShift | BwRightShift ->
       failwith "internal error: invalid binary operator for double operands"
 
@@ -319,6 +354,24 @@ let zero_compare cond te consts : Asm.instruction list =
         Cmp { typ = Asm.Double; src = v; dst = Reg XMM0 };
       ]
   | typ -> [ Cmp { typ; src = Imm 0L; dst = v } ]
+
+let compile_jump_if_zero condition target te consts labels :
+    Asm.instruction list =
+  let cmp = zero_compare condition te consts in
+  match get_assembly_type condition te with
+  | Asm.Double ->
+      (* NaN sets ZF and PF; it is not zero, so don't jump if PF=1. *)
+      let skip = Ir.Namespace.generate_label labels "jz.nan" in
+      cmp @ [ Asm.JmpCC (P, skip); Asm.JmpCC (E, target); Asm.Label skip ]
+  | Asm.Longword | Asm.Quadword -> cmp @ [ Asm.JmpCC (E, target) ]
+
+let compile_jump_if_not_zero condition target te consts : Asm.instruction list =
+  let cmp = zero_compare condition te consts in
+  match get_assembly_type condition te with
+  | Asm.Double ->
+      (* NaN is non-zero, so jump on NE or on PF=1. *)
+      cmp @ [ Asm.JmpCC (NE, target); Asm.JmpCC (P, target) ]
+  | Asm.Longword | Asm.Quadword -> cmp @ [ Asm.JmpCC (NE, target) ]
 
 let compile_double_to_int src dst te consts : Asm.instruction list =
   [
@@ -522,7 +575,7 @@ let compile_instruction (s : Ir.instruction) (te : Analysis.Tenv.t)
   | UIntToDouble { src; dst } -> compile_uint_to_double src dst te consts labels
   | Unary { op; src; dst } -> (
       match get_assembly_type src te with
-      | Double -> compile_unary_double op src dst te consts
+      | Double -> compile_unary_double op src dst consts
       | Longword | Quadword -> compile_unary_int op src dst te consts)
   | Binary { op; src1; src2; dst } -> (
       match get_assembly_type src1 te with
@@ -530,9 +583,9 @@ let compile_instruction (s : Ir.instruction) (te : Analysis.Tenv.t)
       | Longword | Quadword -> compile_binary_int op src1 src2 dst te consts)
   | Jump { target } -> [ Jmp target ]
   | JumpIfZero { condition; target } ->
-      zero_compare condition te consts @ [ JmpCC (E, target) ]
+      compile_jump_if_zero condition target te consts labels
   | JumpIfNotZero { condition; target } ->
-      zero_compare condition te consts @ [ JmpCC (NE, target) ]
+      compile_jump_if_not_zero condition target te consts
   | Copy { src; dst } ->
       [
         Mov

@@ -12,6 +12,8 @@ let emit_cc (o : Asm.cond_code) : string =
   | AE -> "ae"
   | B -> "b"
   | BE -> "be"
+  | P -> "p"
+  | NP -> "np"
 
 let width_of_asm_type : Asm.assembly_type -> operand_width = function
   | Longword -> Long
