@@ -98,8 +98,8 @@ for chapter in "${CHAPTERS[@]}"; do
           # Run exe tests using both unoptimised and optimised modes
           for opt_flag in "--opt-none" "--opt-all"; do
 
-            # Compile executable
-            charr "$test_file" "$opt_flag" -o "$binary_file"
+            # Compile executable (always link libm, as some tests require)
+            charr "$test_file" "$opt_flag" -o "$binary_file" -lm
 
             # Capture stdout and exit status
             program_stdout="$("$binary_file" 2>&1)"
@@ -223,8 +223,8 @@ for chapter in "${CHAPTERS[@]}"; do
       # System compiler builds client
       cc "$client" -c -o "$sys_client_o"
 
-      # Link and run
-      cc "$charr_lib_o" "$sys_client_o" -o "$libdir/a.out"
+      # Link and run (always link libm, as some tests require)
+      cc "$charr_lib_o" "$sys_client_o" -o "$libdir/a.out" -lm
 
       program_stdout="$("$libdir/a.out" 2>&1)"
       program_status=$?
@@ -262,8 +262,8 @@ for chapter in "${CHAPTERS[@]}"; do
       # charr compiler builds client
       charr "$client" -c -O
 
-      # Link and run
-      cc "$sys_lib_o" "$charr_client_o" -o "$libdir/a.out"
+      # Link and run (always link libm, as some tests require)
+      cc "$sys_lib_o" "$charr_client_o" -o "$libdir/a.out" -lm
 
       program_stdout="$("$libdir/a.out" 2>&1)"
       program_status=$?
@@ -385,5 +385,5 @@ for chapter in "${CHAPTERS[@]}"; do
 done
 
 echo
-echo "Ran $total tests: $passed passed, $failed failed", $skipped skipped
+echo "Ran $total tests: $passed passed, $failed failed, $skipped skipped"
 [[ $failed -eq 0 ]] || exit 1
