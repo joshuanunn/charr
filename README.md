@@ -3,11 +3,11 @@
   <img alt="charr" src="assets/charr-light.svg" width="200">
 </picture>
 
-A compiler for a large subset of the C programming language, implemented in OCaml. Run as a command-line tool targeting x86-64 Linux, or as an interactive demo in your browser.
+An educational C compiler for a large subset of the C programming language, implemented in OCaml. Run as a command-line tool targeting x86-64 Linux, or as an interactive tool in your browser.
 
 **[Try it in your browser at charr.dev](https://charr.dev)**
 
-The demo is the same compiler compiled to JavaScript with `js_of_ocaml`, running client-side. Edit some C and visualise every stage of the compilation pipeline: preprocessed source, tokens, AST, typed AST, IR, assembly IR and x86-64 assembly. You can set `-D` defines, toggle individual optimisation passes, and download the generated assembly to assemble and link locally with `gcc`. To build the command-line compiler yourself, see [Build and Installation](#build-and-installation).
+The browser version is exactly the same compiler compiled to JavaScript with `js_of_ocaml`, running client-side. Edit some C and visualise every stage of the compilation pipeline: preprocessed source, tokens, AST, typed AST, IR, assembly IR and x86-64 assembly. You can set `-D` defines, toggle individual optimisation passes, and download the generated assembly to assemble and link locally with `gcc`. To build the command-line compiler yourself, see [Build and Installation](#build-and-installation).
 
 ## Supported C Language Features
 
