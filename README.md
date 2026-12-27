@@ -14,11 +14,13 @@ The demo is the same compiler compiled to JavaScript with `js_of_ocaml`, running
 ### Types
 - `int` and `long` integers
 - `signed` and `unsigned` integer specifiers
-- Implicit conversions between integer types
-- Explicit casts, e.g. `(long)`, `(int)`
+- Floating-point (`double`), including IEEE-754 NaN and infinity comparison
+- Implicit conversions between integer and floating-point types
+- Explicit casts, e.g. `(long)`, `(int)`, `(double)`
 
 ### Expressions & Operators
-- Integer constants
+- Integer constants: `42`, `42u`, `42l`, `42ul`
+- Double constants: `3.14`, `.5`, `2.`, `1e10`, `1.53-3`
 - Unary operators: `-`, `~`
 - Binary arithmetic operators: `+`, `-`, `*`, `/`, `%`
 - Logical operators: `&&`, `||`, `!`
@@ -41,6 +43,7 @@ The demo is the same compiler compiled to JavaScript with `js_of_ocaml`, running
 - Assignment: `=`
 - Compound assignment: `+=`, `-=`, `*=`, `/=`, `%=`
 - Bitwise compound assignment: `&=`, `|=`, `^=`, `<<=`, `>>=`
+- Increment and decrement: `++`, `--` (prefix and postfix)
 - Lexical scoping rules
 - Semantic analysis for:
   - Undeclared variables
@@ -80,7 +83,6 @@ Charr includes a C preprocessor, implemented in OCaml. This currently supports:
 ## In Progress Features
 
 ### Types
-- Floating-point (`double`)
 - Pointers: `*`, `&`
 - Arrays and pointer arithmetic
 - Characters and strings
@@ -89,7 +91,7 @@ Charr includes a C preprocessor, implemented in OCaml. This currently supports:
 
 ### Optimisation
 - Register allocation
-  - graph colouring
+  - Graph colouring
   - Register coalescing
 
 ### Preprocessor
