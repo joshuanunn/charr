@@ -42,6 +42,14 @@ let row_of_instruction : Charr.Ir.instruction -> row = function
       instr "Truncate" [ op_of_value src ] ~result:(op_of_value dst)
   | ZeroExtend { src; dst } ->
       instr "ZeroExtend" [ op_of_value src ] ~result:(op_of_value dst)
+  | DoubleToInt { src; dst } ->
+      instr "DoubleToInt" [ op_of_value src ] ~result:(op_of_value dst)
+  | DoubleToUInt { src; dst } ->
+      instr "DoubleToUInt" [ op_of_value src ] ~result:(op_of_value dst)
+  | IntToDouble { src; dst } ->
+      instr "IntToDouble" [ op_of_value src ] ~result:(op_of_value dst)
+  | UIntToDouble { src; dst } ->
+      instr "UIntToDouble" [ op_of_value src ] ~result:(op_of_value dst)
   | Unary { op; src; dst } ->
       instr
         ("Unary " ^ unop_str op)

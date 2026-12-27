@@ -859,7 +859,7 @@ select:hover {
 <main>
 
   <section class="pane source-pane">
-    
+
     <div class="pane-head source-head">
       <h2>Source</h2>
 
@@ -1401,7 +1401,7 @@ listingEl.addEventListener("keydown", (e) => {
 const UNSUPPORTED = [
   { re: /^\s*#\s*include\b/m,                             what: "#include" },
   { re: /^\s*#\s*(define|undef)\b/m,                      what: "#define/#undef (try the -D box)" },
-  { re: /\b(double|float)\b/,                             what: "floating-point types" },
+  { re: /\bfloat\b/,                                      what: "float (only double is supported)" },
   { re: /\bshort\b/,                                      what: "short (only int and long exist)" },
   { re: /\bchar\b|"[^"\n]*"|'[^'\n]+'/,                   what: "characters and strings" },
   { re: /\bstruct\b|->/,                                  what: "structs" },
@@ -1653,7 +1653,7 @@ int main(void) {
   { label: "GCD (Euclid's algorithm)", code: `/*
  * Greatest common divisor of two positive integers, using Euclid's
  * algorithm.
- * 
+ *
  * Example returns the result for (a = 1071, b = 462) from main().
  */
 
@@ -1790,6 +1790,139 @@ int main(void) {
 }
 
 int limit = 4;
+` },
+  { label: "Haversine distance", code: `/*
+ * Great-circle distance between two points on the Earth's surface,
+ * treating the Earth as a perfect sphere (the haversine formula).
+ *
+ * The maths functions come from libm, which are forward declared here
+ * to avoid use of #include. To run assembly locally, link with -lm.
+ *
+ * Look in the Assembly tab:
+ *   - Double arguments and return use floating-point xmm registers.
+ *   - Constants such as 180.0 and 2.0 are loaded from a read-only pool.
+ *   - The explicit (int) cast in main generates a cvttsd2sil instruction,
+ *     which converts a double to an int by truncating towards zero. If
+ *     the cast is removed, the output is the same, because an implicit
+ *     conversion is inserted to match the function's return type.
+ *
+ * Example returns distance in km from (0, 0) to (1, 1) deg, truncated
+ * to int from computed 157.249 km. Compare to Vincenty example, which
+ * more accurately models the Earth as an ellipsoid to get 156.899 km.
+ */
+
+double sin(double x);
+double cos(double x);
+double sqrt(double x);
+double atan2(double y, double x);
+
+double haversine(double lon1, double lat1, double lon2, double lat2) {
+    double pi = 3.141592653589793;
+    double r = 6371000.0;  // mean Earth radius (metres)
+
+    double phi1 = lat1 * pi / 180.0;
+    double phi2 = lat2 * pi / 180.0;
+    double lam1 = lon1 * pi / 180.0;
+    double lam2 = lon2 * pi / 180.0;
+
+    double sin_d_phi = sin((phi2 - phi1) / 2.0);
+    double sin_d_lam = sin((lam2 - lam1) / 2.0);
+
+    double a = sin_d_phi * sin_d_phi
+        + cos(phi1) * cos(phi2) * sin_d_lam * sin_d_lam;
+    double c = 2 * atan2(sqrt(a), sqrt(1 - a));
+
+    return r * c;
+}
+
+int main(void) {
+    double metres = haversine(0.0, 0.0, 1.0, 1.0);
+    return (int) (metres / 1000.0);  // Returns 157
+}
+` },
+  { label: "Vincenty geodesic distance", code: `/*
+ * Distance between two points on the Earth's surface (WGS-84 ellipsoid)
+ * using Vincenty's iterative formula.
+ *
+ * The maths functions come from libm, which are forward declared here
+ * to avoid use of #include. To run assembly locally, link with -lm.
+ *
+ * Look in the Assembly tab:
+ *   - Double arguments and return use floating-point xmm registers.
+ *   - The while loop condition compares doubles with comisd.
+ *
+ * Example returns distance in km from (0, 0) to (1, 1) deg, truncated
+ * to int from computed 156.8996 km. This matches the WGS-84 reference
+ * of 156.8996 km (Karney's algorithm). Compare to Haversine example,
+ * which approximates the Earth as a sphere to get 157.249 km.
+ */
+
+double tan(double x);
+double sqrt(double x);
+double sin(double x);
+double cos(double x);
+double atan2(double y, double x);
+double fabs(double x);
+
+double vincenty(double lon1, double lat1, double lon2, double lat2) {
+    double pi = 3.141592653589793;
+    double a = 6378137.0;       // semi-major axis (metres)
+    double b = 6356752.314245;  // semi-minor axis (metres)
+
+    double phi1 = lat1 * pi / 180.0;
+    double phi2 = lat2 * pi / 180.0;
+    double l = (lon2 - lon1) * pi / 180.0;
+    double f = (a - b) / a;
+
+    double tan_u1 = (1 - f) * tan(phi1);
+    double cos_u1 = 1 / sqrt(1 + tan_u1 * tan_u1);
+    double sin_u1 = tan_u1 * cos_u1;
+    double tan_u2 = (1 - f) * tan(phi2);
+    double cos_u2 = 1 / sqrt(1 + tan_u2 * tan_u2);
+    double sin_u2 = tan_u2 * cos_u2;
+
+    double lambda = l;
+    double lambda_prev = 0.0;
+    double sigma = 0.0;
+    double sin_sigma = 0.0;
+    double cos_sigma = 0.0;
+    double cos_2sigma_m = 0.0;
+    double cos2_alpha = 0.0;
+
+    while (fabs(lambda - lambda_prev) > 1e-12) {
+        double t1 = cos_u2 * sin(lambda);
+        double t2 = cos_u1 * sin_u2 - sin_u1 * cos_u2 * cos(lambda);
+        sin_sigma = sqrt(t1 * t1 + t2 * t2);
+        cos_sigma = sin_u1 * sin_u2 + cos_u1 * cos_u2 * cos(lambda);
+        sigma = atan2(sin_sigma, cos_sigma);
+        double sin_alpha = cos_u1 * cos_u2 * sin(lambda) / sin_sigma;
+        cos2_alpha = 1 - sin_alpha * sin_alpha;
+        cos_2sigma_m = cos_sigma - 2 * sin_u1 * sin_u2 / cos2_alpha;
+        double c = f / 16 * cos2_alpha * (4 + f * (4 - 3 * cos2_alpha));
+        lambda_prev = lambda;
+        lambda = l + (1 - c) * f * sin_alpha
+            * (sigma + c * sin_sigma
+                * (cos_2sigma_m + c * cos_sigma
+                    * (-1 + 2 * cos_2sigma_m * cos_2sigma_m)));
+    }
+
+    double u2 = cos2_alpha * (a * a - b * b) / (b * b);
+    double big_a = 1 + u2 / 16384 * (4096 + u2 * (-768 + u2 * (320 - 175 * u2)));
+    double big_b = u2 / 1024 * (256 + u2 * (-128 + u2 * (74 - 47 * u2)));
+    double d_sigma = big_b * sin_sigma
+        * (cos_2sigma_m + big_b / 4
+            * (cos_sigma * (-1 + 2 * cos_2sigma_m * cos_2sigma_m)
+                - big_b / 6 * cos_2sigma_m
+                    * (-3 + 4 * sin_sigma * sin_sigma)
+                    * (-3 + 4 * cos_2sigma_m * cos_2sigma_m)));
+
+    return b * big_a * (sigma - d_sigma);
+}
+
+int main(void) {
+    double metres = vincenty(0.0, 0.0, 1.0, 1.0);
+    return (int) (metres / 1000.0);  // Returns 156
+}
 ` },
 ];
 
