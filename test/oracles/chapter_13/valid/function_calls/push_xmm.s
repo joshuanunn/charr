@@ -1,5 +1,5 @@
-    .globl      callee
     .text
+    .globl      callee
 callee:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -177,7 +177,6 @@ callee:
     popq        %rbp
     ret
     .globl      target
-    .text
 target:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -242,7 +241,6 @@ target:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -258,47 +256,37 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
-    .section .rodata
+    .section    .rodata
     .align      8
 .Lconst.double.0:
     .quad       0 # 0
-    .section .rodata
     .align      8
 .Lconst.double.1:
     .quad       4607182418800017408 # 1
-    .section .rodata
     .align      8
 .Lconst.double.2:
     .quad       4611686018427387904 # 2
-    .section .rodata
     .align      8
 .Lconst.double.3:
     .quad       4613937818241073152 # 3
-    .section .rodata
     .align      8
 .Lconst.double.4:
     .quad       4616189618054758400 # 4
-    .section .rodata
     .align      8
 .Lconst.double.5:
     .quad       4617315517961601024 # 5
-    .section .rodata
     .align      8
 .Lconst.double.6:
     .quad       4618441417868443648 # 6
-    .section .rodata
     .align      8
 .Lconst.double.7:
     .quad       4619567317775286272 # 7
-    .section .rodata
     .align      8
 .Lconst.double.8:
     .quad       4620693217682128896 # 8
-    .section .rodata
     .align      8
 .Lconst.double.9:
     .quad       4621256167635550208 # 9
-    .section .rodata
     .align      8
 .Lconst.double.10:
     .quad       4621819117588971520 # 10

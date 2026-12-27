@@ -1,5 +1,5 @@
-    .globl      main
     .text
+    .globl      main
 main:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -170,52 +170,43 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
-    .globl      four
     .data
+    .globl      four
     .align      8
 four:
     .quad       4616189618054758400 # 4
     .globl      fifty_fiveE5
-    .data
     .align      8
 fifty_fiveE5:
     .quad       4707663591006797824 # 5500000
     .globl      point_one
-    .data
     .align      8
 point_one:
     .quad       4591870180066957722 # 0.10000000000000001
     .globl      fifty_fourE4
-    .data
     .align      8
 fifty_fourE4:
     .quad       4692885776772366336 # 540000
     .globl      tiny
-    .data
     .align      8
 tiny:
     .quad       4541027782865676529 # 4.0000000000000003e-05
-    .section .rodata
+    .section    .rodata
     .align      8
 .Lconst.double.0:
     .quad       4616189618054758400 # 4
-    .section .rodata
     .align      8
 .Lconst.double.1:
     .quad       0 # 0
-    .section .rodata
     .align      8
 .Lconst.double.2:
     .quad       4527516983983565041 # 5.0000000000000004e-06
-    .section .rodata
     .align      8
 .Lconst.double.3:
     .quad       -4682344253989099279 # -4.0000000000000003e-05
-    .section .rodata
     .align      8
 .Lconst.double.4:
     .quad       4591870180066957722 # 0.10000000000000001
-    .section .rodata
     .align      8
 .Lconst.double.5:
     .quad       4539475662290099561 # 3.0000000000000001e-05

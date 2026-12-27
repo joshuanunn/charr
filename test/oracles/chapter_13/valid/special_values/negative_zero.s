@@ -1,5 +1,5 @@
-    .globl      main
     .text
+    .globl      main
 main:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -142,52 +142,42 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
-    .globl      zero
     .data
+    .globl      zero
     .align      8
 zero:
     .quad       0 # 0
-    .section .rodata
+    .section    .rodata
     .align      16
 .Lconst.double.0:
     .quad       -9223372036854775808 # -0
-    .section .rodata
     .align      8
 .Lconst.double.1:
     .quad       0 # 0
-    .section .rodata
     .align      8
 .Lconst.double.2:
     .quad       4607182418800017408 # 1
-    .section .rodata
     .align      8
 .Lconst.double.3:
     .quad       -4503599627370496 # -inf
-    .section .rodata
     .align      8
 .Lconst.double.4:
     .quad       -4601552919265804288 # -10
-    .section .rodata
     .align      8
 .Lconst.double.5:
     .quad       9218868437227405312 # inf
-    .section .rodata
     .align      8
 .Lconst.double.6:
     .quad       -9223372036854775808 # -0
-    .section .rodata
     .align      8
 .Lconst.double.7:
     .quad       4616189618054758400 # 4
-    .section .rodata
     .align      8
 .Lconst.double.8:
     .quad       -4606056518893174784 # -5
-    .section .rodata
     .align      8
 .Lconst.double.9:
     .quad       -4607182418800017408 # -4
-    .section .rodata
     .align      8
 .Lconst.double.10:
     .quad       4617315517961601024 # 5

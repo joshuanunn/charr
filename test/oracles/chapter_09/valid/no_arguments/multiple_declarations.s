@@ -1,5 +1,5 @@
-    .globl      main
     .text
+    .globl      main
 main:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -11,7 +11,6 @@ main:
     popq        %rbp
     ret
     .globl      f
-    .text
 f:
     pushq       %rbp
     movq        %rsp, %rbp

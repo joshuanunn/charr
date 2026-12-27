@@ -1,5 +1,5 @@
-    .globl      multi_path
     .text
+    .globl      multi_path
 multi_path:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -15,7 +15,6 @@ multi_path:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp

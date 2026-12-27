@@ -1,5 +1,5 @@
-    .globl      check_args
     .text
+    .globl      check_args
 check_args:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -30,7 +30,6 @@ check_args:
     popq        %rbp
     ret
     .globl      return_double
-    .text
 return_double:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -39,7 +38,6 @@ return_double:
     popq        %rbp
     ret
     .globl      check_assignment
-    .text
 check_assignment:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -55,7 +53,6 @@ check_assignment:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -107,15 +104,13 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
-    .section .rodata
+    .section    .rodata
     .align      8
 .Lconst.double.0:
     .quad       -4604930618986332160 # -6
-    .section .rodata
     .align      8
 .Lconst.double.1:
     .quad       4895412794951729152 # 1.8446744073709552e+19
-    .section .rodata
     .align      8
 .Lconst.double.2:
     .quad       4617202927970916762 # 4.9000000000000004

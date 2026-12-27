@@ -1,5 +1,5 @@
-    .globl      uint_to_double
     .text
+    .globl      uint_to_double
 uint_to_double:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -13,7 +13,6 @@ uint_to_double:
     popq        %rbp
     ret
     .globl      ulong_to_double
-    .text
 ulong_to_double:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -41,7 +40,6 @@ ulong_to_double:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -186,27 +184,22 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
-    .section .rodata
+    .section    .rodata
     .align      8
 .Lconst.double.0:
     .quad       4652007308841189376 # 1000
-    .section .rodata
     .align      8
 .Lconst.double.1:
     .quad       4751297606674546688 # 4294967200
-    .section .rodata
     .align      8
 .Lconst.double.2:
     .quad       4773850793662611456 # 138512825844
-    .section .rodata
     .align      8
 .Lconst.double.3:
     .quad       4891397476574358656 # 1.0223372036854776e+19
-    .section .rodata
     .align      8
 .Lconst.double.4:
     .quad       4890909195324358656 # 9.2233720368547758e+18
-    .section .rodata
     .align      8
 .Lconst.double.5:
     .quad       4890909195324358657 # 9.2233720368547779e+18

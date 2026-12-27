@@ -1,5 +1,5 @@
-    .globl      test_sum
     .text
+    .globl      test_sum
 test_sum:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -45,7 +45,6 @@ test_sum:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp

@@ -1,5 +1,5 @@
-    .globl      set_globvar
     .text
+    .globl      set_globvar
 set_globvar:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -12,7 +12,6 @@ set_globvar:
     popq        %rbp
     ret
     .globl      callee
-    .text
 callee:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -28,7 +27,6 @@ callee:
     popq        %rbp
     ret
     .globl      target
-    .text
 target:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -46,7 +44,6 @@ target:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp

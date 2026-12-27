@@ -1,5 +1,5 @@
-    .globl      compare_constants
     .text
+    .globl      compare_constants
 compare_constants:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -8,7 +8,6 @@ compare_constants:
     popq        %rbp
     ret
     .globl      compare_constants_2
-    .text
 compare_constants_2:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -17,7 +16,6 @@ compare_constants_2:
     popq        %rbp
     ret
     .globl      l_geq_2_60
-    .text
 l_geq_2_60:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -31,7 +29,6 @@ l_geq_2_60:
     popq        %rbp
     ret
     .globl      uint_max_leq_l
-    .text
 uint_max_leq_l:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -45,7 +42,6 @@ uint_max_leq_l:
     popq        %rbp
     ret
     .globl      l_eq_l2
-    .text
 l_eq_l2:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -59,7 +55,6 @@ l_eq_l2:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -152,13 +147,12 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
-    .globl      l
     .bss
+    .globl      l
     .align      8
 l:
     .zero       8
     .globl      l2
-    .bss
     .align      8
 l2:
     .zero       8

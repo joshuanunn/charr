@@ -1,5 +1,5 @@
-    .globl      fun
     .text
+    .globl      fun
 fun:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -34,7 +34,6 @@ fun:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -48,11 +47,10 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
-    .section .rodata
+    .section    .rodata
     .align      8
 .Lconst.double.0:
     .quad       4611686018427387904 # 2
-    .section .rodata
     .align      8
 .Lconst.double.1:
     .quad       4607182418800017408 # 1

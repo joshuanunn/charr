@@ -1,5 +1,5 @@
-    .globl      fib
     .text
+    .globl      fib
 fib:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -33,7 +33,6 @@ fib:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp

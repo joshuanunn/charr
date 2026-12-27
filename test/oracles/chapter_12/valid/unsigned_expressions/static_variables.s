@@ -1,5 +1,5 @@
-    .globl      main
     .text
+    .globl      main
 main:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -51,8 +51,8 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
-    .globl      zero_long
     .bss
+    .globl      zero_long
     .align      8
 zero_long:
     .zero       8
@@ -60,8 +60,8 @@ zero_long:
     .align      8
 x:
     .quad       9223372036854775803
-    .globl      zero_int
     .bss
+    .globl      zero_int
     .align      4
 zero_int:
     .zero       4

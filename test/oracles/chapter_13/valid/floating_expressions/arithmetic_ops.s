@@ -1,5 +1,5 @@
-    .globl      addition
     .text
+    .globl      addition
 addition:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -21,7 +21,6 @@ addition:
     popq        %rbp
     ret
     .globl      subtraction
-    .text
 subtraction:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -43,7 +42,6 @@ subtraction:
     popq        %rbp
     ret
     .globl      multiplication
-    .text
 multiplication:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -65,7 +63,6 @@ multiplication:
     popq        %rbp
     ret
     .globl      division
-    .text
 division:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -87,7 +84,6 @@ division:
     popq        %rbp
     ret
     .globl      negation
-    .text
 negation:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -114,7 +110,6 @@ negation:
     popq        %rbp
     ret
     .globl      complex_expression
-    .text
 complex_expression:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -146,7 +141,6 @@ complex_expression:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -227,82 +221,66 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
-    .globl      four
     .data
+    .globl      four
     .align      8
 four:
     .quad       4616189618054758400 # 4
     .globl      point_one
-    .data
     .align      8
 point_one:
     .quad       4591870180066957722 # 0.10000000000000001
     .globl      two
-    .data
     .align      8
 two:
     .quad       4611686018427387904 # 2
     .globl      point_two
-    .data
     .align      8
 point_two:
     .quad       4596373779694328218 # 0.20000000000000001
     .globl      three
-    .data
     .align      8
 three:
     .quad       4613937818241073152 # 3
     .globl      twelveE30
-    .data
     .align      8
 twelveE30:
     .quad       5071878651310008751 # 1.1999999999999999e+31
     .globl      point_three
-    .data
     .align      8
 point_three:
     .quad       4599075939470750515 # 0.29999999999999999
-    .section .rodata
+    .section    .rodata
     .align      8
 .Lconst.double.0:
     .quad       4599075939470750516 # 0.30000000000000004
-    .section .rodata
     .align      8
 .Lconst.double.1:
     .quad       4607182418800017408 # 1
-    .section .rodata
     .align      8
 .Lconst.double.2:
     .quad       4613937818241073152 # 3
-    .section .rodata
     .align      8
 .Lconst.double.3:
     .quad       4576918229304087675 # 0.01
-    .section .rodata
     .align      8
 .Lconst.double.4:
     .quad       4569063951553953530 # 0.0030000000000000001
-    .section .rodata
     .align      8
 .Lconst.double.5:
     .quad       4619567317775286272 # 7
-    .section .rodata
     .align      8
 .Lconst.double.6:
     .quad       4615063718147915776 # 3.5
-    .section .rodata
     .align      16
 .Lconst.double.7:
     .quad       -9223372036854775808 # -0
-    .section .rodata
     .align      8
 .Lconst.double.8:
     .quad       5071878651310008751 # 1.1999999999999999e+31
-    .section .rodata
     .align      8
 .Lconst.double.9:
     .quad       4638672431819522048 # 127.5
-    .section .rodata
     .align      8
 .Lconst.double.10:
     .quad       -4575780366710734848 # -505

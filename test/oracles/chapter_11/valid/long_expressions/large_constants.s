@@ -1,5 +1,5 @@
-    .globl      add_large
     .text
+    .globl      add_large
 add_large:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -19,7 +19,6 @@ add_large:
     popq        %rbp
     ret
     .globl      subtract_large
-    .text
 subtract_large:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -38,7 +37,6 @@ subtract_large:
     popq        %rbp
     ret
     .globl      multiply_by_large
-    .text
 multiply_by_large:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -60,7 +58,6 @@ multiply_by_large:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -105,8 +102,8 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
-    .globl      x
     .data
+    .globl      x
     .align      8
 x:
     .quad       5

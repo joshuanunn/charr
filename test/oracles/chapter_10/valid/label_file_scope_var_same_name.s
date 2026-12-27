@@ -1,5 +1,5 @@
-    .globl      main
     .text
+    .globl      main
 main:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -7,8 +7,8 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
-    .globl      x
     .bss
+    .globl      x
     .align      4
 x:
     .zero       4

@@ -1,5 +1,5 @@
-    .globl      target_negate
     .text
+    .globl      target_negate
 target_negate:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -8,7 +8,6 @@ target_negate:
     popq        %rbp
     ret
     .globl      target_negate_zero
-    .text
 target_negate_zero:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -17,7 +16,6 @@ target_negate_zero:
     popq        %rbp
     ret
     .globl      target_not
-    .text
 target_not:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -26,7 +24,6 @@ target_not:
     popq        %rbp
     ret
     .globl      target_not_zero
-    .text
 target_not_zero:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -35,7 +32,6 @@ target_not_zero:
     popq        %rbp
     ret
     .globl      target_complement
-    .text
 target_complement:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -44,7 +40,6 @@ target_complement:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -121,13 +116,12 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
-    .globl      two
     .data
+    .globl      two
     .align      4
 two:
     .long       2
     .globl      three
-    .data
     .align      4
 three:
     .long       3

@@ -1,5 +1,5 @@
-    .globl      main
     .text
+    .globl      main
 main:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -20,8 +20,8 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
-    .globl      glob
     .data
+    .globl      glob
     .align      8
 glob:
     .quad       4613937818241073152 # 3

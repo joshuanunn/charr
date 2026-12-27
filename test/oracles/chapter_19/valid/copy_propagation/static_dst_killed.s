@@ -1,5 +1,5 @@
-    .globl      update_x
     .text
+    .globl      update_x
 update_x:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -9,7 +9,6 @@ update_x:
     popq        %rbp
     ret
     .globl      target
-    .text
 target:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -22,7 +21,6 @@ target:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -53,8 +51,8 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
-    .globl      x
     .bss
+    .globl      x
     .align      4
 x:
     .zero       4

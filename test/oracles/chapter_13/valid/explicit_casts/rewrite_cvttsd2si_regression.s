@@ -1,5 +1,5 @@
-    .globl      main
     .text
+    .globl      main
 main:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -163,7 +163,6 @@ main:
     popq        %rbp
     ret
     .globl      check_12_ints
-    .text
 check_12_ints:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -360,16 +359,15 @@ check_12_ints:
     movq        %rbp, %rsp
     popq        %rbp
     ret
-    .globl      glob
     .data
+    .globl      glob
     .align      8
 glob:
     .quad       4662219572839972864 # 5000
-    .section .rodata
+    .section    .rodata
     .align      8
 .Lconst.double.0:
     .quad       4662218473328345088 # 4999
-    .section .rodata
     .align      8
 .Lconst.double.1:
     .quad       4662205279188811776 # 4987

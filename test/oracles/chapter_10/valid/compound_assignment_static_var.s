@@ -1,5 +1,5 @@
-    .globl      f
     .text
+    .globl      f
 f:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -78,7 +78,6 @@ f:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -97,7 +96,6 @@ main:
     .align      4
 l.3:
     .long       48
-    .data
     .align      4
 k.2:
     .long       1
@@ -105,7 +103,6 @@ k.2:
     .align      4
 i.0:
     .zero       4
-    .bss
     .align      4
 j.1:
     .zero       4

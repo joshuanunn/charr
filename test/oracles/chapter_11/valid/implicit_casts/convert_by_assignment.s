@@ -1,5 +1,5 @@
-    .globl      return_truncated_long
     .text
+    .globl      return_truncated_long
 return_truncated_long:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -12,7 +12,6 @@ return_truncated_long:
     popq        %rbp
     ret
     .globl      return_extended_int
-    .text
 return_extended_int:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -25,7 +24,6 @@ return_extended_int:
     popq        %rbp
     ret
     .globl      truncate_on_assignment
-    .text
 truncate_on_assignment:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -43,7 +41,6 @@ truncate_on_assignment:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp

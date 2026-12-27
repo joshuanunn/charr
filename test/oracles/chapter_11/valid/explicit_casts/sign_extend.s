@@ -1,5 +1,5 @@
-    .globl      sign_extend
     .text
+    .globl      sign_extend
 sign_extend:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -19,7 +19,6 @@ sign_extend:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp

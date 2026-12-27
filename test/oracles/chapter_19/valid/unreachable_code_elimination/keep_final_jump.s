@@ -1,5 +1,5 @@
-    .globl      f
     .text
+    .globl      f
 f:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -20,7 +20,6 @@ f:
 .Lf.if.en.1:
     jmp         .Lloop.st.1
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp

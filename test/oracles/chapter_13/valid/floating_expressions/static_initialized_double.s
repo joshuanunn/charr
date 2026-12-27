@@ -1,5 +1,5 @@
-    .globl      return_static_variable
     .text
+    .globl      return_static_variable
 return_static_variable:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -18,7 +18,6 @@ return_static_variable:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -79,19 +78,16 @@ main:
     .align      8
 d.0:
     .quad       4602678819172646912 # 0.5
-    .section .rodata
+    .section    .rodata
     .align      8
 .Lconst.double.0:
     .quad       4607182418800017408 # 1
-    .section .rodata
     .align      8
 .Lconst.double.1:
     .quad       4602678819172646912 # 0.5
-    .section .rodata
     .align      8
 .Lconst.double.2:
     .quad       4609434218613702656 # 1.5
-    .section .rodata
     .align      8
 .Lconst.double.3:
     .quad       4612811918334230528 # 2.5

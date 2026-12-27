@@ -1,5 +1,5 @@
-    .globl      test_jz
     .text
+    .globl      test_jz
 test_jz:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -22,7 +22,6 @@ test_jz:
     popq        %rbp
     ret
     .globl      test_jnz
-    .text
 test_jnz:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -45,7 +44,6 @@ test_jnz:
     popq        %rbp
     ret
     .globl      test_binary
-    .text
 test_binary:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -79,7 +77,6 @@ test_binary:
     popq        %rbp
     ret
     .globl      test_unary
-    .text
 test_unary:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -98,7 +95,6 @@ test_unary:
     popq        %rbp
     ret
     .globl      f
-    .text
 f:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -112,7 +108,6 @@ f:
     popq        %rbp
     ret
     .globl      test_funcall
-    .text
 test_funcall:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -131,7 +126,6 @@ test_funcall:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp

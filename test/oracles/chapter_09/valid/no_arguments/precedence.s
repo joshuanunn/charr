@@ -1,5 +1,5 @@
-    .globl      three
     .text
+    .globl      three
 three:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -8,7 +8,6 @@ three:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp

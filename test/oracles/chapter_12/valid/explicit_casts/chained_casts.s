@@ -1,5 +1,5 @@
-    .globl      main
     .text
+    .globl      main
 main:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -36,8 +36,8 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
-    .globl      ui
     .data
+    .globl      ui
     .align      4
 ui:
     .long       4294967200

@@ -1,5 +1,5 @@
-    .globl      lt
     .text
+    .globl      lt
 lt:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -17,7 +17,6 @@ lt:
     popq        %rbp
     ret
     .globl      tern_double_flag
-    .text
 tern_double_flag:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -55,7 +54,6 @@ tern_double_flag:
     popq        %rbp
     ret
     .globl      tern_double_result
-    .text
 tern_double_result:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -75,7 +73,6 @@ tern_double_result:
     popq        %rbp
     ret
     .globl      multiply
-    .text
 multiply:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -97,7 +94,6 @@ multiply:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -197,40 +193,33 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
-    .globl      ten
     .data
+    .globl      ten
     .align      4
 ten:
     .long       10
-    .section .rodata
+    .section    .rodata
     .align      8
 .Lconst.double.0:
     .quad       4617315517961601024 # 5
-    .section .rodata
     .align      8
 .Lconst.double.1:
     .quad       4890909195324358657 # 9.2233720368547779e+18
-    .section .rodata
     .align      8
 .Lconst.double.2:
     .quad       4622241330054037504 # 10.75
-    .section .rodata
     .align      8
 .Lconst.double.3:
     .quad       -4377498837804116994 # -9007199254751228
-    .section .rodata
     .align      8
 .Lconst.double.4:
     .quad       4626322717216342016 # 20
-    .section .rodata
     .align      8
 .Lconst.double.5:
     .quad       4895412794951729152 # 1.8446744073709552e+19
-    .section .rodata
     .align      8
 .Lconst.double.6:
     .quad       0 # 0
-    .section .rodata
     .align      8
 .Lconst.double.7:
     .quad       4621819117588971520 # 10

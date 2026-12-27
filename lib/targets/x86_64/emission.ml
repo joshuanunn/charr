@@ -1,3 +1,4 @@
+type section = Text | Rodata | Data | Bss
 type operand_width = Byte | Long | Quad | Xmm
 
 let emit_cc (o : Asm.cond_code) : string =
@@ -248,7 +249,6 @@ let emit_top_level (f : Asm.top_level) (a_env : Symtab.t) : string list =
       in
       let prologue =
         [
-          format_bare_instruction ".text";
           format_function name;
           format_instruction "pushq" "%rbp";
           format_instruction "movq" "%rsp, %rbp";
@@ -262,7 +262,6 @@ let emit_top_level (f : Asm.top_level) (a_env : Symtab.t) : string list =
   | StaticConstant { name; alignment; init } ->
       let directive, value = static_init_directive init in
       [
-        format_bare_instruction ".section .rodata";
         format_instruction ".align" (string_of_int alignment);
         format_function (data_label name a_env);
         format_directive directive value (static_init_comment init);
@@ -272,20 +271,40 @@ let emit_top_level (f : Asm.top_level) (a_env : Symtab.t) : string list =
         if global then [ format_instruction ".globl" name ] else []
       in
       let directive, value = static_init_directive init in
-      let region = if is_zero_init init then ".bss" else ".data" in
       global_directive
       @ [
-          format_bare_instruction region;
           format_instruction ".align" (string_of_int alignment);
           format_function name;
           format_directive directive value (static_init_comment init);
         ]
 
+let section_of_top_level : Asm.top_level -> section = function
+  | Function _ -> Text
+  | StaticConstant _ -> Rodata
+  | StaticVariable { init; _ } -> if is_zero_init init then Bss else Data
+
+let section_header : section -> string = function
+  | Text -> format_bare_instruction ".text"
+  | Rodata -> format_instruction ".section" ".rodata"
+  | Data -> format_bare_instruction ".data"
+  | Bss -> format_bare_instruction ".bss"
+
+let emit_sections (items : Asm.top_level list) (a_env : Symtab.t) : string list
+    =
+  let _, rev_lines =
+    List.fold_left
+      (fun (current, acc) item ->
+        let section = section_of_top_level item in
+        let header =
+          if current = Some section then [] else [ section_header section ]
+        in
+        (Some section, List.rev_append (header @ emit_top_level item a_env) acc))
+      (None, []) items
+  in
+  List.rev rev_lines
+
 let apply (Asm.Program p) (a_env : Symtab.t) : string =
   let footer =
-    [ format_instruction ".section" ".note.GNU-stack,\"\",@progbits\n" ]
+    [ format_instruction ".section" ".note.GNU-stack,\"\",@progbits" ]
   in
-  let emit_funcs =
-    List.map (function f -> String.concat "\n" (emit_top_level f a_env)) p
-  in
-  String.concat "\n" (emit_funcs @ footer)
+  String.concat "\n" (emit_sections p a_env @ footer) ^ "\n"

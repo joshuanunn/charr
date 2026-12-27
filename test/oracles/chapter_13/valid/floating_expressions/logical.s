@@ -1,5 +1,5 @@
-    .globl      main
     .text
+    .globl      main
 main:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -218,23 +218,20 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
-    .globl      non_zero
     .data
+    .globl      non_zero
     .align      8
 non_zero:
     .quad       4307583784117748259 # 9.9999999999999995e-21
     .globl      rounded_to_zero
-    .data
     .align      8
 rounded_to_zero:
     .quad       0 # 0
     .globl      one
-    .data
     .align      8
 one:
     .quad       4607182418800017408 # 1
     .globl      zero
-    .data
     .align      8
 zero:
     .quad       0 # 0

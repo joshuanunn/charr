@@ -1,5 +1,5 @@
-    .globl      int_to_double
     .text
+    .globl      int_to_double
 int_to_double:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -12,7 +12,6 @@ int_to_double:
     popq        %rbp
     ret
     .globl      long_to_double
-    .text
 long_to_double:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -25,7 +24,6 @@ long_to_double:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -68,11 +66,10 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
-    .section .rodata
+    .section    .rodata
     .align      8
 .Lconst.double.0:
     .quad       -4541763675970600960 # -100000
-    .section .rodata
     .align      8
 .Lconst.double.1:
     .quad       -4377498837804116994 # -9007199254751228

@@ -1,5 +1,5 @@
-    .globl      inner_loop1
     .text
+    .globl      inner_loop1
 inner_loop1:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -85,7 +85,6 @@ inner_loop1:
     popq        %rbp
     ret
     .globl      inner_loop2
-    .text
 inner_loop2:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -249,7 +248,6 @@ inner_loop2:
     popq        %rbp
     ret
     .globl      inner_loop3
-    .text
 inner_loop3:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -491,7 +489,6 @@ inner_loop3:
     popq        %rbp
     ret
     .globl      inner_loop4
-    .text
 inner_loop4:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -527,7 +524,6 @@ inner_loop4:
     popq        %rbp
     ret
     .globl      validate
-    .text
 validate:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -613,7 +609,6 @@ validate:
     popq        %rbp
     ret
     .globl      target
-    .text
 target:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -766,7 +761,6 @@ target:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp

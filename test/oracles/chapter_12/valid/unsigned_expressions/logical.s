@@ -1,5 +1,5 @@
-    .globl      not
     .text
+    .globl      not
 not:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -13,7 +13,6 @@ not:
     popq        %rbp
     ret
     .globl      if_cond
-    .text
 if_cond:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -31,7 +30,6 @@ if_cond:
     popq        %rbp
     ret
     .globl      and
-    .text
 and:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -52,7 +50,6 @@ and:
     popq        %rbp
     ret
     .globl      or
-    .text
 or:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -73,7 +70,6 @@ or:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp

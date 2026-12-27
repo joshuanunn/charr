@@ -1,5 +1,5 @@
-    .globl      main
     .text
+    .globl      main
 main:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -162,73 +162,59 @@ main:
 i:
     .long       4
     .globl      ul
-    .data
     .align      8
 ul:
     .quad       18446744073709549568
     .globl      d4
-    .data
     .align      8
 d4:
     .quad       4886405595696988162 # 4.61168601842739e+18
     .globl      uninitialized
-    .data
     .align      8
 uninitialized:
     .quad       0 # 0
     .globl      d6
-    .data
     .align      8
 d6:
     .quad       4886405595696988162 # 4.61168601842739e+18
     .globl      d1
-    .data
     .align      8
 d1:
     .quad       4746794007244308480 # 2147483647
     .globl      d3
-    .data
     .align      8
 d3:
     .quad       4886405595696988162 # 4.61168601842739e+18
     .globl      d7
-    .data
     .align      8
 d7:
     .quad       4890909195324358656 # 9.2233720368547758e+18
     .globl      d2
-    .data
     .align      8
 d2:
     .quad       4751297606873776128 # 4294967295
     .globl      u
-    .data
     .align      4
 u:
     .long       4294967292
     .globl      l
-    .data
     .align      8
 l:
     .quad       4611686018427389952
     .globl      d5
-    .data
     .align      8
 d5:
     .quad       4890909195324358656 # 9.2233720368547758e+18
-    .section .rodata
+    .section    .rodata
     .align      8
 .Lconst.double.0:
     .quad       4746794007244308480 # 2147483647
-    .section .rodata
     .align      8
 .Lconst.double.1:
     .quad       4751297606873776128 # 4294967295
-    .section .rodata
     .align      8
 .Lconst.double.2:
     .quad       4886405595696988162 # 4.61168601842739e+18
-    .section .rodata
     .align      8
 .Lconst.double.3:
     .quad       4890909195324358656 # 9.2233720368547758e+18

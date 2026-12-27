@@ -1,5 +1,5 @@
-    .globl      my_function
     .text
+    .globl      my_function
 my_function:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -22,7 +22,6 @@ my_function:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp

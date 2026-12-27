@@ -1,5 +1,5 @@
-    .globl      non_zero
     .text
+    .globl      non_zero
 non_zero:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -17,7 +17,6 @@ non_zero:
     popq        %rbp
     ret
     .globl      multiply_by_large_num
-    .text
 multiply_by_large_num:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -33,7 +32,6 @@ multiply_by_large_num:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -62,15 +60,13 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
-    .section .rodata
+    .section    .rodata
     .align      8
 .Lconst.double.0:
     .quad       4910523509831470144 # 2e+20
-    .section .rodata
     .align      8
 .Lconst.double.1:
     .quad       5060 # 2.4999721679567075e-320
-    .section .rodata
     .align      8
 .Lconst.double.2:
     .quad       129137177503090306 # 4.999944335913415e-300

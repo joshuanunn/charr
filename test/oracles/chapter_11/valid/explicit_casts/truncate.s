@@ -1,5 +1,5 @@
-    .globl      truncate
     .text
+    .globl      truncate
 truncate:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -17,7 +17,6 @@ truncate:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp

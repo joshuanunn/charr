@@ -1,5 +1,5 @@
-    .globl      int_to_ulong
     .text
+    .globl      int_to_ulong
 int_to_ulong:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -17,7 +17,6 @@ int_to_ulong:
     popq        %rbp
     ret
     .globl      uint_to_long
-    .text
 uint_to_long:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -35,7 +34,6 @@ uint_to_long:
     popq        %rbp
     ret
     .globl      uint_to_ulong
-    .text
 uint_to_ulong:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -53,7 +51,6 @@ uint_to_ulong:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp

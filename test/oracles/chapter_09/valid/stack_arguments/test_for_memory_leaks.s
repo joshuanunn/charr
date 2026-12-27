@@ -1,5 +1,5 @@
-    .globl      lots_of_args
     .text
+    .globl      lots_of_args
 lots_of_args:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -37,7 +37,6 @@ lots_of_args:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp

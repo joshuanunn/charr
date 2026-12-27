@@ -1,5 +1,5 @@
-    .globl      int_gt_uint
     .text
+    .globl      int_gt_uint
 int_gt_uint:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -17,7 +17,6 @@ int_gt_uint:
     popq        %rbp
     ret
     .globl      int_gt_ulong
-    .text
 int_gt_ulong:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -35,7 +34,6 @@ int_gt_ulong:
     popq        %rbp
     ret
     .globl      uint_gt_long
-    .text
 uint_gt_long:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -53,7 +51,6 @@ uint_gt_long:
     popq        %rbp
     ret
     .globl      uint_lt_ulong
-    .text
 uint_lt_ulong:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -71,7 +68,6 @@ uint_lt_ulong:
     popq        %rbp
     ret
     .globl      long_gt_ulong
-    .text
 long_gt_ulong:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -89,7 +85,6 @@ long_gt_ulong:
     popq        %rbp
     ret
     .globl      ternary_int_uint
-    .text
 ternary_int_uint:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -119,7 +114,6 @@ ternary_int_uint:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp

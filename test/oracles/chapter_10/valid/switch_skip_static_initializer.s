@@ -1,5 +1,5 @@
-    .globl      main
     .text
+    .globl      main
 main:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -32,7 +32,6 @@ main:
 x.0:
     .long       10
     .globl      a
-    .data
     .align      4
 a:
     .long       3

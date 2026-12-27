@@ -1,5 +1,5 @@
-    .globl      fun
     .text
+    .globl      fun
 fun:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -441,7 +441,6 @@ fun:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -471,43 +470,34 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
-    .section .rodata
+    .section    .rodata
     .align      8
 .Lconst.double.0:
     .quad       4607182418800017408 # 1
-    .section .rodata
     .align      8
 .Lconst.double.1:
     .quad       4625196817309499392 # 16
-    .section .rodata
     .align      8
 .Lconst.double.2:
     .quad       4624070917402656768 # 14
-    .section .rodata
     .align      8
 .Lconst.double.3:
     .quad       4622945017495814144 # 12
-    .section .rodata
     .align      8
 .Lconst.double.4:
     .quad       4621819117588971520 # 10
-    .section .rodata
     .align      8
 .Lconst.double.5:
     .quad       4620693217682128896 # 8
-    .section .rodata
     .align      8
 .Lconst.double.6:
     .quad       4618441417868443648 # 6
-    .section .rodata
     .align      8
 .Lconst.double.7:
     .quad       4616189618054758400 # 4
-    .section .rodata
     .align      8
 .Lconst.double.8:
     .quad       4611686018427387904 # 2
-    .section .rodata
     .align      8
 .Lconst.double.9:
     .quad       4625759767262920704 # 18

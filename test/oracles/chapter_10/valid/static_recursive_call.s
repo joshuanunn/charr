@@ -1,5 +1,5 @@
-    .globl      print_alphabet
     .text
+    .globl      print_alphabet
 print_alphabet:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -28,7 +28,6 @@ print_alphabet:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp

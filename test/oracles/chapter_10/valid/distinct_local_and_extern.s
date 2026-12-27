@@ -1,5 +1,5 @@
-    .globl      return_a
     .text
+    .globl      return_a
 return_a:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -8,7 +8,6 @@ return_a:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -33,8 +32,8 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
-    .globl      a
     .data
+    .globl      a
     .align      4
 a:
     .long       5
