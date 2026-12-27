@@ -20,7 +20,7 @@ The demo is the same compiler compiled to JavaScript with `js_of_ocaml`, running
 
 ### Expressions & Operators
 - Integer constants: `42`, `42u`, `42l`, `42ul`
-- Double constants: `3.14`, `.5`, `2.`, `1e10`, `1.53-3`
+- Double constants: `3.14`, `.5`, `2.`, `1e10`, `1.5e-3`
 - Unary operators: `-`, `~`
 - Binary arithmetic operators: `+`, `-`, `*`, `/`, `%`
 - Logical operators: `&&`, `||`, `!`
