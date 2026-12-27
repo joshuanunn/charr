@@ -1708,7 +1708,7 @@ int main(void) {
     return popcount(~0ul);  // Returns 64
 }
 ` },
-  { label: "Function arguments", code: `/*
+  { label: "Function arguments (int)", code: `/*
  * The System V AMD64 calling convention.
  *
  * The rules defining how Linux expects function arguments and return
@@ -1751,6 +1751,45 @@ int sum(int a, int b, int c, int d, int e, int f, int g) {
 
 int main(void) {
     return sum(1, 2, 3, 4, 5, 6, 7);  // Returns 28
+}
+` },
+  { label: "Function arguments (mixed)", code: `/*
+ * Mixing integer and double arguments (System V AMD64).
+ *
+ * Integer and floating-point arguments are assigned registers
+ * independently:
+ *   - Integers:  rdi, rsi, rdx, rcx, r8, r9
+ *   - Doubles:   xmm0, xmm1, ... xmm7
+ * Declaration order only matters within each kind. Here:
+ *     a -> edi    b -> xmm0
+ *     c -> esi    d -> xmm1
+ *     e -> rdx    f -> xmm2
+ * A double result (here) is returned in xmm0, whereas an int
+ * would be returned in eax.
+ *
+ * Look in the Assembly tab:
+ *   - In main: the doubles are loaded from a constant pool into
+ *     xmm0-xmm2 and the integers moved into edi, esi and rdx.
+ *   - In main: the literal 5 is an int, so it is sign-extended
+ *     (movslq) to match the long parameter e before it is moved
+ *     to rdx. With the optimiser on, this folds to movq $5, %rdx.
+ *   - In mix: each register is spilled to its own stack slot,
+ *     then the sum is built with addsd and cvtsi2sd conversions
+ *     for the integer terms.
+ *   - After the call, cvttsd2sil truncates the double result in
+ *     xmm0 to an int.
+ *
+ * Try:
+ *   - Swap the order of b and c in the declaration and call, and
+ *     see that the same registers are used for each kind.
+ */
+
+double mix(int a, double b, int c, double d, long e, double f) {
+    return a + b + c + d + e + f;
+}
+
+int main(void) {
+    return (int) mix(1, 2.0, 3, 4.0, 5, 6.0);  // Returns 21
 }
 ` },
   { label: "Linkage and storage", code: `/*
