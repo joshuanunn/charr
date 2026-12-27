@@ -1,4 +1,4 @@
-    .text
+    .section    .text
     .globl      test_sum
 test_sum:
     pushq       %rbp

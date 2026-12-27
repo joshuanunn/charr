@@ -1,4 +1,4 @@
-    .text
+    .section    .text
     .globl      add_large
 add_large:
     pushq       %rbp
@@ -102,7 +102,7 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
-    .data
+    .section    .data
     .globl      x
     .align      8
 x:

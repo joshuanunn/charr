@@ -284,10 +284,10 @@ let section_of_top_level : Asm.top_level -> section = function
   | StaticVariable { init; _ } -> if is_zero_init init then Bss else Data
 
 let section_header : section -> string = function
-  | Text -> format_bare_instruction ".text"
+  | Text -> format_instruction ".section" ".text"
   | Rodata -> format_instruction ".section" ".rodata"
-  | Data -> format_bare_instruction ".data"
-  | Bss -> format_bare_instruction ".bss"
+  | Data -> format_instruction ".section" ".data"
+  | Bss -> format_instruction ".section" ".bss"
 
 let emit_sections (items : Asm.top_level list) (a_env : Symtab.t) : string list
     =

@@ -1,4 +1,4 @@
-    .text
+    .section    .text
     .globl      target_negate
 target_negate:
     pushq       %rbp
@@ -116,7 +116,7 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
-    .data
+    .section    .data
     .globl      two
     .align      4
 two:

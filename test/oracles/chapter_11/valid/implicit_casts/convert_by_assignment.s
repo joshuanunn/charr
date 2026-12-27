@@ -1,4 +1,4 @@
-    .text
+    .section    .text
     .globl      return_truncated_long
 return_truncated_long:
     pushq       %rbp

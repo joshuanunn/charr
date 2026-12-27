@@ -1,4 +1,4 @@
-    .text
+    .section    .text
     .globl      main
 main:
     pushq       %rbp
@@ -142,7 +142,7 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
-    .data
+    .section    .data
     .globl      zero
     .align      8
 zero:

@@ -1,4 +1,4 @@
-    .text
+    .section    .text
     .globl      sign_extend
 sign_extend:
     pushq       %rbp

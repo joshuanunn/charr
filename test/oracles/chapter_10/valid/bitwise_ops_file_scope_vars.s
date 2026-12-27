@@ -1,4 +1,4 @@
-    .text
+    .section    .text
     .globl      main
 main:
     pushq       %rbp
@@ -53,12 +53,12 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
-    .data
+    .section    .data
     .globl      x
     .align      4
 x:
     .long       1
-    .bss
+    .section    .bss
     .globl      y
     .align      4
 y:

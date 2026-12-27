@@ -1,4 +1,4 @@
-    .text
+    .section    .text
     .globl      not
 not:
     pushq       %rbp

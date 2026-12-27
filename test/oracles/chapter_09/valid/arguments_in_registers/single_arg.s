@@ -1,4 +1,4 @@
-    .text
+    .section    .text
     .globl      twice
 twice:
     pushq       %rbp

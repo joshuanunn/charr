@@ -1,4 +1,4 @@
-    .text
+    .section    .text
     .globl      check_args
 check_args:
     pushq       %rbp

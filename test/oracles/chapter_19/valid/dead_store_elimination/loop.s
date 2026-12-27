@@ -1,4 +1,4 @@
-    .text
+    .section    .text
     .globl      fib
 fib:
     pushq       %rbp

@@ -1,4 +1,4 @@
-    .text
+    .section    .text
     .globl      check_int
 check_int:
     pushq       %rbp

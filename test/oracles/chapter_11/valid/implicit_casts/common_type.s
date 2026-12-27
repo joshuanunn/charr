@@ -1,4 +1,4 @@
-    .text
+    .section    .text
     .globl      addition
 addition:
     pushq       %rbp
@@ -134,7 +134,7 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
-    .bss
+    .section    .bss
     .globl      i
     .align      4
 i:

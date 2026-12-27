@@ -1,4 +1,4 @@
-    .text
+    .section    .text
     .globl      lots_of_args
 lots_of_args:
     pushq       %rbp

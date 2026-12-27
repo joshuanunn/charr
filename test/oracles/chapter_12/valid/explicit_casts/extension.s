@@ -1,4 +1,4 @@
-    .text
+    .section    .text
     .globl      int_to_ulong
 int_to_ulong:
     pushq       %rbp

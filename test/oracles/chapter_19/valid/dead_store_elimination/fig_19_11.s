@@ -1,4 +1,4 @@
-    .text
+    .section    .text
     .globl      callee
 callee:
     pushq       %rbp

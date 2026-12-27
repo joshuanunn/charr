@@ -1,4 +1,4 @@
-    .text
+    .section    .text
     .globl      callee
 callee:
     pushq       %rbp
@@ -49,7 +49,7 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
-    .bss
+    .section    .bss
     .globl      x
     .align      4
 x:

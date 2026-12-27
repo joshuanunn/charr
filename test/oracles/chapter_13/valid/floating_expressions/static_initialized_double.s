@@ -1,4 +1,4 @@
-    .text
+    .section    .text
     .globl      return_static_variable
 return_static_variable:
     pushq       %rbp
@@ -74,7 +74,7 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
-    .data
+    .section    .data
     .align      8
 d.0:
     .quad       4602678819172646912 # 0.5

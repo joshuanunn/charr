@@ -1,4 +1,4 @@
-    .text
+    .section    .text
     .globl      get_x
 get_x:
     pushq       %rbp
@@ -20,7 +20,7 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
-    .data
+    .section    .data
     .globl      x
     .align      4
 x:

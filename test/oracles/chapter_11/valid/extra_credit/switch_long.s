@@ -1,4 +1,4 @@
-    .text
+    .section    .text
     .globl      switch_on_long
 switch_on_long:
     pushq       %rbp

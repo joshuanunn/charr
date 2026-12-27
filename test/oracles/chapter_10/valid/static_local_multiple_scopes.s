@@ -1,4 +1,4 @@
-    .text
+    .section    .text
     .globl      print_letters
 print_letters:
     pushq       %rbp
@@ -52,7 +52,7 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
-    .data
+    .section    .data
     .align      4
 i.1:
     .long       65

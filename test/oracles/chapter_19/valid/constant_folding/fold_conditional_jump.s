@@ -1,4 +1,4 @@
-    .text
+    .section    .text
     .globl      target_jz_to_jmp
 target_jz_to_jmp:
     pushq       %rbp

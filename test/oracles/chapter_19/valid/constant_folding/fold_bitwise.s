@@ -1,4 +1,4 @@
-    .text
+    .section    .text
     .globl      target_and
 target_and:
     pushq       %rbp

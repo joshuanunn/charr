@@ -1,4 +1,4 @@
-    .text
+    .section    .text
     .globl      test_jz
 test_jz:
     pushq       %rbp

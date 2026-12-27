@@ -1,4 +1,4 @@
-    .text
+    .section    .text
     .globl      update_static_or_global
 update_static_or_global:
     pushq       %rbp
@@ -110,7 +110,7 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
-    .bss
+    .section    .bss
     .globl      i
     .align      4
 i:

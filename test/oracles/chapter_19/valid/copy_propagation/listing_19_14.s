@@ -1,4 +1,4 @@
-    .text
+    .section    .text
     .globl      f
 f:
     pushq       %rbp
@@ -48,7 +48,7 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
-    .bss
+    .section    .bss
     .align      4
 total.1:
     .zero       4

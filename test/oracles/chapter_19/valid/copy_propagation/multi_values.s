@@ -1,4 +1,4 @@
-    .text
+    .section    .text
     .globl      multi_path
 multi_path:
     pushq       %rbp

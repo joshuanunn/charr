@@ -1,4 +1,4 @@
-    .text
+    .section    .text
     .globl      compare_constants
 compare_constants:
     pushq       %rbp
@@ -147,7 +147,7 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
-    .bss
+    .section    .bss
     .globl      l
     .align      8
 l:

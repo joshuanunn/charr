@@ -1,4 +1,4 @@
-    .text
+    .section    .text
     .globl      inner_loop1
 inner_loop1:
     pushq       %rbp
@@ -771,11 +771,11 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
-    .bss
+    .section    .bss
     .align      4
 outer_flag:
     .zero       4
-    .data
+    .section    .data
     .align      4
 inner_flag:
     .long       1

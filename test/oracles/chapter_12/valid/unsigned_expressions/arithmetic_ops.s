@@ -1,4 +1,4 @@
-    .text
+    .section    .text
     .globl      addition
 addition:
     pushq       %rbp
@@ -247,7 +247,7 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
-    .bss
+    .section    .bss
     .globl      ui_b
     .align      4
 ui_b:

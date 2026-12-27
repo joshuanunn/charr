@@ -1,4 +1,4 @@
-    .text
+    .section    .text
     .globl      double_to_int
 double_to_int:
     pushq       %rbp

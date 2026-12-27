@@ -1,4 +1,4 @@
-    .text
+    .section    .text
     .globl      d
 d:
     pushq       %rbp

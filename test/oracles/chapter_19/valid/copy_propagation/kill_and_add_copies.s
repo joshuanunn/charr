@@ -1,4 +1,4 @@
-    .text
+    .section    .text
     .globl      set_globvar
 set_globvar:
     pushq       %rbp
@@ -75,7 +75,7 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
-    .bss
+    .section    .bss
     .align      4
 globvar:
     .zero       4

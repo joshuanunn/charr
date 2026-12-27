@@ -1,4 +1,4 @@
-    .text
+    .section    .text
     .globl      switch_on_uint
 switch_on_uint:
     pushq       %rbp

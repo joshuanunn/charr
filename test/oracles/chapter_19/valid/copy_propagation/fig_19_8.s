@@ -1,4 +1,4 @@
-    .text
+    .section    .text
     .globl      callee
 callee:
     pushq       %rbp
@@ -104,7 +104,7 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
-    .bss
+    .section    .bss
     .align      4
 called_counter:
     .zero       4

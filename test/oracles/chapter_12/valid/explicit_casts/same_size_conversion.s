@@ -1,4 +1,4 @@
-    .text
+    .section    .text
     .globl      uint_to_int
 uint_to_int:
     pushq       %rbp
