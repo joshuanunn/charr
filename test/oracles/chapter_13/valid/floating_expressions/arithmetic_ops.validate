@@ -1,0 +1,389 @@
+(Ast.Program
+   [(Ast.VarDecl
+       { Ast.name = (Ast.Identifier "point_one");
+         init =
+         (Some { Ast.e = (Ast.Constant (Ctype.ConstDouble 0.1)); typ = None });
+         var_type = Ctype.Double; storage = None });
+     (Ast.VarDecl
+        { Ast.name = (Ast.Identifier "point_two");
+          init =
+          (Some { Ast.e = (Ast.Constant (Ctype.ConstDouble 0.2)); typ = None
+                  });
+          var_type = Ctype.Double; storage = None });
+     (Ast.VarDecl
+        { Ast.name = (Ast.Identifier "point_three");
+          init =
+          (Some { Ast.e = (Ast.Constant (Ctype.ConstDouble 0.3)); typ = None
+                  });
+          var_type = Ctype.Double; storage = None });
+     (Ast.VarDecl
+        { Ast.name = (Ast.Identifier "two");
+          init =
+          (Some { Ast.e = (Ast.Constant (Ctype.ConstDouble 2.)); typ = None });
+          var_type = Ctype.Double; storage = None });
+     (Ast.VarDecl
+        { Ast.name = (Ast.Identifier "three");
+          init =
+          (Some { Ast.e = (Ast.Constant (Ctype.ConstDouble 3.)); typ = None });
+          var_type = Ctype.Double; storage = None });
+     (Ast.VarDecl
+        { Ast.name = (Ast.Identifier "four");
+          init =
+          (Some { Ast.e = (Ast.Constant (Ctype.ConstDouble 4.)); typ = None });
+          var_type = Ctype.Double; storage = None });
+     (Ast.VarDecl
+        { Ast.name = (Ast.Identifier "twelveE30");
+          init =
+          (Some { Ast.e = (Ast.Constant (Ctype.ConstDouble 1.2e+31));
+                  typ = None });
+          var_type = Ctype.Double; storage = None });
+     (Ast.FunDecl
+        { Ast.name = (Ast.Identifier "addition"); params = [];
+          body =
+          (Some (Ast.Block
+                   [(Ast.S
+                       (Ast.Return
+                          { Ast.e =
+                            Ast.Binary {op = Ast.Equal;
+                              left =
+                              { Ast.e =
+                                Ast.Binary {op = Ast.Add;
+                                  left =
+                                  { Ast.e =
+                                    (Ast.Var (Ast.Identifier "point_one"));
+                                    typ = (Some Ctype.Double) };
+                                  right =
+                                  { Ast.e =
+                                    (Ast.Var (Ast.Identifier "point_two"));
+                                    typ = (Some Ctype.Double) }};
+                                typ = (Some Ctype.Double) };
+                              right =
+                              { Ast.e =
+                                (Ast.Constant (Ctype.ConstDouble 0.3));
+                                typ = (Some Ctype.Double) }};
+                            typ = (Some Ctype.Int) }))
+                     ]));
+          fun_type = Ctype.FunType {params = []; ret = Ctype.Int};
+          storage = None });
+     (Ast.FunDecl
+        { Ast.name = (Ast.Identifier "subtraction"); params = [];
+          body =
+          (Some (Ast.Block
+                   [(Ast.S
+                       (Ast.Return
+                          { Ast.e =
+                            Ast.Binary {op = Ast.Equal;
+                              left =
+                              { Ast.e =
+                                Ast.Binary {op = Ast.Subtract;
+                                  left =
+                                  { Ast.e = (Ast.Var (Ast.Identifier "four"));
+                                    typ = (Some Ctype.Double) };
+                                  right =
+                                  { Ast.e =
+                                    (Ast.Constant (Ctype.ConstDouble 1.));
+                                    typ = (Some Ctype.Double) }};
+                                typ = (Some Ctype.Double) };
+                              right =
+                              { Ast.e = (Ast.Constant (Ctype.ConstDouble 3.));
+                                typ = (Some Ctype.Double) }};
+                            typ = (Some Ctype.Int) }))
+                     ]));
+          fun_type = Ctype.FunType {params = []; ret = Ctype.Int};
+          storage = None });
+     (Ast.FunDecl
+        { Ast.name = (Ast.Identifier "multiplication"); params = [];
+          body =
+          (Some (Ast.Block
+                   [(Ast.S
+                       (Ast.Return
+                          { Ast.e =
+                            Ast.Binary {op = Ast.Equal;
+                              left =
+                              { Ast.e =
+                                Ast.Binary {op = Ast.Multiply;
+                                  left =
+                                  { Ast.e =
+                                    (Ast.Constant (Ctype.ConstDouble 0.01));
+                                    typ = (Some Ctype.Double) };
+                                  right =
+                                  { Ast.e =
+                                    (Ast.Var (Ast.Identifier "point_three"));
+                                    typ = (Some Ctype.Double) }};
+                                typ = (Some Ctype.Double) };
+                              right =
+                              { Ast.e =
+                                (Ast.Constant (Ctype.ConstDouble 0.003));
+                                typ = (Some Ctype.Double) }};
+                            typ = (Some Ctype.Int) }))
+                     ]));
+          fun_type = Ctype.FunType {params = []; ret = Ctype.Int};
+          storage = None });
+     (Ast.FunDecl
+        { Ast.name = (Ast.Identifier "division"); params = [];
+          body =
+          (Some (Ast.Block
+                   [(Ast.S
+                       (Ast.Return
+                          { Ast.e =
+                            Ast.Binary {op = Ast.Equal;
+                              left =
+                              { Ast.e =
+                                Ast.Binary {op = Ast.Divide;
+                                  left =
+                                  { Ast.e =
+                                    (Ast.Constant (Ctype.ConstDouble 7.));
+                                    typ = (Some Ctype.Double) };
+                                  right =
+                                  { Ast.e = (Ast.Var (Ast.Identifier "two"));
+                                    typ = (Some Ctype.Double) }};
+                                typ = (Some Ctype.Double) };
+                              right =
+                              { Ast.e =
+                                (Ast.Constant (Ctype.ConstDouble 3.5));
+                                typ = (Some Ctype.Double) }};
+                            typ = (Some Ctype.Int) }))
+                     ]));
+          fun_type = Ctype.FunType {params = []; ret = Ctype.Int};
+          storage = None });
+     (Ast.FunDecl
+        { Ast.name = (Ast.Identifier "negation"); params = [];
+          body =
+          (Some (Ast.Block
+                   [(Ast.D
+                       (Ast.VarDecl
+                          { Ast.name = (Ast.Identifier "neg.0");
+                            init =
+                            (Some { Ast.e =
+                                    Ast.Unary {op = Ast.Negate;
+                                      exp =
+                                      { Ast.e =
+                                        (Ast.Var (Ast.Identifier "twelveE30"));
+                                        typ = (Some Ctype.Double) }};
+                                    typ = (Some Ctype.Double) });
+                            var_type = Ctype.Double; storage = None }));
+                     (Ast.S
+                        (Ast.Return
+                           { Ast.e =
+                             Ast.Unary {op = Ast.Not;
+                               exp =
+                               { Ast.e =
+                                 Ast.Binary {op = Ast.Add;
+                                   left =
+                                   { Ast.e =
+                                     (Ast.Constant
+                                        (Ctype.ConstDouble 1.2e+31));
+                                     typ = (Some Ctype.Double) };
+                                   right =
+                                   { Ast.e =
+                                     (Ast.Var (Ast.Identifier "neg.0"));
+                                     typ = (Some Ctype.Double) }};
+                                 typ = (Some Ctype.Double) }};
+                             typ = (Some Ctype.Int) }))
+                     ]));
+          fun_type = Ctype.FunType {params = []; ret = Ctype.Int};
+          storage = None });
+     (Ast.FunDecl
+        { Ast.name = (Ast.Identifier "complex_expression"); params = [];
+          body =
+          (Some (Ast.Block
+                   [(Ast.D
+                       (Ast.VarDecl
+                          { Ast.name =
+                            (Ast.Identifier "complex_expression.1");
+                            init =
+                            (Some { Ast.e =
+                                    Ast.Binary {op = Ast.Subtract;
+                                      left =
+                                      { Ast.e =
+                                        Ast.Binary {op = Ast.Add;
+                                          left =
+                                          { Ast.e =
+                                            (Ast.Var (Ast.Identifier "two"));
+                                            typ = (Some Ctype.Double) };
+                                          right =
+                                          { Ast.e =
+                                            (Ast.Var (Ast.Identifier "three"));
+                                            typ = (Some Ctype.Double) }};
+                                        typ = (Some Ctype.Double) };
+                                      right =
+                                      { Ast.e =
+                                        Ast.Binary {op = Ast.Multiply;
+                                          left =
+                                          { Ast.e =
+                                            (Ast.Constant
+                                               (Ctype.ConstDouble 127.5));
+                                            typ = (Some Ctype.Double) };
+                                          right =
+                                          { Ast.e =
+                                            (Ast.Var (Ast.Identifier "four"));
+                                            typ = (Some Ctype.Double) }};
+                                        typ = (Some Ctype.Double) }};
+                                    typ = (Some Ctype.Double) });
+                            var_type = Ctype.Double; storage = None }));
+                     (Ast.S
+                        (Ast.Return
+                           { Ast.e =
+                             Ast.Binary {op = Ast.Equal;
+                               left =
+                               { Ast.e =
+                                 (Ast.Var
+                                    (Ast.Identifier "complex_expression.1"));
+                                 typ = (Some Ctype.Double) };
+                               right =
+                               { Ast.e =
+                                 Ast.Unary {op = Ast.Negate;
+                                   exp =
+                                   { Ast.e =
+                                     (Ast.Constant (Ctype.ConstDouble 505.));
+                                     typ = (Some Ctype.Double) }};
+                                 typ = (Some Ctype.Double) }};
+                             typ = (Some Ctype.Int) }))
+                     ]));
+          fun_type = Ctype.FunType {params = []; ret = Ctype.Int};
+          storage = None });
+     (Ast.FunDecl
+        { Ast.name = (Ast.Identifier "main"); params = [];
+          body =
+          (Some (Ast.Block
+                   [(Ast.S
+                       Ast.If {
+                         cond_exp =
+                         { Ast.e =
+                           Ast.Unary {op = Ast.Not;
+                             exp =
+                             { Ast.e =
+                               Ast.FunctionCall {
+                                 name = (Ast.Identifier "addition");
+                                 args = []};
+                               typ = (Some Ctype.Int) }};
+                           typ = (Some Ctype.Int) };
+                         then_smt =
+                         (Ast.Compound
+                            (Ast.Block
+                               [(Ast.S
+                                   (Ast.Return
+                                      { Ast.e =
+                                        (Ast.Constant (Ctype.ConstInt 1l));
+                                        typ = (Some Ctype.Int) }))
+                                 ]));
+                         else_smt = None});
+                     (Ast.S
+                        Ast.If {
+                          cond_exp =
+                          { Ast.e =
+                            Ast.Unary {op = Ast.Not;
+                              exp =
+                              { Ast.e =
+                                Ast.FunctionCall {
+                                  name = (Ast.Identifier "subtraction");
+                                  args = []};
+                                typ = (Some Ctype.Int) }};
+                            typ = (Some Ctype.Int) };
+                          then_smt =
+                          (Ast.Compound
+                             (Ast.Block
+                                [(Ast.S
+                                    (Ast.Return
+                                       { Ast.e =
+                                         (Ast.Constant (Ctype.ConstInt 2l));
+                                         typ = (Some Ctype.Int) }))
+                                  ]));
+                          else_smt = None});
+                     (Ast.S
+                        Ast.If {
+                          cond_exp =
+                          { Ast.e =
+                            Ast.Unary {op = Ast.Not;
+                              exp =
+                              { Ast.e =
+                                Ast.FunctionCall {
+                                  name = (Ast.Identifier "multiplication");
+                                  args = []};
+                                typ = (Some Ctype.Int) }};
+                            typ = (Some Ctype.Int) };
+                          then_smt =
+                          (Ast.Compound
+                             (Ast.Block
+                                [(Ast.S
+                                    (Ast.Return
+                                       { Ast.e =
+                                         (Ast.Constant (Ctype.ConstInt 3l));
+                                         typ = (Some Ctype.Int) }))
+                                  ]));
+                          else_smt = None});
+                     (Ast.S
+                        Ast.If {
+                          cond_exp =
+                          { Ast.e =
+                            Ast.Unary {op = Ast.Not;
+                              exp =
+                              { Ast.e =
+                                Ast.FunctionCall {
+                                  name = (Ast.Identifier "division");
+                                  args = []};
+                                typ = (Some Ctype.Int) }};
+                            typ = (Some Ctype.Int) };
+                          then_smt =
+                          (Ast.Compound
+                             (Ast.Block
+                                [(Ast.S
+                                    (Ast.Return
+                                       { Ast.e =
+                                         (Ast.Constant (Ctype.ConstInt 4l));
+                                         typ = (Some Ctype.Int) }))
+                                  ]));
+                          else_smt = None});
+                     (Ast.S
+                        Ast.If {
+                          cond_exp =
+                          { Ast.e =
+                            Ast.Unary {op = Ast.Not;
+                              exp =
+                              { Ast.e =
+                                Ast.FunctionCall {
+                                  name = (Ast.Identifier "negation");
+                                  args = []};
+                                typ = (Some Ctype.Int) }};
+                            typ = (Some Ctype.Int) };
+                          then_smt =
+                          (Ast.Compound
+                             (Ast.Block
+                                [(Ast.S
+                                    (Ast.Return
+                                       { Ast.e =
+                                         (Ast.Constant (Ctype.ConstInt 5l));
+                                         typ = (Some Ctype.Int) }))
+                                  ]));
+                          else_smt = None});
+                     (Ast.S
+                        Ast.If {
+                          cond_exp =
+                          { Ast.e =
+                            Ast.Unary {op = Ast.Not;
+                              exp =
+                              { Ast.e =
+                                Ast.FunctionCall {
+                                  name =
+                                  (Ast.Identifier "complex_expression");
+                                  args = []};
+                                typ = (Some Ctype.Int) }};
+                            typ = (Some Ctype.Int) };
+                          then_smt =
+                          (Ast.Compound
+                             (Ast.Block
+                                [(Ast.S
+                                    (Ast.Return
+                                       { Ast.e =
+                                         (Ast.Constant (Ctype.ConstInt 5l));
+                                         typ = (Some Ctype.Int) }))
+                                  ]));
+                          else_smt = None});
+                     (Ast.S
+                        (Ast.Return
+                           { Ast.e = (Ast.Constant (Ctype.ConstInt 0l));
+                             typ = (Some Ctype.Int) }))
+                     ]));
+          fun_type = Ctype.FunType {params = []; ret = Ctype.Int};
+          storage = None })
+     ])

@@ -84,7 +84,7 @@ let run ~defines ~opt_flags source =
   in
   let asm, _ =
     run_stage "asm" asm_ir_v
-      (fun (a, _) -> Targets.X86_64.Emission.apply a)
+      (fun (a, a_env) -> Targets.X86_64.Emission.apply a a_env)
       Fun.id
   in
   {

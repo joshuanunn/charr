@@ -1,5 +1,5 @@
+    .section    .text
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -208,23 +208,20 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
+    .section    .data
     .globl      one_hundred_ulong
-    .data
     .align      8
 one_hundred_ulong:
     .quad       100
     .globl      large_ulong
-    .data
     .align      8
 large_ulong:
     .quad       4294967294
     .globl      one_hundred
-    .data
     .align      4
 one_hundred:
     .long       100
     .globl      large_uint
-    .data
     .align      4
 large_uint:
     .long       4294967294

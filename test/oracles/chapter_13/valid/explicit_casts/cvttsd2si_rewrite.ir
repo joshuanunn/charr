@@ -1,0 +1,15 @@
+(Ir.Program
+   [Ir.Function {name = "main"; global = true; params = [];
+      body =
+      [Ir.DoubleToInt {src = (Ir.Var "glob"); dst = (Ir.Var "main.tmp.2")};
+        Ir.Binary {op = Ir.NotEqual; src1 = (Ir.Var "main.tmp.2");
+          src2 = (Ir.Constant (Ctype.ConstInt 3l));
+          dst = (Ir.Var "main.tmp.9")};
+        Ir.JumpIfZero {condition = (Ir.Var "main.tmp.9");
+          target = "main.if.en.10"};
+        (Ir.Return (Ir.Constant (Ctype.ConstInt 3l)));
+        (Ir.Label "main.if.en.10");
+        (Ir.Return (Ir.Constant (Ctype.ConstInt 0l)))]};
+     Ir.StaticVariable {name = "glob"; global = true; t = Ctype.Double;
+       init = (Ctype.DoubleInit 3.)}
+     ])

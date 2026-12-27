@@ -1,5 +1,5 @@
+    .section    .text
     .globl      f
-    .text
 f:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -25,7 +25,6 @@ f:
     popq        %rbp
     ret
     .globl      indirect_update
-    .text
 indirect_update:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -38,7 +37,6 @@ indirect_update:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -50,7 +48,7 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
-    .bss
+    .section    .bss
     .align      4
 total.1:
     .zero       4

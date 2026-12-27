@@ -1,5 +1,5 @@
+    .section    .text
     .globl      print_alphabet
-    .text
 print_alphabet:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -28,7 +28,6 @@ print_alphabet:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -39,7 +38,7 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
-    .bss
+    .section    .bss
     .align      4
 count.1:
     .zero       4

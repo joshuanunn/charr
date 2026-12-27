@@ -1,0 +1,26 @@
+(Ir.Program
+   [Ir.Function {name = "fun"; global = true; params = ["x.0"];
+      body =
+      [Ir.Binary {op = Ir.GreaterThan; src1 = (Ir.Var "x.0");
+         src2 = (Ir.Constant (Ctype.ConstDouble 2.));
+         dst = (Ir.Var "fun.tmp.1")};
+        Ir.JumpIfZero {condition = (Ir.Var "fun.tmp.1");
+          target = "fun.if.el.3"};
+        (Ir.Return (Ir.Var "x.0")); (Ir.Label "fun.if.el.3");
+        Ir.Binary {op = Ir.Add; src1 = (Ir.Var "x.0");
+          src2 = (Ir.Constant (Ctype.ConstDouble 2.));
+          dst = (Ir.Var "fun.tmp.5")};
+        Ir.FunCall {fun_name = "fun"; args = [(Ir.Var "fun.tmp.5")];
+          dst = (Ir.Var "fun.tmp.6")};
+        Ir.Binary {op = Ir.Add; src1 = (Ir.Var "fun.tmp.6");
+          src2 = (Ir.Var "x.0"); dst = (Ir.Var "fun.tmp.7")};
+        (Ir.Return (Ir.Var "fun.tmp.7"))]};
+     Ir.Function {name = "main"; global = true; params = [];
+       body =
+       [Ir.FunCall {fun_name = "fun";
+          args = [(Ir.Constant (Ctype.ConstDouble 1.))];
+          dst = (Ir.Var "main.tmp.0")};
+         Ir.DoubleToInt {src = (Ir.Var "main.tmp.0");
+           dst = (Ir.Var "main.tmp.1")};
+         (Ir.Return (Ir.Var "main.tmp.1"))]}
+     ])

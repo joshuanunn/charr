@@ -1,0 +1,309 @@
+(Ast.Program
+   [(Ast.FunDecl
+       { Ast.name = (Ast.Identifier "lt");
+         params = [(Ast.Identifier "d"); (Ast.Identifier "l")];
+         body =
+         (Some (Ast.Block
+                  [(Ast.S
+                      (Ast.Return
+                         { Ast.e =
+                           Ast.Binary {op = Ast.LessThan;
+                             left =
+                             { Ast.e = (Ast.Var (Ast.Identifier "d"));
+                               typ = None };
+                             right =
+                             { Ast.e = (Ast.Var (Ast.Identifier "l"));
+                               typ = None }};
+                           typ = None }))
+                    ]));
+         fun_type =
+         Ctype.FunType {params = [Ctype.Double; Ctype.Long]; ret = Ctype.Int};
+         storage = None });
+     (Ast.FunDecl
+        { Ast.name = (Ast.Identifier "tern_double_flag");
+          params = [(Ast.Identifier "flag")];
+          body =
+          (Some (Ast.Block
+                   [(Ast.S
+                       (Ast.Return
+                          { Ast.e =
+                            Ast.Cast {target_type = Ctype.Double;
+                              exp =
+                              { Ast.e =
+                                Ast.Conditional {
+                                  cond_exp =
+                                  { Ast.e = (Ast.Var (Ast.Identifier "flag"));
+                                    typ = None };
+                                  then_exp =
+                                  { Ast.e =
+                                    Ast.Unary {op = Ast.Negate;
+                                      exp =
+                                      { Ast.e =
+                                        (Ast.Constant (Ctype.ConstInt 30l));
+                                        typ = None }};
+                                    typ = None };
+                                  else_exp =
+                                  { Ast.e =
+                                    (Ast.Constant (Ctype.ConstULong 10L));
+                                    typ = None }};
+                                typ = None }};
+                            typ = None }))
+                     ]));
+          fun_type =
+          Ctype.FunType {params = [Ctype.Double]; ret = Ctype.Double};
+          storage = None });
+     (Ast.FunDecl
+        { Ast.name = (Ast.Identifier "tern_double_result");
+          params = [(Ast.Identifier "flag")];
+          body =
+          (Some (Ast.Block
+                   [(Ast.S
+                       (Ast.Return
+                          { Ast.e =
+                            Ast.Conditional {
+                              cond_exp =
+                              { Ast.e = (Ast.Var (Ast.Identifier "flag"));
+                                typ = None };
+                              then_exp =
+                              { Ast.e = (Ast.Constant (Ctype.ConstDouble 5.));
+                                typ = None };
+                              else_exp =
+                              { Ast.e =
+                                (Ast.Constant
+                                   (Ctype.ConstULong -9223372036854773766L));
+                                typ = None }};
+                            typ = None }))
+                     ]));
+          fun_type = Ctype.FunType {params = [Ctype.Int]; ret = Ctype.Double};
+          storage = None });
+     (Ast.VarDecl
+        { Ast.name = (Ast.Identifier "ten");
+          init =
+          (Some { Ast.e = (Ast.Constant (Ctype.ConstInt 10l)); typ = None });
+          var_type = Ctype.Int; storage = None });
+     (Ast.FunDecl
+        { Ast.name = (Ast.Identifier "multiply"); params = [];
+          body =
+          (Some (Ast.Block
+                   [(Ast.D
+                       (Ast.VarDecl
+                          { Ast.name = (Ast.Identifier "i");
+                            init =
+                            (Some { Ast.e =
+                                    Ast.Binary {op = Ast.Multiply;
+                                      left =
+                                      { Ast.e =
+                                        (Ast.Constant
+                                           (Ctype.ConstDouble 10.75));
+                                        typ = None };
+                                      right =
+                                      { Ast.e =
+                                        (Ast.Var (Ast.Identifier "ten"));
+                                        typ = None }};
+                                    typ = None });
+                            var_type = Ctype.Int; storage = None }));
+                     (Ast.S
+                        (Ast.Return
+                           { Ast.e =
+                             Ast.Binary {op = Ast.Equal;
+                               left =
+                               { Ast.e = (Ast.Var (Ast.Identifier "i"));
+                                 typ = None };
+                               right =
+                               { Ast.e = (Ast.Constant (Ctype.ConstInt 107l));
+                                 typ = None }};
+                             typ = None }))
+                     ]));
+          fun_type = Ctype.FunType {params = []; ret = Ctype.Int};
+          storage = None });
+     (Ast.FunDecl
+        { Ast.name = (Ast.Identifier "main"); params = [];
+          body =
+          (Some (Ast.Block
+                   [(Ast.S
+                       Ast.If {
+                         cond_exp =
+                         { Ast.e =
+                           Ast.FunctionCall {name = (Ast.Identifier "lt");
+                             args =
+                             [{ Ast.e =
+                                Ast.Unary {op = Ast.Negate;
+                                  exp =
+                                  { Ast.e =
+                                    (Ast.Constant
+                                       (Ctype.ConstDouble 9.00719925475e+15));
+                                    typ = None }};
+                                typ = None };
+                               { Ast.e =
+                                 Ast.Unary {op = Ast.Negate;
+                                   exp =
+                                   { Ast.e =
+                                     (Ast.Constant
+                                        (Ctype.ConstLong 9007199254751227L));
+                                     typ = None }};
+                                 typ = None }
+                               ]};
+                           typ = None };
+                         then_smt =
+                         (Ast.Compound
+                            (Ast.Block
+                               [(Ast.S
+                                   (Ast.Return
+                                      { Ast.e =
+                                        (Ast.Constant (Ctype.ConstInt 1l));
+                                        typ = None }))
+                                 ]));
+                         else_smt = None});
+                     (Ast.S
+                        Ast.If {
+                          cond_exp =
+                          { Ast.e =
+                            Ast.Binary {op = Ast.NotEqual;
+                              left =
+                              { Ast.e =
+                                Ast.FunctionCall {
+                                  name = (Ast.Identifier "tern_double_flag");
+                                  args =
+                                  [{ Ast.e =
+                                     (Ast.Constant (Ctype.ConstDouble 20.));
+                                     typ = None }
+                                    ]};
+                                typ = None };
+                              right =
+                              { Ast.e =
+                                (Ast.Constant
+                                   (Ctype.ConstDouble 1.84467440737e+19));
+                                typ = None }};
+                            typ = None };
+                          then_smt =
+                          (Ast.Compound
+                             (Ast.Block
+                                [(Ast.S
+                                    (Ast.Return
+                                       { Ast.e =
+                                         (Ast.Constant (Ctype.ConstInt 2l));
+                                         typ = None }))
+                                  ]));
+                          else_smt = None});
+                     (Ast.S
+                        Ast.If {
+                          cond_exp =
+                          { Ast.e =
+                            Ast.Binary {op = Ast.NotEqual;
+                              left =
+                              { Ast.e =
+                                Ast.FunctionCall {
+                                  name = (Ast.Identifier "tern_double_flag");
+                                  args =
+                                  [{ Ast.e =
+                                     (Ast.Constant (Ctype.ConstDouble 0.));
+                                     typ = None }
+                                    ]};
+                                typ = None };
+                              right =
+                              { Ast.e =
+                                (Ast.Constant (Ctype.ConstDouble 10.));
+                                typ = None }};
+                            typ = None };
+                          then_smt =
+                          (Ast.Compound
+                             (Ast.Block
+                                [(Ast.S
+                                    (Ast.Return
+                                       { Ast.e =
+                                         (Ast.Constant (Ctype.ConstInt 3l));
+                                         typ = None }))
+                                  ]));
+                          else_smt = None});
+                     (Ast.S
+                        Ast.If {
+                          cond_exp =
+                          { Ast.e =
+                            Ast.Binary {op = Ast.NotEqual;
+                              left =
+                              { Ast.e =
+                                Ast.FunctionCall {
+                                  name =
+                                  (Ast.Identifier "tern_double_result");
+                                  args =
+                                  [{ Ast.e =
+                                     (Ast.Constant (Ctype.ConstInt 1l));
+                                     typ = None }
+                                    ]};
+                                typ = None };
+                              right =
+                              { Ast.e = (Ast.Constant (Ctype.ConstDouble 5.));
+                                typ = None }};
+                            typ = None };
+                          then_smt =
+                          (Ast.Compound
+                             (Ast.Block
+                                [(Ast.S
+                                    (Ast.Return
+                                       { Ast.e =
+                                         (Ast.Constant (Ctype.ConstInt 4l));
+                                         typ = None }))
+                                  ]));
+                          else_smt = None});
+                     (Ast.S
+                        Ast.If {
+                          cond_exp =
+                          { Ast.e =
+                            Ast.Binary {op = Ast.NotEqual;
+                              left =
+                              { Ast.e =
+                                Ast.FunctionCall {
+                                  name =
+                                  (Ast.Identifier "tern_double_result");
+                                  args =
+                                  [{ Ast.e =
+                                     (Ast.Constant (Ctype.ConstInt 0l));
+                                     typ = None }
+                                    ]};
+                                typ = None };
+                              right =
+                              { Ast.e =
+                                (Ast.Constant
+                                   (Ctype.ConstDouble 9.22337203685e+18));
+                                typ = None }};
+                            typ = None };
+                          then_smt =
+                          (Ast.Compound
+                             (Ast.Block
+                                [(Ast.S
+                                    (Ast.Return
+                                       { Ast.e =
+                                         (Ast.Constant (Ctype.ConstInt 5l));
+                                         typ = None }))
+                                  ]));
+                          else_smt = None});
+                     (Ast.S
+                        Ast.If {
+                          cond_exp =
+                          { Ast.e =
+                            Ast.Unary {op = Ast.Not;
+                              exp =
+                              { Ast.e =
+                                Ast.FunctionCall {
+                                  name = (Ast.Identifier "multiply");
+                                  args = []};
+                                typ = None }};
+                            typ = None };
+                          then_smt =
+                          (Ast.Compound
+                             (Ast.Block
+                                [(Ast.S
+                                    (Ast.Return
+                                       { Ast.e =
+                                         (Ast.Constant (Ctype.ConstInt 6l));
+                                         typ = None }))
+                                  ]));
+                          else_smt = None});
+                     (Ast.S
+                        (Ast.Return
+                           { Ast.e = (Ast.Constant (Ctype.ConstInt 0l));
+                             typ = None }))
+                     ]));
+          fun_type = Ctype.FunType {params = []; ret = Ctype.Int};
+          storage = None })
+     ])

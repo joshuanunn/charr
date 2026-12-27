@@ -55,13 +55,7 @@ let transfer (cfg : Cfg.graph) (id : Cfg.node_id) end_live_variables
           live_variables := kill_live_dest dst !live_variables;
           live_variables := add_live_var src1 !live_variables;
           live_variables := add_live_var src2 !live_variables
-      | Ir.Unary { src; dst; _ } ->
-          live_variables := kill_live_dest dst !live_variables;
-          live_variables := add_live_var src !live_variables
       | Ir.Return value -> live_variables := add_live_var value !live_variables
-      | Ir.Copy { src; dst } ->
-          live_variables := kill_live_dest dst !live_variables;
-          live_variables := add_live_var src !live_variables
       | Ir.JumpIfZero { condition; _ } ->
           live_variables := add_live_var condition !live_variables
       | Ir.JumpIfNotZero { condition; _ } ->
@@ -72,13 +66,15 @@ let transfer (cfg : Cfg.graph) (id : Cfg.node_id) end_live_variables
             (fun v -> live_variables := add_live_var v !live_variables)
             args;
           live_variables := Cfg.StringSet.union static_names !live_variables
-      | Ir.SignExtend { src; dst } ->
-          live_variables := kill_live_dest dst !live_variables;
-          live_variables := add_live_var src !live_variables
-      | Ir.Truncate { src; dst } ->
-          live_variables := kill_live_dest dst !live_variables;
-          live_variables := add_live_var src !live_variables
-      | Ir.ZeroExtend { src; dst } ->
+      | Ir.Unary { src; dst; _ }
+      | Ir.Copy { src; dst }
+      | Ir.SignExtend { src; dst }
+      | Ir.Truncate { src; dst }
+      | Ir.ZeroExtend { src; dst }
+      | Ir.DoubleToInt { src; dst }
+      | Ir.DoubleToUInt { src; dst }
+      | Ir.IntToDouble { src; dst }
+      | Ir.UIntToDouble { src; dst } ->
           live_variables := kill_live_dest dst !live_variables;
           live_variables := add_live_var src !live_variables
       | Ir.Jump _ | Ir.Label _ -> ())
@@ -89,16 +85,22 @@ let transfer (cfg : Cfg.graph) (id : Cfg.node_id) end_live_variables
 
 let is_dead_store instr live_variables =
   match instr with
-  | Ir.FunCall _ -> false
   | Ir.Copy { dst; _ }
   | Ir.Unary { dst; _ }
   | Ir.Binary { dst; _ }
   | Ir.SignExtend { dst; _ }
-  | Ir.Truncate { dst; _ } -> (
+  | Ir.Truncate { dst; _ }
+  | Ir.ZeroExtend { dst; _ }
+  | Ir.DoubleToInt { dst; _ }
+  | Ir.DoubleToUInt { dst; _ }
+  | Ir.IntToDouble { dst; _ }
+  | Ir.UIntToDouble { dst; _ } -> (
       match dst with
       | Ir.Var n -> not (Cfg.StringSet.mem n live_variables)
       | _ -> false)
-  | _ -> false
+  | Ir.FunCall _ | Ir.Return _ | Ir.Jump _ | Ir.JumpIfZero _
+  | Ir.JumpIfNotZero _ | Ir.Label _ ->
+      false
 
 let rewrite_block (block_id : int) (instrs : Ir.instruction list)
     (instr_info : Cfg.StringSet.t Cfg.InstrMap.t) : Ir.instruction list =

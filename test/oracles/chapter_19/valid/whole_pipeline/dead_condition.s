@@ -1,5 +1,5 @@
+    .section    .text
     .globl      target
-    .text
 target:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -8,7 +8,6 @@ target:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -19,8 +18,8 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
+    .section    .data
     .globl      flag
-    .data
     .align      4
 flag:
     .long       1

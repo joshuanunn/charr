@@ -1,5 +1,5 @@
+    .section    .text
     .globl      get_x
-    .text
 get_x:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -8,7 +8,6 @@ get_x:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -21,8 +20,8 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
+    .section    .data
     .globl      x
-    .data
     .align      4
 x:
     .long       100

@@ -1,0 +1,11 @@
+(Ir.Program
+   [Ir.Function {name = "d"; global = true; params = [];
+      body = [(Ir.Return (Ir.Constant (Ctype.ConstDouble 1.234e+78)))]};
+     Ir.Function {name = "main"; global = true; params = [];
+       body =
+       [Ir.FunCall {fun_name = "d"; args = []; dst = (Ir.Var "main.tmp.0")};
+         Ir.Binary {op = Ir.Equal; src1 = (Ir.Var "main.tmp.0");
+           src2 = (Ir.Constant (Ctype.ConstDouble 1.234e+78));
+           dst = (Ir.Var "main.tmp.1")};
+         (Ir.Return (Ir.Var "main.tmp.1"))]}
+     ])

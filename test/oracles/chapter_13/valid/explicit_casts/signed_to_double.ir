@@ -1,0 +1,35 @@
+(Ir.Program
+   [Ir.Function {name = "int_to_double"; global = true; params = ["i.0"];
+      body =
+      [Ir.IntToDouble {src = (Ir.Var "i.0");
+         dst = (Ir.Var "int_to_double.tmp.0")};
+        (Ir.Return (Ir.Var "int_to_double.tmp.0"))]};
+     Ir.Function {name = "long_to_double"; global = true; params = ["l.1"];
+       body =
+       [Ir.IntToDouble {src = (Ir.Var "l.1");
+          dst = (Ir.Var "long_to_double.tmp.0")};
+         (Ir.Return (Ir.Var "long_to_double.tmp.0"))]};
+     Ir.Function {name = "main"; global = true; params = [];
+       body =
+       [Ir.FunCall {fun_name = "int_to_double";
+          args = [(Ir.Constant (Ctype.ConstInt -100000l))];
+          dst = (Ir.Var "main.tmp.1")};
+         Ir.Binary {op = Ir.NotEqual; src1 = (Ir.Var "main.tmp.1");
+           src2 = (Ir.Constant (Ctype.ConstDouble -100000.));
+           dst = (Ir.Var "main.tmp.3")};
+         Ir.JumpIfZero {condition = (Ir.Var "main.tmp.3");
+           target = "main.if.en.4"};
+         (Ir.Return (Ir.Constant (Ctype.ConstInt 1l)));
+         (Ir.Label "main.if.en.4");
+         Ir.FunCall {fun_name = "long_to_double";
+           args = [(Ir.Constant (Ctype.ConstLong -9007199254751227L))];
+           dst = (Ir.Var "main.tmp.6")};
+         Ir.Binary {op = Ir.NotEqual; src1 = (Ir.Var "main.tmp.6");
+           src2 = (Ir.Constant (Ctype.ConstDouble -9.00719925475e+15));
+           dst = (Ir.Var "main.tmp.8")};
+         Ir.JumpIfZero {condition = (Ir.Var "main.tmp.8");
+           target = "main.if.en.9"};
+         (Ir.Return (Ir.Constant (Ctype.ConstInt 2l)));
+         (Ir.Label "main.if.en.9");
+         (Ir.Return (Ir.Constant (Ctype.ConstInt 0l)))]}
+     ])

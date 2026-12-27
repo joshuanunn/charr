@@ -1,15 +1,24 @@
 let show_token = function
   | Parser.IDENTIFIER s -> "IDENTIFIER(" ^ s ^ ")"
-  | Parser.LITERAL_INT i -> "LITERAL_INT(" ^ Int64.to_string i ^ ")"
-  | Parser.LITERAL_UINT i -> "LITERAL_UINT(" ^ Printf.sprintf "%Lu" i ^ ")"
-  | Parser.LITERAL_LONG i -> "LITERAL_LONG(" ^ Int64.to_string i ^ ")"
-  | Parser.LITERAL_ULONG i -> "LITERAL_ULONG(" ^ Printf.sprintf "%Lu" i ^ ")"
+  | Parser.LITERAL_INT i -> Printf.sprintf "LITERAL_INT(%Ld)" i
+  | Parser.LITERAL_UINT i -> Printf.sprintf "LITERAL_UINT(%Lu)" i
+  | Parser.LITERAL_LONG i -> Printf.sprintf "LITERAL_LONG(%Ld)" i
+  | Parser.LITERAL_ULONG i -> Printf.sprintf "LITERAL_ULONG(%Lu)" i
+  | Parser.LITERAL_DOUBLE f ->
+      let s =
+        match Float.classify_float f with
+        | FP_infinite -> if f > 0.0 then "inf" else "-inf"
+        | FP_nan -> "nan"
+        | _ -> Printf.sprintf "%.17g" f
+      in
+      Printf.sprintf "LITERAL_DOUBLE(%s)" s
   | Parser.KW_STATIC -> "KW_STATIC"
   | Parser.KW_EXTERN -> "KW_EXTERN"
   | Parser.KW_SIGNED -> "KW_SIGNED"
   | Parser.KW_UNSIGNED -> "KW_UNSIGNED"
   | Parser.KW_INT -> "KW_INT"
   | Parser.KW_LONG -> "KW_LONG"
+  | Parser.KW_DOUBLE -> "KW_DOUBLE"
   | Parser.KW_VOID -> "KW_VOID"
   | Parser.KW_RETURN -> "KW_RETURN"
   | Parser.KW_IF -> "KW_IF"

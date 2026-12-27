@@ -1,0 +1,30 @@
+(Ir.Program
+   [Ir.Function {name = "non_zero"; global = true; params = ["d.0"];
+      body =
+      [Ir.Unary {op = Ir.Not; src = (Ir.Var "d.0");
+         dst = (Ir.Var "non_zero.tmp.0")};
+        (Ir.Return (Ir.Var "non_zero.tmp.0"))]};
+     Ir.Function {name = "multiply_by_large_num"; global = true;
+       params = ["d.1"];
+       body =
+       [Ir.Binary {op = Ir.Multiply; src1 = (Ir.Var "d.1");
+          src2 = (Ir.Constant (Ctype.ConstDouble 2e+20));
+          dst = (Ir.Var "multiply_by_large_num.tmp.0")};
+         (Ir.Return (Ir.Var "multiply_by_large_num.tmp.0"))]};
+     Ir.Function {name = "main"; global = true; params = [];
+       body =
+       [Ir.FunCall {fun_name = "multiply_by_large_num";
+          args = [(Ir.Constant (Ctype.ConstDouble 2.49997216796e-320))];
+          dst = (Ir.Var "main.tmp.0")};
+         Ir.Binary {op = Ir.NotEqual; src1 = (Ir.Var "main.tmp.0");
+           src2 = (Ir.Constant (Ctype.ConstDouble 4.99994433591e-300));
+           dst = (Ir.Var "main.tmp.1")};
+         Ir.JumpIfZero {condition = (Ir.Var "main.tmp.1");
+           target = "main.if.en.2"};
+         (Ir.Return (Ir.Constant (Ctype.ConstInt 2l)));
+         (Ir.Label "main.if.en.2");
+         Ir.FunCall {fun_name = "non_zero";
+           args = [(Ir.Constant (Ctype.ConstDouble 2.49997216796e-320))];
+           dst = (Ir.Var "main.tmp.3")};
+         (Ir.Return (Ir.Var "main.tmp.3"))]}
+     ])

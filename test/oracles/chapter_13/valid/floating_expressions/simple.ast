@@ -1,0 +1,36 @@
+(Ast.Program
+   [(Ast.FunDecl
+       { Ast.name = (Ast.Identifier "main"); params = [];
+         body =
+         (Some (Ast.Block
+                  [(Ast.D
+                      (Ast.VarDecl
+                         { Ast.name = (Ast.Identifier "x");
+                           init =
+                           (Some { Ast.e =
+                                   (Ast.Constant (Ctype.ConstDouble 2.));
+                                   typ = None });
+                           var_type = Ctype.Double; storage = None }));
+                    (Ast.S
+                       (Ast.Return
+                          { Ast.e =
+                            Ast.Binary {op = Ast.Equal;
+                              left =
+                              { Ast.e =
+                                Ast.Binary {op = Ast.Multiply;
+                                  left =
+                                  { Ast.e = (Ast.Var (Ast.Identifier "x"));
+                                    typ = None };
+                                  right =
+                                  { Ast.e =
+                                    (Ast.Constant (Ctype.ConstDouble 2.));
+                                    typ = None }};
+                                typ = None };
+                              right =
+                              { Ast.e = (Ast.Constant (Ctype.ConstDouble 4.));
+                                typ = None }};
+                            typ = None }))
+                    ]));
+         fun_type = Ctype.FunType {params = []; ret = Ctype.Int};
+         storage = None })
+     ])

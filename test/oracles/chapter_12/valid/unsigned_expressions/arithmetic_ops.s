@@ -1,5 +1,5 @@
+    .section    .text
     .globl      addition
-    .text
 addition:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -15,7 +15,6 @@ addition:
     popq        %rbp
     ret
     .globl      subtraction
-    .text
 subtraction:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -32,7 +31,6 @@ subtraction:
     popq        %rbp
     ret
     .globl      multiplication
-    .text
 multiplication:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -50,7 +48,6 @@ multiplication:
     popq        %rbp
     ret
     .globl      division
-    .text
 division:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -67,7 +64,6 @@ division:
     popq        %rbp
     ret
     .globl      division_large_dividend
-    .text
 division_large_dividend:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -84,7 +80,6 @@ division_large_dividend:
     popq        %rbp
     ret
     .globl      division_by_literal
-    .text
 division_by_literal:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -103,7 +98,6 @@ division_by_literal:
     popq        %rbp
     ret
     .globl      remaind
-    .text
 remaind:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -120,7 +114,6 @@ remaind:
     popq        %rbp
     ret
     .globl      complement
-    .text
 complement:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -136,7 +129,6 @@ complement:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -255,23 +247,20 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
+    .section    .bss
     .globl      ui_b
-    .bss
     .align      4
 ui_b:
     .zero       4
     .globl      ui_a
-    .bss
     .align      4
 ui_a:
     .zero       4
     .globl      ul_b
-    .bss
     .align      8
 ul_b:
     .zero       8
     .globl      ul_a
-    .bss
     .align      8
 ul_a:
     .zero       8

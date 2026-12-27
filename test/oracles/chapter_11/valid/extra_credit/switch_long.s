@@ -1,5 +1,5 @@
+    .section    .text
     .globl      switch_on_long
-    .text
 switch_on_long:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -43,7 +43,6 @@ switch_on_long:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp

@@ -1,5 +1,5 @@
+    .section    .text
     .globl      addition
-    .text
 addition:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -19,7 +19,6 @@ addition:
     popq        %rbp
     ret
     .globl      division
-    .text
 division:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -40,7 +39,6 @@ division:
     popq        %rbp
     ret
     .globl      comparison
-    .text
 comparison:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -56,7 +54,6 @@ comparison:
     popq        %rbp
     ret
     .globl      conditional
-    .text
 conditional:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -70,7 +67,6 @@ conditional:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -138,13 +134,12 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
+    .section    .bss
     .globl      i
-    .bss
     .align      4
 i:
     .zero       4
     .globl      l
-    .bss
     .align      8
 l:
     .zero       8

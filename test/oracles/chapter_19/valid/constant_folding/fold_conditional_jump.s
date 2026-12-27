@@ -1,5 +1,5 @@
+    .section    .text
     .globl      target_jz_to_jmp
-    .text
 target_jz_to_jmp:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -8,7 +8,6 @@ target_jz_to_jmp:
     popq        %rbp
     ret
     .globl      target_remove_jz
-    .text
 target_remove_jz:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -17,7 +16,6 @@ target_remove_jz:
     popq        %rbp
     ret
     .globl      target_jnz_to_jmp
-    .text
 target_jnz_to_jmp:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -26,7 +24,6 @@ target_jnz_to_jmp:
     popq        %rbp
     ret
     .globl      target_remove_jnz
-    .text
 target_remove_jnz:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -35,7 +32,6 @@ target_remove_jnz:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp

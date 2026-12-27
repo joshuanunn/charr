@@ -1,5 +1,5 @@
+    .section    .text
     .globl      add
-    .text
 add:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -19,7 +19,6 @@ add:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp

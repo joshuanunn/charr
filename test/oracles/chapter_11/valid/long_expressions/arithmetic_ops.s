@@ -1,5 +1,5 @@
+    .section    .text
     .globl      addition
-    .text
 addition:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -17,7 +17,6 @@ addition:
     popq        %rbp
     ret
     .globl      subtraction
-    .text
 subtraction:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -35,7 +34,6 @@ subtraction:
     popq        %rbp
     ret
     .globl      multiplication
-    .text
 multiplication:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -54,7 +52,6 @@ multiplication:
     popq        %rbp
     ret
     .globl      division
-    .text
 division:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -74,7 +71,6 @@ division:
     popq        %rbp
     ret
     .globl      remaind
-    .text
 remaind:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -99,7 +95,6 @@ remaind:
     popq        %rbp
     ret
     .globl      complement
-    .text
 complement:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -116,7 +111,6 @@ complement:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -211,13 +205,12 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
+    .section    .bss
     .globl      b
-    .bss
     .align      8
 b:
     .zero       8
     .globl      a
-    .bss
     .align      8
 a:
     .zero       8

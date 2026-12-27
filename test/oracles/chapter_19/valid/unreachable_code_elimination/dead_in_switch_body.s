@@ -1,5 +1,5 @@
+    .section    .text
     .globl      callee
-    .text
 callee:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -8,7 +8,6 @@ callee:
     popq        %rbp
     ret
     .globl      target
-    .text
 target:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -50,7 +49,6 @@ target:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp

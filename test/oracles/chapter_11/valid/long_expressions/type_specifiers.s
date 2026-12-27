@@ -1,5 +1,5 @@
+    .section    .text
     .globl      my_function
-    .text
 my_function:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -22,7 +22,6 @@ my_function:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -114,7 +113,7 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
-    .bss
+    .section    .bss
     .align      8
 a:
     .zero       8

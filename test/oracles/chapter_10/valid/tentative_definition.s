@@ -1,5 +1,5 @@
+    .section    .text
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -27,8 +27,8 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
+    .section    .bss
     .globl      foo
-    .bss
     .align      4
 foo:
     .zero       4

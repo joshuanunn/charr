@@ -243,24 +243,17 @@ and resolve_block (b : Ast.block) (se : Senv.t) : Ast.block =
   in
   Block resolved_items
 
-(** [apply p se] resolves a top-level program [p] with environment [se].
-    Predeclares all top-level functions and variables before resolving function
-    bodies. *)
+(** [apply p se] resolves a top-level program [p] with environment [se]. *)
 and apply (Program p : Ast.prog) (se : Senv.t) : Ast.prog =
-  (* PASS 1: Pre-declare names of all top-level functions and variables *)
-  List.iter
-    (function
-      | Ast.FunDecl f -> ignore (Senv.declare_fun se f.name)
-      | Ast.VarDecl v -> ignore (Senv.declare_var_fscope se v.name))
-    p;
-
-  (* PASS 2: Resolve function bodies now names are known. Top-level variable
-     initialisers must be constant, so no need to resolve variables further *)
-  let resolved_funcs =
+  let resolved =
     List.map
       (function
-        | Ast.FunDecl f -> Ast.FunDecl (resolve_func f se)
-        | Ast.VarDecl v -> Ast.VarDecl v)
+        | Ast.FunDecl f ->
+            ignore (Senv.declare_fun se f.name);
+            Ast.FunDecl (resolve_func f se)
+        | Ast.VarDecl v ->
+            ignore (Senv.declare_var_fscope se v.name);
+            Ast.VarDecl v)
       p
   in
-  Program resolved_funcs
+  Program resolved

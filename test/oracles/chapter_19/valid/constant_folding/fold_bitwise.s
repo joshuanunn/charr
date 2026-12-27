@@ -1,5 +1,5 @@
+    .section    .text
     .globl      target_and
-    .text
 target_and:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -8,7 +8,6 @@ target_and:
     popq        %rbp
     ret
     .globl      target_or
-    .text
 target_or:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -17,7 +16,6 @@ target_or:
     popq        %rbp
     ret
     .globl      target_xor
-    .text
 target_xor:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -26,7 +24,6 @@ target_xor:
     popq        %rbp
     ret
     .globl      target_shift_left
-    .text
 target_shift_left:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -35,7 +32,6 @@ target_shift_left:
     popq        %rbp
     ret
     .globl      target_shift_right
-    .text
 target_shift_right:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -44,7 +40,6 @@ target_shift_right:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp

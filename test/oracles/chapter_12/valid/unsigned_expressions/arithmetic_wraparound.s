@@ -1,5 +1,5 @@
+    .section    .text
     .globl      addition
-    .text
 addition:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -16,7 +16,6 @@ addition:
     popq        %rbp
     ret
     .globl      subtraction
-    .text
 subtraction:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -33,7 +32,6 @@ subtraction:
     popq        %rbp
     ret
     .globl      neg
-    .text
 neg:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -49,7 +47,6 @@ neg:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -99,23 +96,20 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
+    .section    .bss
     .globl      ul_b
-    .bss
     .align      8
 ul_b:
     .zero       8
     .globl      ul_a
-    .bss
     .align      8
 ul_a:
     .zero       8
     .globl      ui_b
-    .bss
     .align      4
 ui_b:
     .zero       4
     .globl      ui_a
-    .bss
     .align      4
 ui_a:
     .zero       4

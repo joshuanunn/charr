@@ -1,5 +1,5 @@
+    .section    .text
     .globl      increment_counter
-    .text
 increment_counter:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -14,7 +14,6 @@ increment_counter:
     popq        %rbp
     ret
     .globl      target
-    .text
 target:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -32,7 +31,6 @@ target:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -63,8 +61,8 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
+    .section    .bss
     .globl      counter
-    .bss
     .align      4
 counter:
     .zero       4

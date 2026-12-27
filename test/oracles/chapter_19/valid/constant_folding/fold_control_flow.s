@@ -1,5 +1,5 @@
+    .section    .text
     .globl      target_if
-    .text
 target_if:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -8,7 +8,6 @@ target_if:
     popq        %rbp
     ret
     .globl      target_if_else_true
-    .text
 target_if_else_true:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -17,7 +16,6 @@ target_if_else_true:
     popq        %rbp
     ret
     .globl      target_if_else_false
-    .text
 target_if_else_false:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -26,7 +24,6 @@ target_if_else_false:
     popq        %rbp
     ret
     .globl      target_conditional_true
-    .text
 target_conditional_true:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -35,7 +32,6 @@ target_conditional_true:
     popq        %rbp
     ret
     .globl      target_conditional_false
-    .text
 target_conditional_false:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -44,7 +40,6 @@ target_conditional_false:
     popq        %rbp
     ret
     .globl      target_do_loop
-    .text
 target_do_loop:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -53,7 +48,6 @@ target_do_loop:
     popq        %rbp
     ret
     .globl      target_while_loop_false
-    .text
 target_while_loop_false:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -62,7 +56,6 @@ target_while_loop_false:
     popq        %rbp
     ret
     .globl      target_while_loop_true
-    .text
 target_while_loop_true:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -71,7 +64,6 @@ target_while_loop_true:
     popq        %rbp
     ret
     .globl      target_for_loop_true
-    .text
 target_for_loop_true:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -80,7 +72,6 @@ target_for_loop_true:
     popq        %rbp
     ret
     .globl      target_for_loop_false
-    .text
 target_for_loop_false:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -89,7 +80,6 @@ target_for_loop_false:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp

@@ -1,5 +1,5 @@
+    .section    .text
     .globl      check_int
-    .text
 check_int:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -15,7 +15,6 @@ check_int:
     popq        %rbp
     ret
     .globl      check_long
-    .text
 check_long:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -31,7 +30,6 @@ check_long:
     popq        %rbp
     ret
     .globl      check_ulong
-    .text
 check_ulong:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -47,7 +45,6 @@ check_ulong:
     popq        %rbp
     ret
     .globl      return_extended_uint
-    .text
 return_extended_uint:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -60,7 +57,6 @@ return_extended_uint:
     popq        %rbp
     ret
     .globl      return_extended_int
-    .text
 return_extended_int:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -73,7 +69,6 @@ return_extended_int:
     popq        %rbp
     ret
     .globl      return_truncated_ulong
-    .text
 return_truncated_ulong:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -86,7 +81,6 @@ return_truncated_ulong:
     popq        %rbp
     ret
     .globl      extend_on_assignment
-    .text
 extend_on_assignment:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -104,7 +98,6 @@ extend_on_assignment:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp

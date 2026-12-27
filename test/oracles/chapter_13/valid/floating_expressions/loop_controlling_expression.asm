@@ -1,0 +1,56 @@
+(Asm.Program
+   [Asm.Function {name = "main"; global = true;
+      instructions =
+      [Asm.Binary {op = Asm.Sub; typ = Asm.Quadword; src = (Asm.Imm 32L);
+         dst = (Asm.Reg Asm.SP)};
+        Asm.Mov {typ = Asm.Longword; src = (Asm.Imm 0L); dst = (Asm.Stack -4)};
+        Asm.Mov {typ = Asm.Double; src = (Asm.Data "const.double.0");
+          dst = (Asm.Reg Asm.XMM14)};
+        Asm.Mov {typ = Asm.Double; src = (Asm.Reg Asm.XMM14);
+          dst = (Asm.Stack -16)};
+        (Asm.Label "loop.st.1");
+        Asm.Mov {typ = Asm.Double; src = (Asm.Stack -16);
+          dst = (Asm.Reg Asm.XMM15)};
+        Asm.Cmp {typ = Asm.Double; src = (Asm.Data "const.double.1");
+          dst = (Asm.Reg Asm.XMM15)};
+        Asm.Mov {typ = Asm.Longword; src = (Asm.Imm 0L);
+          dst = (Asm.Stack -20)};
+        (Asm.SetCC (Asm.A, (Asm.Stack -20)));
+        Asm.Cmp {typ = Asm.Longword; src = (Asm.Imm 0L);
+          dst = (Asm.Stack -20)};
+        (Asm.JmpCC (Asm.E, "loop.br.1"));
+        Asm.Mov {typ = Asm.Longword; src = (Asm.Stack -4);
+          dst = (Asm.Reg Asm.R10)};
+        Asm.Mov {typ = Asm.Longword; src = (Asm.Reg Asm.R10);
+          dst = (Asm.Stack -24)};
+        Asm.Binary {op = Asm.Add; typ = Asm.Longword; src = (Asm.Imm 1L);
+          dst = (Asm.Stack -24)};
+        Asm.Mov {typ = Asm.Longword; src = (Asm.Stack -24);
+          dst = (Asm.Reg Asm.R10)};
+        Asm.Mov {typ = Asm.Longword; src = (Asm.Reg Asm.R10);
+          dst = (Asm.Stack -4)};
+        Asm.Mov {typ = Asm.Double; src = (Asm.Stack -16);
+          dst = (Asm.Reg Asm.XMM14)};
+        Asm.Mov {typ = Asm.Double; src = (Asm.Reg Asm.XMM14);
+          dst = (Asm.Stack -32)};
+        Asm.Mov {typ = Asm.Double; src = (Asm.Stack -32);
+          dst = (Asm.Reg Asm.XMM15)};
+        Asm.Binary {op = Asm.Sub; typ = Asm.Double;
+          src = (Asm.Data "const.double.2"); dst = (Asm.Reg Asm.XMM15)};
+        Asm.Mov {typ = Asm.Double; src = (Asm.Reg Asm.XMM15);
+          dst = (Asm.Stack -32)};
+        Asm.Mov {typ = Asm.Double; src = (Asm.Stack -32);
+          dst = (Asm.Reg Asm.XMM14)};
+        Asm.Mov {typ = Asm.Double; src = (Asm.Reg Asm.XMM14);
+          dst = (Asm.Stack -16)};
+        (Asm.Jmp "loop.st.1"); (Asm.Label "loop.br.1");
+        Asm.Mov {typ = Asm.Longword; src = (Asm.Stack -4);
+          dst = (Asm.Reg Asm.AX)};
+        Asm.Ret]};
+     Asm.StaticConstant {name = "const.double.0"; alignment = 8;
+       init = (Ctype.DoubleInit 100.)};
+     Asm.StaticConstant {name = "const.double.1"; alignment = 8;
+       init = (Ctype.DoubleInit 0.)};
+     Asm.StaticConstant {name = "const.double.2"; alignment = 8;
+       init = (Ctype.DoubleInit 1.)}
+     ])

@@ -1,0 +1,77 @@
+(Ir.Program
+   [Ir.Function {name = "main"; global = true; params = [];
+      body =
+      [Ir.FunCall {fun_name = "check_arguments";
+         args =
+         [(Ir.Constant (Ctype.ConstDouble 1.));
+           (Ir.Constant (Ctype.ConstDouble 2.));
+           (Ir.Constant (Ctype.ConstDouble 3.));
+           (Ir.Constant (Ctype.ConstDouble 4.));
+           (Ir.Constant (Ctype.ConstDouble -1.));
+           (Ir.Constant (Ctype.ConstDouble -2.));
+           (Ir.Constant (Ctype.ConstDouble -3.));
+           (Ir.Constant (Ctype.ConstDouble -4.))];
+         dst = (Ir.Var "main.tmp.4")};
+        (Ir.Return (Ir.Var "main.tmp.4"))]};
+     Ir.Function {name = "check_arguments"; global = true;
+       params =
+       ["a.8"; "b.9"; "c.10"; "d.11"; "e.12"; "f.13"; "g.14"; "h.15"];
+       body =
+       [Ir.Binary {op = Ir.NotEqual; src1 = (Ir.Var "a.8");
+          src2 = (Ir.Constant (Ctype.ConstDouble 1.));
+          dst = (Ir.Var "check_arguments.tmp.0")};
+         Ir.JumpIfZero {condition = (Ir.Var "check_arguments.tmp.0");
+           target = "check_arguments.if.en.1"};
+         (Ir.Return (Ir.Constant (Ctype.ConstInt 1l)));
+         (Ir.Label "check_arguments.if.en.1");
+         Ir.Binary {op = Ir.NotEqual; src1 = (Ir.Var "b.9");
+           src2 = (Ir.Constant (Ctype.ConstDouble 2.));
+           dst = (Ir.Var "check_arguments.tmp.2")};
+         Ir.JumpIfZero {condition = (Ir.Var "check_arguments.tmp.2");
+           target = "check_arguments.if.en.3"};
+         (Ir.Return (Ir.Constant (Ctype.ConstInt 2l)));
+         (Ir.Label "check_arguments.if.en.3");
+         Ir.Binary {op = Ir.NotEqual; src1 = (Ir.Var "c.10");
+           src2 = (Ir.Constant (Ctype.ConstDouble 3.));
+           dst = (Ir.Var "check_arguments.tmp.4")};
+         Ir.JumpIfZero {condition = (Ir.Var "check_arguments.tmp.4");
+           target = "check_arguments.if.en.5"};
+         (Ir.Return (Ir.Constant (Ctype.ConstInt 3l)));
+         (Ir.Label "check_arguments.if.en.5");
+         Ir.Binary {op = Ir.NotEqual; src1 = (Ir.Var "d.11");
+           src2 = (Ir.Constant (Ctype.ConstDouble 4.));
+           dst = (Ir.Var "check_arguments.tmp.6")};
+         Ir.JumpIfZero {condition = (Ir.Var "check_arguments.tmp.6");
+           target = "check_arguments.if.en.7"};
+         (Ir.Return (Ir.Constant (Ctype.ConstInt 4l)));
+         (Ir.Label "check_arguments.if.en.7");
+         Ir.Binary {op = Ir.NotEqual; src1 = (Ir.Var "e.12");
+           src2 = (Ir.Constant (Ctype.ConstDouble -1.));
+           dst = (Ir.Var "check_arguments.tmp.9")};
+         Ir.JumpIfZero {condition = (Ir.Var "check_arguments.tmp.9");
+           target = "check_arguments.if.en.10"};
+         (Ir.Return (Ir.Constant (Ctype.ConstInt 5l)));
+         (Ir.Label "check_arguments.if.en.10");
+         Ir.Binary {op = Ir.NotEqual; src1 = (Ir.Var "f.13");
+           src2 = (Ir.Constant (Ctype.ConstDouble -2.));
+           dst = (Ir.Var "check_arguments.tmp.12")};
+         Ir.JumpIfZero {condition = (Ir.Var "check_arguments.tmp.12");
+           target = "check_arguments.if.en.13"};
+         (Ir.Return (Ir.Constant (Ctype.ConstInt 6l)));
+         (Ir.Label "check_arguments.if.en.13");
+         Ir.Binary {op = Ir.NotEqual; src1 = (Ir.Var "g.14");
+           src2 = (Ir.Constant (Ctype.ConstDouble -3.));
+           dst = (Ir.Var "check_arguments.tmp.15")};
+         Ir.JumpIfZero {condition = (Ir.Var "check_arguments.tmp.15");
+           target = "check_arguments.if.en.16"};
+         (Ir.Return (Ir.Constant (Ctype.ConstInt 7l)));
+         (Ir.Label "check_arguments.if.en.16");
+         Ir.Binary {op = Ir.NotEqual; src1 = (Ir.Var "h.15");
+           src2 = (Ir.Constant (Ctype.ConstDouble -4.));
+           dst = (Ir.Var "check_arguments.tmp.18")};
+         Ir.JumpIfZero {condition = (Ir.Var "check_arguments.tmp.18");
+           target = "check_arguments.if.en.19"};
+         (Ir.Return (Ir.Constant (Ctype.ConstInt 8l)));
+         (Ir.Label "check_arguments.if.en.19");
+         (Ir.Return (Ir.Constant (Ctype.ConstInt 0l)))]}
+     ])

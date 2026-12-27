@@ -1,5 +1,5 @@
+    .section    .text
     .globl      target_add
-    .text
 target_add:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -8,7 +8,6 @@ target_add:
     popq        %rbp
     ret
     .globl      target_sub
-    .text
 target_sub:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -17,7 +16,6 @@ target_sub:
     popq        %rbp
     ret
     .globl      target_mult
-    .text
 target_mult:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -26,7 +24,6 @@ target_mult:
     popq        %rbp
     ret
     .globl      target_div
-    .text
 target_div:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -35,7 +32,6 @@ target_div:
     popq        %rbp
     ret
     .globl      target_rem
-    .text
 target_rem:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -44,7 +40,6 @@ target_rem:
     popq        %rbp
     ret
     .globl      target_eq_true
-    .text
 target_eq_true:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -53,7 +48,6 @@ target_eq_true:
     popq        %rbp
     ret
     .globl      target_eq_false
-    .text
 target_eq_false:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -62,7 +56,6 @@ target_eq_false:
     popq        %rbp
     ret
     .globl      target_neq_true
-    .text
 target_neq_true:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -71,7 +64,6 @@ target_neq_true:
     popq        %rbp
     ret
     .globl      target_neq_false
-    .text
 target_neq_false:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -80,7 +72,6 @@ target_neq_false:
     popq        %rbp
     ret
     .globl      target_gt_true
-    .text
 target_gt_true:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -89,7 +80,6 @@ target_gt_true:
     popq        %rbp
     ret
     .globl      target_gt_false
-    .text
 target_gt_false:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -98,7 +88,6 @@ target_gt_false:
     popq        %rbp
     ret
     .globl      target_ge_true
-    .text
 target_ge_true:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -107,7 +96,6 @@ target_ge_true:
     popq        %rbp
     ret
     .globl      target_ge_false
-    .text
 target_ge_false:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -116,7 +104,6 @@ target_ge_false:
     popq        %rbp
     ret
     .globl      target_lt_true
-    .text
 target_lt_true:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -125,7 +112,6 @@ target_lt_true:
     popq        %rbp
     ret
     .globl      target_lt_false
-    .text
 target_lt_false:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -134,7 +120,6 @@ target_lt_false:
     popq        %rbp
     ret
     .globl      target_le_true
-    .text
 target_le_true:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -143,7 +128,6 @@ target_le_true:
     popq        %rbp
     ret
     .globl      target_le_false
-    .text
 target_le_false:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -152,7 +136,6 @@ target_le_false:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -351,8 +334,8 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
+    .section    .data
     .globl      val_to_negate
-    .data
     .align      4
 val_to_negate:
     .long       2147483645

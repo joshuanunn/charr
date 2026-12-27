@@ -14,7 +14,12 @@ module StringSet = Set.Make (String)
 module CopySet = Set.Make (struct
   type t = Ir.instruction
 
-  let compare = compare
+  let compare a b =
+    match (a, b) with
+    | Ir.Copy { src = s1; dst = d1 }, Ir.Copy { src = s2; dst = d2 } ->
+        let c = Ir.compare_value s1 s2 in
+        if c <> 0 then c else Ir.compare_value d1 d2
+    | _ -> compare a b
 end)
 
 module InstrMap = Map.Make (struct

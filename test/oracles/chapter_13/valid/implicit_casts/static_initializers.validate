@@ -1,0 +1,355 @@
+(Ast.Program
+   [(Ast.VarDecl
+       { Ast.name = (Ast.Identifier "d1");
+         init =
+         (Some { Ast.e = (Ast.Constant (Ctype.ConstInt 2147483647l));
+                 typ = None });
+         var_type = Ctype.Double; storage = None });
+     (Ast.VarDecl
+        { Ast.name = (Ast.Identifier "d2");
+          init =
+          (Some { Ast.e = (Ast.Constant (Ctype.ConstUInt -1l)); typ = None });
+          var_type = Ctype.Double; storage = None });
+     (Ast.VarDecl
+        { Ast.name = (Ast.Identifier "d3");
+          init =
+          (Some { Ast.e =
+                  (Ast.Constant (Ctype.ConstLong 4611686018427389440L));
+                  typ = None });
+          var_type = Ctype.Double; storage = None });
+     (Ast.VarDecl
+        { Ast.name = (Ast.Identifier "d4");
+          init =
+          (Some { Ast.e =
+                  (Ast.Constant (Ctype.ConstLong 4611686018427389955L));
+                  typ = None });
+          var_type = Ctype.Double; storage = None });
+     (Ast.VarDecl
+        { Ast.name = (Ast.Identifier "d5");
+          init =
+          (Some { Ast.e =
+                  (Ast.Constant (Ctype.ConstULong -9223372036854775806L));
+                  typ = None });
+          var_type = Ctype.Double; storage = None });
+     (Ast.VarDecl
+        { Ast.name = (Ast.Identifier "d6");
+          init =
+          (Some { Ast.e =
+                  (Ast.Constant (Ctype.ConstULong 4611686018427389955L));
+                  typ = None });
+          var_type = Ctype.Double; storage = None });
+     (Ast.VarDecl
+        { Ast.name = (Ast.Identifier "d7");
+          init =
+          (Some { Ast.e =
+                  (Ast.Constant (Ctype.ConstULong -9223372036854774784L));
+                  typ = None });
+          var_type = Ctype.Double; storage = None });
+     (Ast.VarDecl
+        { Ast.name = (Ast.Identifier "uninitialized"); init = None;
+          var_type = Ctype.Double; storage = None });
+     (Ast.VarDecl
+        { Ast.name = (Ast.Identifier "i");
+          init =
+          (Some { Ast.e = (Ast.Constant (Ctype.ConstDouble 4.9)); typ = None
+                  });
+          var_type = Ctype.Int; storage = (Some Ast.Static) });
+     (Ast.VarDecl
+        { Ast.name = (Ast.Identifier "u");
+          init =
+          (Some { Ast.e = (Ast.Constant (Ctype.ConstDouble 4294967292.3));
+                  typ = None });
+          var_type = Ctype.UInt; storage = None });
+     (Ast.VarDecl
+        { Ast.name = (Ast.Identifier "l");
+          init =
+          (Some { Ast.e =
+                  (Ast.Constant (Ctype.ConstDouble 4.61168601843e+18));
+                  typ = None });
+          var_type = Ctype.Long; storage = None });
+     (Ast.VarDecl
+        { Ast.name = (Ast.Identifier "ul");
+          init =
+          (Some { Ast.e =
+                  (Ast.Constant (Ctype.ConstDouble 1.84467440737e+19));
+                  typ = None });
+          var_type = Ctype.ULong; storage = None });
+     (Ast.FunDecl
+        { Ast.name = (Ast.Identifier "main"); params = [];
+          body =
+          (Some (Ast.Block
+                   [(Ast.S
+                       Ast.If {
+                         cond_exp =
+                         { Ast.e =
+                           Ast.Binary {op = Ast.NotEqual;
+                             left =
+                             { Ast.e = (Ast.Var (Ast.Identifier "d1"));
+                               typ = (Some Ctype.Double) };
+                             right =
+                             { Ast.e =
+                               (Ast.Constant (Ctype.ConstDouble 2147483647.));
+                               typ = (Some Ctype.Double) }};
+                           typ = (Some Ctype.Int) };
+                         then_smt =
+                         (Ast.Compound
+                            (Ast.Block
+                               [(Ast.S
+                                   (Ast.Return
+                                      { Ast.e =
+                                        (Ast.Constant (Ctype.ConstInt 1l));
+                                        typ = (Some Ctype.Int) }))
+                                 ]));
+                         else_smt = None});
+                     (Ast.S
+                        Ast.If {
+                          cond_exp =
+                          { Ast.e =
+                            Ast.Binary {op = Ast.NotEqual;
+                              left =
+                              { Ast.e = (Ast.Var (Ast.Identifier "d2"));
+                                typ = (Some Ctype.Double) };
+                              right =
+                              { Ast.e =
+                                (Ast.Constant (Ctype.ConstDouble 4294967295.));
+                                typ = (Some Ctype.Double) }};
+                            typ = (Some Ctype.Int) };
+                          then_smt =
+                          (Ast.Compound
+                             (Ast.Block
+                                [(Ast.S
+                                    (Ast.Return
+                                       { Ast.e =
+                                         (Ast.Constant (Ctype.ConstInt 2l));
+                                         typ = (Some Ctype.Int) }))
+                                  ]));
+                          else_smt = None});
+                     (Ast.S
+                        Ast.If {
+                          cond_exp =
+                          { Ast.e =
+                            Ast.Binary {op = Ast.NotEqual;
+                              left =
+                              { Ast.e = (Ast.Var (Ast.Identifier "d3"));
+                                typ = (Some Ctype.Double) };
+                              right =
+                              { Ast.e =
+                                (Ast.Constant
+                                   (Ctype.ConstDouble 4.61168601843e+18));
+                                typ = (Some Ctype.Double) }};
+                            typ = (Some Ctype.Int) };
+                          then_smt =
+                          (Ast.Compound
+                             (Ast.Block
+                                [(Ast.S
+                                    (Ast.Return
+                                       { Ast.e =
+                                         (Ast.Constant (Ctype.ConstInt 3l));
+                                         typ = (Some Ctype.Int) }))
+                                  ]));
+                          else_smt = None});
+                     (Ast.S
+                        Ast.If {
+                          cond_exp =
+                          { Ast.e =
+                            Ast.Binary {op = Ast.NotEqual;
+                              left =
+                              { Ast.e = (Ast.Var (Ast.Identifier "d4"));
+                                typ = (Some Ctype.Double) };
+                              right =
+                              { Ast.e = (Ast.Var (Ast.Identifier "d3"));
+                                typ = (Some Ctype.Double) }};
+                            typ = (Some Ctype.Int) };
+                          then_smt =
+                          (Ast.Compound
+                             (Ast.Block
+                                [(Ast.S
+                                    (Ast.Return
+                                       { Ast.e =
+                                         (Ast.Constant (Ctype.ConstInt 4l));
+                                         typ = (Some Ctype.Int) }))
+                                  ]));
+                          else_smt = None});
+                     (Ast.S
+                        Ast.If {
+                          cond_exp =
+                          { Ast.e =
+                            Ast.Binary {op = Ast.NotEqual;
+                              left =
+                              { Ast.e = (Ast.Var (Ast.Identifier "d5"));
+                                typ = (Some Ctype.Double) };
+                              right =
+                              { Ast.e =
+                                (Ast.Constant
+                                   (Ctype.ConstDouble 9.22337203685e+18));
+                                typ = (Some Ctype.Double) }};
+                            typ = (Some Ctype.Int) };
+                          then_smt =
+                          (Ast.Compound
+                             (Ast.Block
+                                [(Ast.S
+                                    (Ast.Return
+                                       { Ast.e =
+                                         (Ast.Constant (Ctype.ConstInt 5l));
+                                         typ = (Some Ctype.Int) }))
+                                  ]));
+                          else_smt = None});
+                     (Ast.S
+                        Ast.If {
+                          cond_exp =
+                          { Ast.e =
+                            Ast.Binary {op = Ast.NotEqual;
+                              left =
+                              { Ast.e = (Ast.Var (Ast.Identifier "d6"));
+                                typ = (Some Ctype.Double) };
+                              right =
+                              { Ast.e = (Ast.Var (Ast.Identifier "d3"));
+                                typ = (Some Ctype.Double) }};
+                            typ = (Some Ctype.Int) };
+                          then_smt =
+                          (Ast.Compound
+                             (Ast.Block
+                                [(Ast.S
+                                    (Ast.Return
+                                       { Ast.e =
+                                         (Ast.Constant (Ctype.ConstInt 6l));
+                                         typ = (Some Ctype.Int) }))
+                                  ]));
+                          else_smt = None});
+                     (Ast.S
+                        Ast.If {
+                          cond_exp =
+                          { Ast.e =
+                            Ast.Binary {op = Ast.NotEqual;
+                              left =
+                              { Ast.e = (Ast.Var (Ast.Identifier "d7"));
+                                typ = (Some Ctype.Double) };
+                              right =
+                              { Ast.e = (Ast.Var (Ast.Identifier "d5"));
+                                typ = (Some Ctype.Double) }};
+                            typ = (Some Ctype.Int) };
+                          then_smt =
+                          (Ast.Compound
+                             (Ast.Block
+                                [(Ast.S
+                                    (Ast.Return
+                                       { Ast.e =
+                                         (Ast.Constant (Ctype.ConstInt 7l));
+                                         typ = (Some Ctype.Int) }))
+                                  ]));
+                          else_smt = None});
+                     (Ast.S
+                        Ast.If {
+                          cond_exp =
+                          { Ast.e =
+                            (Ast.Var (Ast.Identifier "uninitialized"));
+                            typ = (Some Ctype.Double) };
+                          then_smt =
+                          (Ast.Compound
+                             (Ast.Block
+                                [(Ast.S
+                                    (Ast.Return
+                                       { Ast.e =
+                                         (Ast.Constant (Ctype.ConstInt 8l));
+                                         typ = (Some Ctype.Int) }))
+                                  ]));
+                          else_smt = None});
+                     (Ast.S
+                        Ast.If {
+                          cond_exp =
+                          { Ast.e =
+                            Ast.Binary {op = Ast.NotEqual;
+                              left =
+                              { Ast.e = (Ast.Var (Ast.Identifier "i"));
+                                typ = (Some Ctype.Int) };
+                              right =
+                              { Ast.e = (Ast.Constant (Ctype.ConstInt 4l));
+                                typ = (Some Ctype.Int) }};
+                            typ = (Some Ctype.Int) };
+                          then_smt =
+                          (Ast.Compound
+                             (Ast.Block
+                                [(Ast.S
+                                    (Ast.Return
+                                       { Ast.e =
+                                         (Ast.Constant (Ctype.ConstInt 9l));
+                                         typ = (Some Ctype.Int) }))
+                                  ]));
+                          else_smt = None});
+                     (Ast.S
+                        Ast.If {
+                          cond_exp =
+                          { Ast.e =
+                            Ast.Binary {op = Ast.NotEqual;
+                              left =
+                              { Ast.e = (Ast.Var (Ast.Identifier "u"));
+                                typ = (Some Ctype.UInt) };
+                              right =
+                              { Ast.e = (Ast.Constant (Ctype.ConstUInt -4l));
+                                typ = (Some Ctype.UInt) }};
+                            typ = (Some Ctype.Int) };
+                          then_smt =
+                          (Ast.Compound
+                             (Ast.Block
+                                [(Ast.S
+                                    (Ast.Return
+                                       { Ast.e =
+                                         (Ast.Constant (Ctype.ConstInt 10l));
+                                         typ = (Some Ctype.Int) }))
+                                  ]));
+                          else_smt = None});
+                     (Ast.S
+                        Ast.If {
+                          cond_exp =
+                          { Ast.e =
+                            Ast.Binary {op = Ast.NotEqual;
+                              left =
+                              { Ast.e = (Ast.Var (Ast.Identifier "l"));
+                                typ = (Some Ctype.Long) };
+                              right =
+                              { Ast.e =
+                                (Ast.Constant
+                                   (Ctype.ConstLong 4611686018427389952L));
+                                typ = (Some Ctype.Long) }};
+                            typ = (Some Ctype.Int) };
+                          then_smt =
+                          (Ast.Compound
+                             (Ast.Block
+                                [(Ast.S
+                                    (Ast.Return
+                                       { Ast.e =
+                                         (Ast.Constant (Ctype.ConstInt 11l));
+                                         typ = (Some Ctype.Int) }))
+                                  ]));
+                          else_smt = None});
+                     (Ast.S
+                        Ast.If {
+                          cond_exp =
+                          { Ast.e =
+                            Ast.Binary {op = Ast.NotEqual;
+                              left =
+                              { Ast.e = (Ast.Var (Ast.Identifier "ul"));
+                                typ = (Some Ctype.ULong) };
+                              right =
+                              { Ast.e =
+                                (Ast.Constant (Ctype.ConstULong -2048L));
+                                typ = (Some Ctype.ULong) }};
+                            typ = (Some Ctype.Int) };
+                          then_smt =
+                          (Ast.Compound
+                             (Ast.Block
+                                [(Ast.S
+                                    (Ast.Return
+                                       { Ast.e =
+                                         (Ast.Constant (Ctype.ConstInt 12l));
+                                         typ = (Some Ctype.Int) }))
+                                  ]));
+                          else_smt = None});
+                     (Ast.S
+                        (Ast.Return
+                           { Ast.e = (Ast.Constant (Ctype.ConstInt 0l));
+                             typ = (Some Ctype.Int) }))
+                     ]));
+          fun_type = Ctype.FunType {params = []; ret = Ctype.Int};
+          storage = None })
+     ])

@@ -1,5 +1,5 @@
+    .section    .text
     .globl      callee
-    .text
 callee:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -15,7 +15,6 @@ callee:
     popq        %rbp
     ret
     .globl      f
-    .text
 f:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -24,7 +23,6 @@ f:
     popq        %rbp
     ret
     .globl      set_globvar
-    .text
 set_globvar:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -34,7 +32,6 @@ set_globvar:
     popq        %rbp
     ret
     .globl      target
-    .text
 target:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -63,7 +60,6 @@ target:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -94,8 +90,8 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
+    .section    .bss
     .globl      globl
-    .bss
     .align      4
 globl:
     .zero       4

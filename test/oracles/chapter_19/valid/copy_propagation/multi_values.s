@@ -1,5 +1,5 @@
+    .section    .text
     .globl      multi_path
-    .text
 multi_path:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -15,7 +15,6 @@ multi_path:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp

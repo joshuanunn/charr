@@ -1,5 +1,5 @@
+    .section    .text
     .globl      switch_on_int
-    .text
 switch_on_int:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -42,7 +42,6 @@ switch_on_int:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp

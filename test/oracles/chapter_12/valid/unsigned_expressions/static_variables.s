@@ -1,5 +1,5 @@
+    .section    .text
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -51,17 +51,17 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
+    .section    .bss
     .globl      zero_long
-    .bss
     .align      8
 zero_long:
     .zero       8
-    .data
+    .section    .data
     .align      8
 x:
     .quad       9223372036854775803
+    .section    .bss
     .globl      zero_int
-    .bss
     .align      4
 zero_int:
     .zero       4

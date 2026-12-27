@@ -1,0 +1,43 @@
+(Ir.Program
+   [Ir.Function {name = "return_static_variable"; global = true; params = [];
+      body =
+      [Ir.Copy {src = (Ir.Var "d.0"); dst = (Ir.Var "ret.1")};
+        Ir.Binary {op = Ir.Add; src1 = (Ir.Var "d.0");
+          src2 = (Ir.Constant (Ctype.ConstDouble 1.));
+          dst = (Ir.Var "return_static_variable.tmp.0")};
+        Ir.Copy {src = (Ir.Var "return_static_variable.tmp.0");
+          dst = (Ir.Var "d.0")};
+        (Ir.Return (Ir.Var "ret.1"))]};
+     Ir.Function {name = "main"; global = true; params = [];
+       body =
+       [Ir.FunCall {fun_name = "return_static_variable"; args = [];
+          dst = (Ir.Var "main.tmp.0")};
+         Ir.FunCall {fun_name = "return_static_variable"; args = [];
+           dst = (Ir.Var "main.tmp.1")};
+         Ir.FunCall {fun_name = "return_static_variable"; args = [];
+           dst = (Ir.Var "main.tmp.2")};
+         Ir.Binary {op = Ir.NotEqual; src1 = (Ir.Var "main.tmp.0");
+           src2 = (Ir.Constant (Ctype.ConstDouble 0.5));
+           dst = (Ir.Var "main.tmp.3")};
+         Ir.JumpIfZero {condition = (Ir.Var "main.tmp.3");
+           target = "main.if.en.4"};
+         (Ir.Return (Ir.Constant (Ctype.ConstInt 1l)));
+         (Ir.Label "main.if.en.4");
+         Ir.Binary {op = Ir.NotEqual; src1 = (Ir.Var "main.tmp.1");
+           src2 = (Ir.Constant (Ctype.ConstDouble 1.5));
+           dst = (Ir.Var "main.tmp.5")};
+         Ir.JumpIfZero {condition = (Ir.Var "main.tmp.5");
+           target = "main.if.en.6"};
+         (Ir.Return (Ir.Constant (Ctype.ConstInt 2l)));
+         (Ir.Label "main.if.en.6");
+         Ir.Binary {op = Ir.NotEqual; src1 = (Ir.Var "main.tmp.2");
+           src2 = (Ir.Constant (Ctype.ConstDouble 2.5));
+           dst = (Ir.Var "main.tmp.7")};
+         Ir.JumpIfZero {condition = (Ir.Var "main.tmp.7");
+           target = "main.if.en.8"};
+         (Ir.Return (Ir.Constant (Ctype.ConstInt 3l)));
+         (Ir.Label "main.if.en.8");
+         (Ir.Return (Ir.Constant (Ctype.ConstInt 0l)))]};
+     Ir.StaticVariable {name = "d.0"; global = false; t = Ctype.Double;
+       init = (Ctype.DoubleInit 0.5)}
+     ])

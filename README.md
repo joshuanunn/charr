@@ -3,22 +3,24 @@
   <img alt="charr" src="assets/charr-light.svg" width="200">
 </picture>
 
-A compiler for a large subset of the C programming language, implemented in OCaml. Run as a command-line tool targeting x86-64 Linux, or as an interactive demo in your browser.
+An educational C compiler for a large subset of the C programming language, implemented in OCaml. Run as a command-line tool targeting x86-64 Linux, or as an interactive tool in your browser.
 
 **[Try it in your browser at charr.dev](https://charr.dev)**
 
-The demo is the same compiler compiled to JavaScript with `js_of_ocaml`, running client-side. Edit some C and visualise every stage of the compilation pipeline: preprocessed source, tokens, AST, typed AST, IR, assembly IR and x86-64 assembly. You can set `-D` defines, toggle individual optimisation passes, and download the generated assembly to assemble and link locally with `gcc`. To build the command-line compiler yourself, see [Build and Installation](#build-and-installation).
+The browser version is exactly the same compiler compiled to JavaScript with `js_of_ocaml`, running client-side. Edit some C and visualise every stage of the compilation pipeline: preprocessed source, tokens, AST, typed AST, IR, assembly IR and x86-64 assembly. You can set `-D` defines, toggle individual optimisation passes, and download the generated assembly to assemble and link locally with `gcc`. To build the command-line compiler yourself, see [Build and Installation](#build-and-installation).
 
 ## Supported C Language Features
 
 ### Types
 - `int` and `long` integers
 - `signed` and `unsigned` integer specifiers
-- Implicit conversions between integer types
-- Explicit casts, e.g. `(long)`, `(int)`
+- Floating-point (`double`), including IEEE-754 NaN and infinity comparison
+- Implicit conversions between integer and floating-point types
+- Explicit casts, e.g. `(long)`, `(int)`, `(double)`
 
 ### Expressions & Operators
-- Integer constants
+- Integer constants: `42`, `42u`, `42l`, `42ul`
+- Double constants: `3.14`, `.5`, `2.`, `1e10`, `1.5e-3`
 - Unary operators: `-`, `~`
 - Binary arithmetic operators: `+`, `-`, `*`, `/`, `%`
 - Logical operators: `&&`, `||`, `!`
@@ -41,6 +43,7 @@ The demo is the same compiler compiled to JavaScript with `js_of_ocaml`, running
 - Assignment: `=`
 - Compound assignment: `+=`, `-=`, `*=`, `/=`, `%=`
 - Bitwise compound assignment: `&=`, `|=`, `^=`, `<<=`, `>>=`
+- Increment and decrement: `++`, `--` (prefix and postfix)
 - Lexical scoping rules
 - Semantic analysis for:
   - Undeclared variables
@@ -80,7 +83,6 @@ Charr includes a C preprocessor, implemented in OCaml. This currently supports:
 ## In Progress Features
 
 ### Types
-- Floating-point (`double`)
 - Pointers: `*`, `&`
 - Arrays and pointer arithmetic
 - Characters and strings
@@ -89,7 +91,7 @@ Charr includes a C preprocessor, implemented in OCaml. This currently supports:
 
 ### Optimisation
 - Register allocation
-  - graph colouring
+  - Graph colouring
   - Register coalescing
 
 ### Preprocessor

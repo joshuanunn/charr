@@ -1,5 +1,5 @@
+    .section    .text
     .globl      switch_on_uint
-    .text
 switch_on_uint:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -42,7 +42,6 @@ switch_on_uint:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp

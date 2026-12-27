@@ -1,5 +1,5 @@
+    .section    .text
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -92,43 +92,36 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
+    .section    .data
     .globl      i
-    .data
     .align      4
 i:
     .long       -2147483646
     .globl      ul
-    .data
     .align      8
 ul:
     .quad       4294967294
     .globl      ul2
-    .data
     .align      8
 ul2:
     .quad       9223372036854775798
     .globl      ui2
-    .data
     .align      4
 ui2:
     .long       2147483798
     .globl      i2
-    .data
     .align      4
 i2:
     .long       -2147483498
     .globl      u
-    .data
     .align      4
 u:
     .long       2147483660
     .globl      l
-    .data
     .align      8
 l:
     .quad       -9223372036854775716
     .globl      l2
-    .data
     .align      8
 l2:
     .quad       2147483650

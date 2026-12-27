@@ -1,5 +1,5 @@
+    .section    .text
     .globl      incr_i
-    .text
 incr_i:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -17,7 +17,6 @@ incr_i:
     popq        %rbp
     ret
     .globl      decr_j
-    .text
 decr_j:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -34,7 +33,6 @@ decr_j:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -81,13 +79,12 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
+    .section    .bss
     .globl      i
-    .bss
     .align      4
 i:
     .zero       4
     .globl      j
-    .bss
     .align      4
 j:
     .zero       4

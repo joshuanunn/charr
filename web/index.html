@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Charr: a small C compiler.</title>
-<meta name="description" content="Compile a subset of C in your browser and inspect pipeline stages: preprocessing, tokens, AST, IR and x86-64 assembly.">
+<title>Charr: educational C compiler</title>
+<meta name="description" content="Compile a subset of C in your browser and inspect every pipeline stage, from preprocessing and tokens to IR and x86-64 assembly.">
 <style>
 :root {
   --bg: #eff2f4;
@@ -822,7 +822,7 @@ select:hover {
 
 <header>
   <h1>cha<span>rr</span></h1>
-  <p>A small C compiler.</p>
+  <p>An educational C compiler.</p>
   <nav>
     <a
       href="https://github.com/joshuanunn/charr"
@@ -859,7 +859,7 @@ select:hover {
 <main>
 
   <section class="pane source-pane">
-    
+
     <div class="pane-head source-head">
       <h2>Source</h2>
 
@@ -1401,7 +1401,7 @@ listingEl.addEventListener("keydown", (e) => {
 const UNSUPPORTED = [
   { re: /^\s*#\s*include\b/m,                             what: "#include" },
   { re: /^\s*#\s*(define|undef)\b/m,                      what: "#define/#undef (try the -D box)" },
-  { re: /\b(double|float)\b/,                             what: "floating-point types" },
+  { re: /\bfloat\b/,                                      what: "float (only double is supported)" },
   { re: /\bshort\b/,                                      what: "short (only int and long exist)" },
   { re: /\bchar\b|"[^"\n]*"|'[^'\n]+'/,                   what: "characters and strings" },
   { re: /\bstruct\b|->/,                                  what: "structs" },
@@ -1653,7 +1653,7 @@ int main(void) {
   { label: "GCD (Euclid's algorithm)", code: `/*
  * Greatest common divisor of two positive integers, using Euclid's
  * algorithm.
- * 
+ *
  * Example returns the result for (a = 1071, b = 462) from main().
  */
 
@@ -1708,7 +1708,7 @@ int main(void) {
     return popcount(~0ul);  // Returns 64
 }
 ` },
-  { label: "Function arguments", code: `/*
+  { label: "Function arguments (int)", code: `/*
  * The System V AMD64 calling convention.
  *
  * The rules defining how Linux expects function arguments and return
@@ -1753,6 +1753,45 @@ int main(void) {
     return sum(1, 2, 3, 4, 5, 6, 7);  // Returns 28
 }
 ` },
+  { label: "Function arguments (mixed)", code: `/*
+ * Mixing integer and double arguments (System V AMD64).
+ *
+ * Integer and floating-point arguments are assigned registers
+ * independently:
+ *   - Integers:  rdi, rsi, rdx, rcx, r8, r9
+ *   - Doubles:   xmm0, xmm1, ... xmm7
+ * Declaration order only matters within each kind. Here:
+ *     a -> edi    b -> xmm0
+ *     c -> esi    d -> xmm1
+ *     e -> rdx    f -> xmm2
+ * A double result (here) is returned in xmm0, whereas an int
+ * would be returned in eax.
+ *
+ * Look in the Assembly tab:
+ *   - In main: the doubles are loaded from a constant pool into
+ *     xmm0-xmm2 and the integers moved into edi, esi and rdx.
+ *   - In main: the literal 5 is an int, so it is sign-extended
+ *     (movslq) to match the long parameter e before it is moved
+ *     to rdx. With the optimiser on, this folds to movq $5, %rdx.
+ *   - In mix: each register is spilled to its own stack slot,
+ *     then the sum is built with addsd and cvtsi2sd conversions
+ *     for the integer terms.
+ *   - After the call, cvttsd2sil truncates the double result in
+ *     xmm0 to an int.
+ *
+ * Try:
+ *   - Swap the order of b and c in the declaration and call, and
+ *     see that the same registers are used for each kind.
+ */
+
+double mix(int a, double b, int c, double d, long e, double f) {
+    return a + b + c + d + e + f;
+}
+
+int main(void) {
+    return (int) mix(1, 2.0, 3, 4.0, 5, 6.0);  // Returns 21
+}
+` },
   { label: "Linkage and storage", code: `/*
  * Linkage and storage duration (extern and static storage-class
  * specifiers).
@@ -1790,6 +1829,139 @@ int main(void) {
 }
 
 int limit = 4;
+` },
+  { label: "Haversine distance", code: `/*
+ * Great-circle distance between two points on the Earth's surface,
+ * treating the Earth as a perfect sphere (the haversine formula).
+ *
+ * The maths functions come from libm, which are forward declared here
+ * to avoid use of #include. To run assembly locally, link with -lm.
+ *
+ * Look in the Assembly tab:
+ *   - Double arguments and return use floating-point xmm registers.
+ *   - Constants such as 180.0 and 2.0 are loaded from a read-only pool.
+ *   - The explicit (int) cast in main generates a cvttsd2sil instruction,
+ *     which converts a double to an int by truncating towards zero. If
+ *     the cast is removed, the output is the same, because an implicit
+ *     conversion is inserted to match the function's return type.
+ *
+ * Example returns distance in km from (0, 0) to (1, 1) deg, truncated
+ * to int from computed 157.249 km. Compare to Vincenty example, which
+ * more accurately models the Earth as an ellipsoid to get 156.899 km.
+ */
+
+double sin(double x);
+double cos(double x);
+double sqrt(double x);
+double atan2(double y, double x);
+
+double haversine(double lon1, double lat1, double lon2, double lat2) {
+    double pi = 3.141592653589793;
+    double r = 6371000.0;  // mean Earth radius (metres)
+
+    double phi1 = lat1 * pi / 180.0;
+    double phi2 = lat2 * pi / 180.0;
+    double lam1 = lon1 * pi / 180.0;
+    double lam2 = lon2 * pi / 180.0;
+
+    double sin_d_phi = sin((phi2 - phi1) / 2.0);
+    double sin_d_lam = sin((lam2 - lam1) / 2.0);
+
+    double a = sin_d_phi * sin_d_phi
+        + cos(phi1) * cos(phi2) * sin_d_lam * sin_d_lam;
+    double c = 2 * atan2(sqrt(a), sqrt(1 - a));
+
+    return r * c;
+}
+
+int main(void) {
+    double metres = haversine(0.0, 0.0, 1.0, 1.0);
+    return (int) (metres / 1000.0);  // Returns 157
+}
+` },
+  { label: "Vincenty geodesic distance", code: `/*
+ * Distance between two points on the Earth's surface (WGS-84 ellipsoid)
+ * using Vincenty's iterative formula.
+ *
+ * The maths functions come from libm, which are forward declared here
+ * to avoid use of #include. To run assembly locally, link with -lm.
+ *
+ * Look in the Assembly tab:
+ *   - Double arguments and return use floating-point xmm registers.
+ *   - The while loop condition compares doubles with comisd.
+ *
+ * Example returns distance in km from (0, 0) to (1, 1) deg, truncated
+ * to int from computed 156.8996 km. This matches the WGS-84 reference
+ * of 156.8996 km (Karney's algorithm). Compare to Haversine example,
+ * which approximates the Earth as a sphere to get 157.249 km.
+ */
+
+double tan(double x);
+double sqrt(double x);
+double sin(double x);
+double cos(double x);
+double atan2(double y, double x);
+double fabs(double x);
+
+double vincenty(double lon1, double lat1, double lon2, double lat2) {
+    double pi = 3.141592653589793;
+    double a = 6378137.0;       // semi-major axis (metres)
+    double b = 6356752.314245;  // semi-minor axis (metres)
+
+    double phi1 = lat1 * pi / 180.0;
+    double phi2 = lat2 * pi / 180.0;
+    double l = (lon2 - lon1) * pi / 180.0;
+    double f = (a - b) / a;
+
+    double tan_u1 = (1 - f) * tan(phi1);
+    double cos_u1 = 1 / sqrt(1 + tan_u1 * tan_u1);
+    double sin_u1 = tan_u1 * cos_u1;
+    double tan_u2 = (1 - f) * tan(phi2);
+    double cos_u2 = 1 / sqrt(1 + tan_u2 * tan_u2);
+    double sin_u2 = tan_u2 * cos_u2;
+
+    double lambda = l;
+    double lambda_prev = 0.0;
+    double sigma = 0.0;
+    double sin_sigma = 0.0;
+    double cos_sigma = 0.0;
+    double cos_2sigma_m = 0.0;
+    double cos2_alpha = 0.0;
+
+    while (fabs(lambda - lambda_prev) > 1e-12) {
+        double t1 = cos_u2 * sin(lambda);
+        double t2 = cos_u1 * sin_u2 - sin_u1 * cos_u2 * cos(lambda);
+        sin_sigma = sqrt(t1 * t1 + t2 * t2);
+        cos_sigma = sin_u1 * sin_u2 + cos_u1 * cos_u2 * cos(lambda);
+        sigma = atan2(sin_sigma, cos_sigma);
+        double sin_alpha = cos_u1 * cos_u2 * sin(lambda) / sin_sigma;
+        cos2_alpha = 1 - sin_alpha * sin_alpha;
+        cos_2sigma_m = cos_sigma - 2 * sin_u1 * sin_u2 / cos2_alpha;
+        double c = f / 16 * cos2_alpha * (4 + f * (4 - 3 * cos2_alpha));
+        lambda_prev = lambda;
+        lambda = l + (1 - c) * f * sin_alpha
+            * (sigma + c * sin_sigma
+                * (cos_2sigma_m + c * cos_sigma
+                    * (-1 + 2 * cos_2sigma_m * cos_2sigma_m)));
+    }
+
+    double u2 = cos2_alpha * (a * a - b * b) / (b * b);
+    double big_a = 1 + u2 / 16384 * (4096 + u2 * (-768 + u2 * (320 - 175 * u2)));
+    double big_b = u2 / 1024 * (256 + u2 * (-128 + u2 * (74 - 47 * u2)));
+    double d_sigma = big_b * sin_sigma
+        * (cos_2sigma_m + big_b / 4
+            * (cos_sigma * (-1 + 2 * cos_2sigma_m * cos_2sigma_m)
+                - big_b / 6 * cos_2sigma_m
+                    * (-3 + 4 * sin_sigma * sin_sigma)
+                    * (-3 + 4 * cos_2sigma_m * cos_2sigma_m)));
+
+    return b * big_a * (sigma - d_sigma);
+}
+
+int main(void) {
+    double metres = vincenty(0.0, 0.0, 1.0, 1.0);
+    return (int) (metres / 1000.0);  // Returns 156
+}
 ` },
 ];
 

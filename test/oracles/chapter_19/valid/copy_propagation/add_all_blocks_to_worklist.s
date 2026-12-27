@@ -1,5 +1,5 @@
+    .section    .text
     .globl      f
-    .text
 f:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -9,7 +9,6 @@ f:
     popq        %rbp
     ret
     .globl      main
-    .text
 main:
     pushq       %rbp
     movq        %rsp, %rbp
@@ -24,13 +23,13 @@ main:
     movq        %rbp, %rsp
     popq        %rbp
     ret
+    .section    .data
     .globl      flag
-    .data
     .align      4
 flag:
     .long       1
+    .section    .bss
     .globl      global
-    .bss
     .align      4
 global:
     .zero       4

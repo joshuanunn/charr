@@ -1,0 +1,57 @@
+(Ir.Program
+   [Ir.Function {name = "double_to_uint"; global = true; params = ["d.0"];
+      body =
+      [Ir.DoubleToUInt {src = (Ir.Var "d.0");
+         dst = (Ir.Var "double_to_uint.tmp.0")};
+        (Ir.Return (Ir.Var "double_to_uint.tmp.0"))]};
+     Ir.Function {name = "double_to_ulong"; global = true; params = ["d.1"];
+       body =
+       [Ir.DoubleToUInt {src = (Ir.Var "d.1");
+          dst = (Ir.Var "double_to_ulong.tmp.0")};
+         (Ir.Return (Ir.Var "double_to_ulong.tmp.0"))]};
+     Ir.Function {name = "main"; global = true; params = [];
+       body =
+       [Ir.FunCall {fun_name = "double_to_uint";
+          args = [(Ir.Constant (Ctype.ConstDouble 10.9))];
+          dst = (Ir.Var "main.tmp.0")};
+         Ir.Binary {op = Ir.NotEqual; src1 = (Ir.Var "main.tmp.0");
+           src2 = (Ir.Constant (Ctype.ConstUInt 10l));
+           dst = (Ir.Var "main.tmp.1")};
+         Ir.JumpIfZero {condition = (Ir.Var "main.tmp.1");
+           target = "main.if.en.2"};
+         (Ir.Return (Ir.Constant (Ctype.ConstInt 1l)));
+         (Ir.Label "main.if.en.2");
+         Ir.FunCall {fun_name = "double_to_uint";
+           args = [(Ir.Constant (Ctype.ConstDouble 2147483750.5))];
+           dst = (Ir.Var "main.tmp.3")};
+         Ir.ZeroExtend {src = (Ir.Var "main.tmp.3");
+           dst = (Ir.Var "main.tmp.4")};
+         Ir.Binary {op = Ir.NotEqual; src1 = (Ir.Var "main.tmp.4");
+           src2 = (Ir.Constant (Ctype.ConstLong 2147483750L));
+           dst = (Ir.Var "main.tmp.5")};
+         Ir.JumpIfZero {condition = (Ir.Var "main.tmp.5");
+           target = "main.if.en.6"};
+         (Ir.Return (Ir.Constant (Ctype.ConstInt 2l)));
+         (Ir.Label "main.if.en.6");
+         Ir.FunCall {fun_name = "double_to_ulong";
+           args = [(Ir.Constant (Ctype.ConstDouble 34359738368.5))];
+           dst = (Ir.Var "main.tmp.7")};
+         Ir.Binary {op = Ir.NotEqual; src1 = (Ir.Var "main.tmp.7");
+           src2 = (Ir.Constant (Ctype.ConstULong 34359738368L));
+           dst = (Ir.Var "main.tmp.8")};
+         Ir.JumpIfZero {condition = (Ir.Var "main.tmp.8");
+           target = "main.if.en.9"};
+         (Ir.Return (Ir.Constant (Ctype.ConstInt 3l)));
+         (Ir.Label "main.if.en.9");
+         Ir.FunCall {fun_name = "double_to_ulong";
+           args = [(Ir.Constant (Ctype.ConstDouble 3.45876451382e+18))];
+           dst = (Ir.Var "main.tmp.10")};
+         Ir.Binary {op = Ir.NotEqual; src1 = (Ir.Var "main.tmp.10");
+           src2 = (Ir.Constant (Ctype.ConstULong 3458764513821589504L));
+           dst = (Ir.Var "main.tmp.11")};
+         Ir.JumpIfZero {condition = (Ir.Var "main.tmp.11");
+           target = "main.if.en.12"};
+         (Ir.Return (Ir.Constant (Ctype.ConstInt 4l)));
+         (Ir.Label "main.if.en.12");
+         (Ir.Return (Ir.Constant (Ctype.ConstInt 0l)))]}
+     ])

@@ -6,10 +6,13 @@ type t = { cat : cat; label : string }
 (* Deliberately no wildcard, so a new token must be classified here. *)
 let cat_of_token : Charr.Frontend.Parser.token -> cat = function
   | IDENTIFIER _ -> Ident
-  | LITERAL_INT _ | LITERAL_UINT _ | LITERAL_LONG _ | LITERAL_ULONG _ -> Literal
-  | KW_STATIC | KW_EXTERN | KW_SIGNED | KW_UNSIGNED | KW_INT | KW_LONG | KW_VOID
-  | KW_RETURN | KW_IF | KW_ELSE | KW_DO | KW_WHILE | KW_FOR | KW_BREAK
-  | KW_CONTINUE | KW_SWITCH | KW_CASE | KW_DEFAULT | KW_GOTO ->
+  | LITERAL_INT _ | LITERAL_UINT _ | LITERAL_LONG _ | LITERAL_ULONG _
+  | LITERAL_DOUBLE _ ->
+      Literal
+  | KW_STATIC | KW_EXTERN | KW_SIGNED | KW_UNSIGNED | KW_INT | KW_LONG
+  | KW_DOUBLE | KW_VOID | KW_RETURN | KW_IF | KW_ELSE | KW_DO | KW_WHILE
+  | KW_FOR | KW_BREAK | KW_CONTINUE | KW_SWITCH | KW_CASE | KW_DEFAULT | KW_GOTO
+    ->
       Keyword
   | LPAREN | RPAREN | LBRACE | RBRACE | SEMICOLON | QUESTION | COLON | COMMA
   | INCREMENT | DECREMENT | ADD_ASSIGN | SUB_ASSIGN | MUL_ASSIGN | DIV_ASSIGN
