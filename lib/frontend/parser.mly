@@ -1,5 +1,5 @@
 %{
-let mk_func_defn specs name params body =
+let mk_function_definition specs name params body =
   let ds = Ast.extract_specifiers specs in
   Ast.FunDecl
     {
@@ -10,7 +10,7 @@ let mk_func_defn specs name params body =
       storage = ds.spec_storage;
     }
 
-let mk_func_decl specs name params =
+let mk_function_declaration specs name params =
   let ds = Ast.extract_specifiers specs in
   Ast.FunDecl
     {
@@ -21,39 +21,35 @@ let mk_func_decl specs name params =
       storage = ds.spec_storage;
     }
 
-let mk_decl_init_stmt specs i v : Ast.var_decl =
+let mk_variable_declaration specs name init : Ast.var_decl =
   let ds = Ast.extract_specifiers specs in
   {
-    name = i;
-    init = Some v;
+    name = name;
+    init = init;
     var_type = ds.spec_type;
     storage = ds.spec_storage;
   }
 
-let mk_decl_stmt specs i : Ast.var_decl =
-  let ds = Ast.extract_specifiers specs in
-  { name = i; init = None; var_type = ds.spec_type; storage = ds.spec_storage }
-
-let mk_func_call (e : Ast.expr) args =
+let mk_function_call (e : Ast.expr) args =
   match e.e with
   | Ast.Var name -> Ast.untyped_expr (Ast.FunctionCall { name; args })
   | _ -> failwith "Called object is not a function"
 
-let mk_return_stmt s = Ast.Return s
-let mk_expr_stmt s = Ast.Expression s
-let mk_if_stmt i t e = Ast.If { cond_exp = i; then_smt = t; else_smt = e }
-let mk_block_stmt l = Ast.Compound (Block l)
-let mk_while_stmt c b = Ast.While { cond = c; body = b; id = None }
-let mk_dowhile_stmt b c = Ast.DoWhile { body = b; cond = c; id = None }
+let mk_return_statement s = Ast.Return s
+let mk_expr_statement s = Ast.Expression s
+let mk_if_statement i t e = Ast.If { cond_exp = i; then_smt = t; else_smt = e }
+let mk_block_statement l = Ast.Compound (Block l)
+let mk_while_statement c b = Ast.While { cond = c; body = b; id = None }
+let mk_dowhile_statement b c = Ast.DoWhile { body = b; cond = c; id = None }
 
-let mk_for_stmt i c p b =
+let mk_for_statement i c p b =
   Ast.For { init = i; cond = c; post = p; body = b; id = None }
 
-let mk_goto_stmt l = Ast.Goto l
-let mk_label_stmt l s = Ast.Label (l, s)
-let mk_switch_stmt e s = Ast.Switch { cond = e; body = s; id = None }
-let mk_case_stmt e s = Ast.Case { value = e; body = s; id = None }
-let mk_default_stmt s = Ast.Default { body = s; id = None }
+let mk_goto_statement l = Ast.Goto l
+let mk_label_statement l s = Ast.Label (l, s)
+let mk_switch_statement e s = Ast.Switch { cond = e; body = s; id = None }
+let mk_case_statement e s = Ast.Case { value = e; body = s; id = None }
+let mk_default_statement s = Ast.Default { body = s; id = None }
 
 let mk_param types name = (Ast.extract_type types, name)
 
@@ -167,45 +163,36 @@ let mk_double_const f = Ast.untyped_expr (Ast.Constant (Ctype.ConstDouble f))
 %nonassoc IFX
 %nonassoc KW_ELSE
 
-%start <Ast.prog> prog
+%start <Ast.prog> program
 
 (* Type inference is fragile for optional lists, so declare upfront *)
 %type <(Ctype.t * Ast.ident) list> param_list_opt
-%type <Ast.expr list> arg_expr_list_opt
+%type <Ast.expr list> argument_list_opt
 
 %%
 
-prog:
-  | decl_list EOF { Ast.Program $1 }
+program:
+  | declaration_list EOF { Ast.Program $1 }
   ;
 
-decl_list:
-  | decl_list decl { $1 @ [$2] }
+declaration_list:
+  | declaration_list declaration { $1 @ [$2] }
   | { [] }
   ;
 
-type_specifier_list:
-  | type_specifier_list type_specifier { $1 @ [$2] }
-  | type_specifier { [$1] }
+declaration:
+  | variable_declaration { Ast.VarDecl $1 }
+  | function_declaration { $1 }
   ;
 
-specifier_list:
-  | specifier_list specifier { $1 @ [$2] }
-  | specifier { [$1] }
+variable_declaration:
+  | specifier_list identifier ASSIGN expr SEMICOLON { mk_variable_declaration $1 $2 (Some $4) }
+  | specifier_list identifier SEMICOLON { mk_variable_declaration $1 $2 None }
   ;
 
-type_specifier:
-  | KW_INT { Ast.TSInt }
-  | KW_LONG { Ast.TSLong }
-  | KW_SIGNED { Ast.TSSigned }
-  | KW_UNSIGNED { Ast.TSUnsigned }
-  | KW_DOUBLE { Ast.TSDouble }
-  ;
-
-specifier:
-  | type_specifier { Ast.SpecType $1 }
-  | KW_STATIC { Ast.SpecStorage Ast.Static }
-  | KW_EXTERN { Ast.SpecStorage Ast.Extern }
+function_declaration:
+  | specifier_list identifier LPAREN param_list_opt RPAREN block { mk_function_definition $1 $2 $4 $6 }
+  | specifier_list identifier LPAREN param_list_opt RPAREN SEMICOLON { mk_function_declaration $1 $2 $4 }
   ;
 
 param_list_opt:
@@ -223,6 +210,30 @@ param_decl:
   | type_specifier_list identifier { mk_param $1 $2 }
   ;
 
+type_specifier_list:
+  | type_specifier_list type_specifier { $1 @ [$2] }
+  | type_specifier { [$1] }
+  ;
+
+type_specifier:
+  | KW_INT { Ast.TSInt }
+  | KW_LONG { Ast.TSLong }
+  | KW_SIGNED { Ast.TSSigned }
+  | KW_UNSIGNED { Ast.TSUnsigned }
+  | KW_DOUBLE { Ast.TSDouble }
+  ;
+
+specifier_list:
+  | specifier_list specifier { $1 @ [$2] }
+  | specifier { [$1] }
+  ;
+
+specifier:
+  | type_specifier { Ast.SpecType $1 }
+  | KW_STATIC { Ast.SpecStorage Ast.Static }
+  | KW_EXTERN { Ast.SpecStorage Ast.Extern }
+  ;
+
 block:
   | LBRACE block_items RBRACE { $2 }
   ;
@@ -233,50 +244,35 @@ block_items:
   ;
 
 block_item:
-  | decl { Ast.D $1 }
-  | stmt { Ast.S $1 }
-  ;
-
-decl:
-  | var_decl { Ast.VarDecl $1 }
-  | fun_decl { $1 }
-  ;
-
-var_decl:
-  | specifier_list identifier ASSIGN expr SEMICOLON { mk_decl_init_stmt $1 $2 $4 }
-  | specifier_list identifier SEMICOLON { mk_decl_stmt $1 $2 }
-  ;
-
-fun_decl:
-  | specifier_list identifier LPAREN param_list_opt RPAREN block { mk_func_defn $1 $2 $4 $6 }
-  | specifier_list identifier LPAREN param_list_opt RPAREN SEMICOLON { mk_func_decl $1 $2 $4 }
+  | declaration { Ast.D $1 }
+  | statement { Ast.S $1 }
   ;
 
 for_init:
-  | var_decl { Ast.InclDecl $1 }
+  | variable_declaration { Ast.InclDecl $1 }
   | expr SEMICOLON { mk_init_exp $1 }
   | SEMICOLON { mk_empty_init_exp }
   ;
 
-stmt:
-  | KW_RETURN expr SEMICOLON { mk_return_stmt $2 }
-  | expr SEMICOLON { mk_expr_stmt $1 }
-  | KW_IF LPAREN expr RPAREN stmt KW_ELSE stmt { mk_if_stmt $3 $5 (Some $7) }
-  | KW_IF LPAREN expr RPAREN stmt %prec IFX { mk_if_stmt $3 $5 None }
-  | block { mk_block_stmt $1 }
+statement:
+  | KW_RETURN expr SEMICOLON { mk_return_statement $2 }
+  | expr SEMICOLON { mk_expr_statement $1 }
+  | KW_IF LPAREN expr RPAREN statement KW_ELSE statement { mk_if_statement $3 $5 (Some $7) }
+  | KW_IF LPAREN expr RPAREN statement %prec IFX { mk_if_statement $3 $5 None }
+  | block { mk_block_statement $1 }
   | KW_BREAK SEMICOLON { Ast.Break None }
   | KW_CONTINUE SEMICOLON { Ast.Continue None }
-  | KW_WHILE LPAREN expr RPAREN stmt { mk_while_stmt $3 $5 }
-  | KW_DO stmt KW_WHILE LPAREN expr RPAREN SEMICOLON { mk_dowhile_stmt $2 $5 }
-  | KW_FOR LPAREN for_init expr SEMICOLON expr RPAREN stmt { mk_for_stmt $3 (Some $4) (Some $6) $8 }
-  | KW_FOR LPAREN for_init expr SEMICOLON RPAREN stmt { mk_for_stmt $3 (Some $4) None $7 }
-  | KW_FOR LPAREN for_init SEMICOLON expr RPAREN stmt { mk_for_stmt $3 None (Some $5) $7 }
-  | KW_FOR LPAREN for_init SEMICOLON RPAREN stmt { mk_for_stmt $3 None None $6 }
-  | KW_SWITCH LPAREN expr RPAREN stmt { mk_switch_stmt $3 $5 }
-  | KW_CASE expr COLON stmt { mk_case_stmt $2 $4 }
-  | KW_DEFAULT COLON stmt { mk_default_stmt $3 }
-  | KW_GOTO identifier SEMICOLON { mk_goto_stmt $2 }
-  | identifier COLON stmt { mk_label_stmt $1 $3 }
+  | KW_WHILE LPAREN expr RPAREN statement { mk_while_statement $3 $5 }
+  | KW_DO statement KW_WHILE LPAREN expr RPAREN SEMICOLON { mk_dowhile_statement $2 $5 }
+  | KW_FOR LPAREN for_init expr SEMICOLON expr RPAREN statement { mk_for_statement $3 (Some $4) (Some $6) $8 }
+  | KW_FOR LPAREN for_init expr SEMICOLON RPAREN statement { mk_for_statement $3 (Some $4) None $7 }
+  | KW_FOR LPAREN for_init SEMICOLON expr RPAREN statement { mk_for_statement $3 None (Some $5) $7 }
+  | KW_FOR LPAREN for_init SEMICOLON RPAREN statement { mk_for_statement $3 None None $6 }
+  | KW_SWITCH LPAREN expr RPAREN statement { mk_switch_statement $3 $5 }
+  | KW_CASE expr COLON statement { mk_case_statement $2 $4 }
+  | KW_DEFAULT COLON statement { mk_default_statement $3 }
+  | KW_GOTO identifier SEMICOLON { mk_goto_statement $2 }
+  | identifier COLON statement { mk_label_statement $1 $3 }
   | SEMICOLON { Ast.Null }
   ;
 
@@ -392,20 +388,20 @@ unary_expr:
   | BW_NOT unary_expr { mk_unop_expr Ast.BwNot $2 }
   ;
 
-arg_expr_list_opt:
+argument_list_opt:
   | /* empty */ { [] }
-  | arg_expr_list { $1 }
+  | argument_list { $1 }
   ;
 
-arg_expr_list:
+argument_list:
   | assignment_expr { [$1] }
-  | arg_expr_list COMMA assignment_expr { $1 @ [$3] }
+  | argument_list COMMA assignment_expr { $1 @ [$3] }
   ;
 
 (* Postfix operators [left associative] *)
 postfix_expr:
   | primary_expr { $1 }
-  | postfix_expr LPAREN arg_expr_list_opt RPAREN { mk_func_call $1 $3 }
+  | postfix_expr LPAREN argument_list_opt RPAREN { mk_function_call $1 $3 }
   | postfix_expr INCREMENT { mk_unary_update_expr Ast.PostIncrement $1 }
   | postfix_expr DECREMENT { mk_unary_update_expr Ast.PostDecrement $1 }
   ;
