@@ -141,45 +141,25 @@ Check that the compiler executable works using `charr --help` or run the full re
 
 `charr` handles preprocessing and the source-to-assembly stages of compilation (highlighted); assembling and linking are delegated to the system toolchain.
 
-```mermaid
-flowchart LR
-    src("C source<br/>.c")
-    asm("Assembly<br/>.s")
-    obj("Object<br/>.o")
-    exe("Executable")
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/toolchain-dark.svg">
+  <img alt="C source (.c) is compiled by charr to assembly (.s), assembled to an object file (.o) and linked into an executable" src="assets/toolchain-light.svg" width="300">
+</picture>
 
-    src -->|charr| asm
-    asm -->|Assembler| obj
-    obj -->|Linker| exe
+Within `charr`, each stage takes the output of the previous one:
 
-    classDef stage fill:#EFF2F4,stroke:#4A6273,stroke-width:1px,color:#2E3D48;
-    classDef out fill:#FCEBE0,stroke:#E2622B,stroke-width:2px,color:#2E3D48;
-    class obj,exe stage;
-    class src,asm out;
-    linkStyle 0 stroke:#E2622B,stroke-width:3px;
-```
+| Stage | Produces |
+| --- | --- |
+| Preprocessing | Source with comments removed, defines applied and conditionals resolved |
+| Lexing | Tokens |
+| Parsing | AST |
+| Semantic analysis | Typed AST |
+| IR generation | IR |
+| Optimisation | Optimised IR |
+| Code generation | Assembly IR |
+| Emission | x86-64 assembly (`.s`) |
 
-Within `charr`, preprocessing is followed by lexing, parsing, semantic analysis, IR generation, optimisation, and code generation:
-
-```mermaid
-flowchart LR
-    src("C source<br/>.c")
-    pp("Preprocessed<br/>source")
-    tok("Tokens")
-    ast("AST")
-    vast("Validated<br/>AST")
-    ir("IR")
-    oir("Optimised<br/>IR")
-    asm("Assembly<br/>.s")
-
-    src --> pp --> tok --> ast --> vast --> ir --> oir --> asm
-
-    classDef irc fill:#EFF2F4,stroke:#4A6273,stroke-width:1px,color:#2E3D48;
-    classDef endpt fill:#FCEBE0,stroke:#E2622B,stroke-width:2.5px,color:#2E3D48;
-    class src,asm endpt;
-    class pp,tok,ast,vast,ir,oir irc;
-    linkStyle default stroke:#E2622B,stroke-width:2.5px;
-```
+The [browser tool](https://charr.dev) allows you to explore each of these outputs in a tabbed interface.
 
 ## Acknowledgements
 
