@@ -1,0 +1,104 @@
+(Ast.Program
+   [(Ast.VarDecl
+       { Ast.name = (Ast.Identifier "l");
+         init =
+         (Some { Ast.e = (Ast.Constant (Ctype.ConstLong 4294967300L));
+                 typ = None });
+         var_type = Ctype.Long; storage = None });
+     (Ast.FunDecl
+        { Ast.name = (Ast.Identifier "get_ptr"); params = [];
+          body =
+          (Some (Ast.Block
+                   [(Ast.S
+                       (Ast.Return
+                          { Ast.e =
+                            (Ast.AddrOf
+                               { Ast.e = (Ast.Var (Ast.Identifier "l"));
+                                 typ = None });
+                            typ = None }))
+                     ]));
+          fun_type =
+          Ctype.FunType {params = [];
+            ret = Ctype.Pointer {referenced = Ctype.Long}};
+          storage = None });
+     (Ast.FunDecl
+        { Ast.name = (Ast.Identifier "main"); params = [];
+          body =
+          (Some (Ast.Block
+                   [(Ast.S
+                       Ast.Switch {
+                         cond =
+                         { Ast.e =
+                           (Ast.Dereference
+                              { Ast.e =
+                                Ast.FunctionCall {
+                                  name = (Ast.Identifier "get_ptr");
+                                  args = []};
+                                typ = None });
+                           typ = None };
+                         body =
+                         (Ast.Compound
+                            (Ast.Block
+                               [(Ast.S
+                                   Ast.Case {
+                                     value =
+                                     { Ast.e =
+                                       (Ast.Constant (Ctype.ConstInt 1l));
+                                       typ = None };
+                                     body =
+                                     (Ast.Return
+                                        { Ast.e =
+                                          (Ast.Constant (Ctype.ConstInt 1l));
+                                          typ = None });
+                                     id = None});
+                                 (Ast.S
+                                    Ast.Case {
+                                      value =
+                                      { Ast.e =
+                                        (Ast.Constant (Ctype.ConstInt 4l));
+                                        typ = None };
+                                      body =
+                                      (Ast.Return
+                                         { Ast.e =
+                                           (Ast.Constant (Ctype.ConstInt 2l));
+                                           typ = None });
+                                      id = None});
+                                 (Ast.S
+                                    Ast.Case {
+                                      value =
+                                      { Ast.e =
+                                        (Ast.Constant
+                                           (Ctype.ConstLong 4294967300L));
+                                        typ = None };
+                                      body =
+                                      (Ast.Return
+                                         { Ast.e =
+                                           (Ast.Constant (Ctype.ConstInt 0l));
+                                           typ = None });
+                                      id = None});
+                                 (Ast.S
+                                    Ast.Case {
+                                      value =
+                                      { Ast.e =
+                                        (Ast.Constant (Ctype.ConstULong -16L));
+                                        typ = None };
+                                      body =
+                                      (Ast.Return
+                                         { Ast.e =
+                                           (Ast.Constant (Ctype.ConstInt 3l));
+                                           typ = None });
+                                      id = None});
+                                 (Ast.S
+                                    Ast.Default {
+                                      body =
+                                      (Ast.Return
+                                         { Ast.e =
+                                           (Ast.Constant (Ctype.ConstInt 4l));
+                                           typ = None });
+                                      id = None})
+                                 ]));
+                         id = None})
+                     ]));
+          fun_type = Ctype.FunType {params = []; ret = Ctype.Int};
+          storage = None })
+     ])

@@ -1,0 +1,83 @@
+(Ast.Program
+   [(Ast.FunDecl
+       { Ast.name = (Ast.Identifier "main"); params = [];
+         body =
+         (Some (Ast.Block
+                  [(Ast.D
+                      (Ast.VarDecl
+                         { Ast.name = (Ast.Identifier "x");
+                           init =
+                           (Some { Ast.e =
+                                   (Ast.Constant (Ctype.ConstInt 10l));
+                                   typ = None });
+                           var_type = Ctype.Int; storage = None }));
+                    (Ast.S
+                       Ast.For {
+                         init =
+                         (Ast.InclDecl
+                            { Ast.name = (Ast.Identifier "i");
+                              init =
+                              (Some { Ast.e =
+                                      (Ast.AddrOf
+                                         { Ast.e =
+                                           (Ast.Var (Ast.Identifier "x"));
+                                           typ = None });
+                                      typ = None });
+                              var_type =
+                              Ctype.Pointer {referenced = Ctype.Int};
+                              storage = None });
+                         cond =
+                         (Some { Ast.e =
+                                 Ast.Binary {op = Ast.NotEqual;
+                                   left =
+                                   { Ast.e = (Ast.Var (Ast.Identifier "i"));
+                                     typ = None };
+                                   right =
+                                   { Ast.e =
+                                     (Ast.Constant (Ctype.ConstInt 0l));
+                                     typ = None }};
+                                 typ = None });
+                         post = None;
+                         body =
+                         (Ast.Compound
+                            (Ast.Block
+                               [(Ast.S
+                                   (Ast.Expression
+                                      { Ast.e =
+                                        (Ast.Assignment (
+                                           { Ast.e =
+                                             (Ast.Dereference
+                                                { Ast.e =
+                                                  (Ast.Var
+                                                     (Ast.Identifier "i"));
+                                                  typ = None });
+                                             typ = None },
+                                           { Ast.e =
+                                             (Ast.Constant
+                                                (Ctype.ConstInt 5l));
+                                             typ = None }
+                                           ));
+                                        typ = None }));
+                                 (Ast.S
+                                    (Ast.Expression
+                                       { Ast.e =
+                                         (Ast.Assignment (
+                                            { Ast.e =
+                                              (Ast.Var (Ast.Identifier "i"));
+                                              typ = None },
+                                            { Ast.e =
+                                              (Ast.Constant
+                                                 (Ctype.ConstInt 0l));
+                                              typ = None }
+                                            ));
+                                         typ = None }))
+                                 ]));
+                         id = None});
+                    (Ast.S
+                       (Ast.Return
+                          { Ast.e = (Ast.Var (Ast.Identifier "x"));
+                            typ = None }))
+                    ]));
+         fun_type = Ctype.FunType {params = []; ret = Ctype.Int};
+         storage = None })
+     ])

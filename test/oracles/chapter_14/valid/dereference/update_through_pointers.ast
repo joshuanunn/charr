@@ -1,0 +1,198 @@
+(Ast.Program
+   [(Ast.FunDecl
+       { Ast.name = (Ast.Identifier "main"); params = [];
+         body =
+         (Some (Ast.Block
+                  [(Ast.D
+                      (Ast.VarDecl
+                         { Ast.name = (Ast.Identifier "i");
+                           init =
+                           (Some { Ast.e =
+                                   (Ast.Constant
+                                      (Ctype.ConstUInt -2109734912l));
+                                   typ = None });
+                           var_type = Ctype.UInt; storage = None }));
+                    (Ast.D
+                       (Ast.VarDecl
+                          { Ast.name = (Ast.Identifier "l");
+                            init =
+                            (Some { Ast.e =
+                                    (Ast.Constant
+                                       (Ctype.ConstLong 144115196665790464L));
+                                    typ = None });
+                            var_type = Ctype.Long; storage = None }));
+                    (Ast.D
+                       (Ast.VarDecl
+                          { Ast.name = (Ast.Identifier "d");
+                            init =
+                            (Some { Ast.e =
+                                    (Ast.Constant (Ctype.ConstDouble 1e+50));
+                                    typ = None });
+                            var_type = Ctype.Double; storage = None }));
+                    (Ast.D
+                       (Ast.VarDecl
+                          { Ast.name = (Ast.Identifier "i_ptr");
+                            init =
+                            (Some { Ast.e =
+                                    (Ast.AddrOf
+                                       { Ast.e =
+                                         (Ast.Var (Ast.Identifier "i"));
+                                         typ = None });
+                                    typ = None });
+                            var_type =
+                            Ctype.Pointer {referenced = Ctype.UInt};
+                            storage = None }));
+                    (Ast.D
+                       (Ast.VarDecl
+                          { Ast.name = (Ast.Identifier "l_ptr");
+                            init =
+                            (Some { Ast.e =
+                                    (Ast.AddrOf
+                                       { Ast.e =
+                                         (Ast.Var (Ast.Identifier "l"));
+                                         typ = None });
+                                    typ = None });
+                            var_type =
+                            Ctype.Pointer {referenced = Ctype.Long};
+                            storage = None }));
+                    (Ast.D
+                       (Ast.VarDecl
+                          { Ast.name = (Ast.Identifier "d_ptr");
+                            init =
+                            (Some { Ast.e =
+                                    (Ast.AddrOf
+                                       { Ast.e =
+                                         (Ast.Var (Ast.Identifier "d"));
+                                         typ = None });
+                                    typ = None });
+                            var_type =
+                            Ctype.Pointer {referenced = Ctype.Double};
+                            storage = None }));
+                    (Ast.S
+                       (Ast.Expression
+                          { Ast.e =
+                            (Ast.Assignment (
+                               { Ast.e =
+                                 (Ast.Dereference
+                                    { Ast.e =
+                                      (Ast.Var (Ast.Identifier "i_ptr"));
+                                      typ = None });
+                                 typ = None },
+                               { Ast.e = (Ast.Constant (Ctype.ConstInt 10l));
+                                 typ = None }
+                               ));
+                            typ = None }));
+                    (Ast.S
+                       (Ast.Expression
+                          { Ast.e =
+                            (Ast.Assignment (
+                               { Ast.e =
+                                 (Ast.Dereference
+                                    { Ast.e =
+                                      (Ast.Var (Ast.Identifier "l_ptr"));
+                                      typ = None });
+                                 typ = None },
+                               { Ast.e =
+                                 Ast.Unary {op = Ast.Negate;
+                                   exp =
+                                   { Ast.e =
+                                     (Ast.Constant (Ctype.ConstInt 20l));
+                                     typ = None }};
+                                 typ = None }
+                               ));
+                            typ = None }));
+                    (Ast.S
+                       (Ast.Expression
+                          { Ast.e =
+                            (Ast.Assignment (
+                               { Ast.e =
+                                 (Ast.Dereference
+                                    { Ast.e =
+                                      (Ast.Var (Ast.Identifier "d_ptr"));
+                                      typ = None });
+                                 typ = None },
+                               { Ast.e =
+                                 (Ast.Constant (Ctype.ConstDouble 30.1));
+                                 typ = None }
+                               ));
+                            typ = None }));
+                    (Ast.S
+                       Ast.If {
+                         cond_exp =
+                         { Ast.e =
+                           Ast.Binary {op = Ast.NotEqual;
+                             left =
+                             { Ast.e = (Ast.Var (Ast.Identifier "i"));
+                               typ = None };
+                             right =
+                             { Ast.e = (Ast.Constant (Ctype.ConstInt 10l));
+                               typ = None }};
+                           typ = None };
+                         then_smt =
+                         (Ast.Compound
+                            (Ast.Block
+                               [(Ast.S
+                                   (Ast.Return
+                                      { Ast.e =
+                                        (Ast.Constant (Ctype.ConstInt 1l));
+                                        typ = None }))
+                                 ]));
+                         else_smt = None});
+                    (Ast.S
+                       Ast.If {
+                         cond_exp =
+                         { Ast.e =
+                           Ast.Binary {op = Ast.NotEqual;
+                             left =
+                             { Ast.e = (Ast.Var (Ast.Identifier "l"));
+                               typ = None };
+                             right =
+                             { Ast.e =
+                               Ast.Unary {op = Ast.Negate;
+                                 exp =
+                                 { Ast.e =
+                                   (Ast.Constant (Ctype.ConstInt 20l));
+                                   typ = None }};
+                               typ = None }};
+                           typ = None };
+                         then_smt =
+                         (Ast.Compound
+                            (Ast.Block
+                               [(Ast.S
+                                   (Ast.Return
+                                      { Ast.e =
+                                        (Ast.Constant (Ctype.ConstInt 2l));
+                                        typ = None }))
+                                 ]));
+                         else_smt = None});
+                    (Ast.S
+                       Ast.If {
+                         cond_exp =
+                         { Ast.e =
+                           Ast.Binary {op = Ast.NotEqual;
+                             left =
+                             { Ast.e = (Ast.Var (Ast.Identifier "d"));
+                               typ = None };
+                             right =
+                             { Ast.e =
+                               (Ast.Constant (Ctype.ConstDouble 30.1));
+                               typ = None }};
+                           typ = None };
+                         then_smt =
+                         (Ast.Compound
+                            (Ast.Block
+                               [(Ast.S
+                                   (Ast.Return
+                                      { Ast.e =
+                                        (Ast.Constant (Ctype.ConstInt 3l));
+                                        typ = None }))
+                                 ]));
+                         else_smt = None});
+                    (Ast.S
+                       (Ast.Return
+                          { Ast.e = (Ast.Constant (Ctype.ConstInt 0l));
+                            typ = None }))
+                    ]));
+         fun_type = Ctype.FunType {params = []; ret = Ctype.Int};
+         storage = None })
+     ])

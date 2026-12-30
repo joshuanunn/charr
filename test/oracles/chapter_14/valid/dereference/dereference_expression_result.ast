@@ -1,0 +1,350 @@
+(Ast.Program
+   [(Ast.FunDecl
+       { Ast.name = (Ast.Identifier "return_pointer"); params = [];
+         body =
+         (Some (Ast.Block
+                  [(Ast.D
+                      (Ast.VarDecl
+                         { Ast.name = (Ast.Identifier "var");
+                           init =
+                           (Some { Ast.e =
+                                   (Ast.Constant (Ctype.ConstInt 10l));
+                                   typ = None });
+                           var_type = Ctype.Int; storage = (Some Ast.Static)
+                           }));
+                    (Ast.S
+                       (Ast.Return
+                          { Ast.e =
+                            (Ast.AddrOf
+                               { Ast.e = (Ast.Var (Ast.Identifier "var"));
+                                 typ = None });
+                            typ = None }))
+                    ]));
+         fun_type =
+         Ctype.FunType {params = [];
+           ret = Ctype.Pointer {referenced = Ctype.Int}};
+         storage = None });
+     (Ast.VarDecl
+        { Ast.name = (Ast.Identifier "one");
+          init =
+          (Some { Ast.e = (Ast.Constant (Ctype.ConstInt 1l)); typ = None });
+          var_type = Ctype.Int; storage = None });
+     (Ast.FunDecl
+        { Ast.name = (Ast.Identifier "main"); params = [];
+          body =
+          (Some (Ast.Block
+                   [(Ast.D
+                       (Ast.VarDecl
+                          { Ast.name = (Ast.Identifier "val");
+                            init =
+                            (Some { Ast.e =
+                                    (Ast.Constant (Ctype.ConstInt 100l));
+                                    typ = None });
+                            var_type = Ctype.Int; storage = None }));
+                     (Ast.D
+                        (Ast.VarDecl
+                           { Ast.name = (Ast.Identifier "ptr_var");
+                             init =
+                             (Some { Ast.e =
+                                     (Ast.AddrOf
+                                        { Ast.e =
+                                          (Ast.Var (Ast.Identifier "val"));
+                                          typ = None });
+                                     typ = None });
+                             var_type =
+                             Ctype.Pointer {referenced = Ctype.Int};
+                             storage = None }));
+                     (Ast.S
+                        Ast.If {
+                          cond_exp =
+                          { Ast.e =
+                            Ast.Binary {op = Ast.NotEqual;
+                              left =
+                              { Ast.e =
+                                (Ast.Dereference
+                                   { Ast.e =
+                                     Ast.FunctionCall {
+                                       name =
+                                       (Ast.Identifier "return_pointer");
+                                       args = []};
+                                     typ = None });
+                                typ = None };
+                              right =
+                              { Ast.e = (Ast.Constant (Ctype.ConstInt 10l));
+                                typ = None }};
+                            typ = None };
+                          then_smt =
+                          (Ast.Compound
+                             (Ast.Block
+                                [(Ast.S
+                                    (Ast.Return
+                                       { Ast.e =
+                                         (Ast.Constant (Ctype.ConstInt 1l));
+                                         typ = None }))
+                                  ]));
+                          else_smt = None});
+                     (Ast.S
+                        Ast.If {
+                          cond_exp =
+                          { Ast.e =
+                            Ast.Binary {op = Ast.NotEqual;
+                              left =
+                              { Ast.e =
+                                (Ast.Dereference
+                                   { Ast.e =
+                                     Ast.Conditional {
+                                       cond_exp =
+                                       { Ast.e =
+                                         (Ast.Var (Ast.Identifier "one"));
+                                         typ = None };
+                                       then_exp =
+                                       { Ast.e =
+                                         Ast.FunctionCall {
+                                           name =
+                                           (Ast.Identifier "return_pointer");
+                                           args = []};
+                                         typ = None };
+                                       else_exp =
+                                       { Ast.e =
+                                         (Ast.Var (Ast.Identifier "ptr_var"));
+                                         typ = None }};
+                                     typ = None });
+                                typ = None };
+                              right =
+                              { Ast.e = (Ast.Constant (Ctype.ConstInt 10l));
+                                typ = None }};
+                            typ = None };
+                          then_smt =
+                          (Ast.Return
+                             { Ast.e = (Ast.Constant (Ctype.ConstInt 2l));
+                               typ = None });
+                          else_smt = None});
+                     (Ast.S
+                        Ast.If {
+                          cond_exp =
+                          { Ast.e =
+                            Ast.Binary {op = Ast.NotEqual;
+                              left =
+                              { Ast.e =
+                                (Ast.Dereference
+                                   { Ast.e =
+                                     Ast.Conditional {
+                                       cond_exp =
+                                       { Ast.e =
+                                         Ast.Binary {op = Ast.Subtract;
+                                           left =
+                                           { Ast.e =
+                                             (Ast.Var (Ast.Identifier "one"));
+                                             typ = None };
+                                           right =
+                                           { Ast.e =
+                                             (Ast.Constant
+                                                (Ctype.ConstInt 1l));
+                                             typ = None }};
+                                         typ = None };
+                                       then_exp =
+                                       { Ast.e =
+                                         Ast.FunctionCall {
+                                           name =
+                                           (Ast.Identifier "return_pointer");
+                                           args = []};
+                                         typ = None };
+                                       else_exp =
+                                       { Ast.e =
+                                         (Ast.Var (Ast.Identifier "ptr_var"));
+                                         typ = None }};
+                                     typ = None });
+                                typ = None };
+                              right =
+                              { Ast.e = (Ast.Constant (Ctype.ConstInt 100l));
+                                typ = None }};
+                            typ = None };
+                          then_smt =
+                          (Ast.Compound
+                             (Ast.Block
+                                [(Ast.S
+                                    (Ast.Return
+                                       { Ast.e =
+                                         (Ast.Constant (Ctype.ConstInt 3l));
+                                         typ = None }))
+                                  ]));
+                          else_smt = None});
+                     (Ast.D
+                        (Ast.VarDecl
+                           { Ast.name = (Ast.Identifier "ptr_to_one");
+                             init =
+                             (Some { Ast.e =
+                                     (Ast.AddrOf
+                                        { Ast.e =
+                                          (Ast.Var (Ast.Identifier "one"));
+                                          typ = None });
+                                     typ = None });
+                             var_type =
+                             Ctype.Pointer {referenced = Ctype.Int};
+                             storage = None }));
+                     (Ast.S
+                        Ast.If {
+                          cond_exp =
+                          { Ast.e =
+                            Ast.Binary {op = Ast.NotEqual;
+                              left =
+                              { Ast.e =
+                                (Ast.Dereference
+                                   { Ast.e =
+                                     (Ast.Assignment (
+                                        { Ast.e =
+                                          (Ast.Var (Ast.Identifier "ptr_var"));
+                                          typ = None },
+                                        { Ast.e =
+                                          (Ast.Var
+                                             (Ast.Identifier "ptr_to_one"));
+                                          typ = None }
+                                        ));
+                                     typ = None });
+                                typ = None };
+                              right =
+                              { Ast.e = (Ast.Constant (Ctype.ConstInt 1l));
+                                typ = None }};
+                            typ = None };
+                          then_smt =
+                          (Ast.Compound
+                             (Ast.Block
+                                [(Ast.S
+                                    (Ast.Return
+                                       { Ast.e =
+                                         (Ast.Constant (Ctype.ConstInt 4l));
+                                         typ = None }))
+                                  ]));
+                          else_smt = None});
+                     (Ast.S
+                        (Ast.Expression
+                           { Ast.e =
+                             (Ast.Assignment (
+                                { Ast.e =
+                                  (Ast.Dereference
+                                     { Ast.e =
+                                       Ast.FunctionCall {
+                                         name =
+                                         (Ast.Identifier "return_pointer");
+                                         args = []};
+                                       typ = None });
+                                  typ = None },
+                                { Ast.e = (Ast.Constant (Ctype.ConstInt 20l));
+                                  typ = None }
+                                ));
+                             typ = None }));
+                     (Ast.S
+                        (Ast.Expression
+                           { Ast.e =
+                             (Ast.Assignment (
+                                { Ast.e =
+                                  (Ast.Dereference
+                                     { Ast.e =
+                                       Ast.Conditional {
+                                         cond_exp =
+                                         { Ast.e =
+                                           (Ast.Var (Ast.Identifier "one"));
+                                           typ = None };
+                                         then_exp =
+                                         { Ast.e =
+                                           (Ast.Var
+                                              (Ast.Identifier "ptr_var"));
+                                           typ = None };
+                                         else_exp =
+                                         { Ast.e =
+                                           Ast.FunctionCall {
+                                             name =
+                                             (Ast.Identifier "return_pointer");
+                                             args = []};
+                                           typ = None }};
+                                       typ = None });
+                                  typ = None },
+                                { Ast.e = (Ast.Constant (Ctype.ConstInt 30l));
+                                  typ = None }
+                                ));
+                             typ = None }));
+                     (Ast.S
+                        Ast.If {
+                          cond_exp =
+                          { Ast.e =
+                            Ast.Binary {op = Ast.NotEqual;
+                              left =
+                              { Ast.e =
+                                (Ast.Dereference
+                                   { Ast.e =
+                                     Ast.FunctionCall {
+                                       name =
+                                       (Ast.Identifier "return_pointer");
+                                       args = []};
+                                     typ = None });
+                                typ = None };
+                              right =
+                              { Ast.e = (Ast.Constant (Ctype.ConstInt 20l));
+                                typ = None }};
+                            typ = None };
+                          then_smt =
+                          (Ast.Compound
+                             (Ast.Block
+                                [(Ast.S
+                                    (Ast.Return
+                                       { Ast.e =
+                                         (Ast.Constant (Ctype.ConstInt 5l));
+                                         typ = None }))
+                                  ]));
+                          else_smt = None});
+                     (Ast.S
+                        Ast.If {
+                          cond_exp =
+                          { Ast.e =
+                            Ast.Binary {op = Ast.NotEqual;
+                              left =
+                              { Ast.e =
+                                (Ast.Dereference
+                                   { Ast.e =
+                                     (Ast.Var (Ast.Identifier "ptr_var"));
+                                     typ = None });
+                                typ = None };
+                              right =
+                              { Ast.e = (Ast.Constant (Ctype.ConstInt 30l));
+                                typ = None }};
+                            typ = None };
+                          then_smt =
+                          (Ast.Compound
+                             (Ast.Block
+                                [(Ast.S
+                                    (Ast.Return
+                                       { Ast.e =
+                                         (Ast.Constant (Ctype.ConstInt 6l));
+                                         typ = None }))
+                                  ]));
+                          else_smt = None});
+                     (Ast.S
+                        Ast.If {
+                          cond_exp =
+                          { Ast.e =
+                            Ast.Binary {op = Ast.NotEqual;
+                              left =
+                              { Ast.e = (Ast.Var (Ast.Identifier "one"));
+                                typ = None };
+                              right =
+                              { Ast.e = (Ast.Constant (Ctype.ConstInt 30l));
+                                typ = None }};
+                            typ = None };
+                          then_smt =
+                          (Ast.Compound
+                             (Ast.Block
+                                [(Ast.S
+                                    (Ast.Return
+                                       { Ast.e =
+                                         (Ast.Constant (Ctype.ConstInt 7l));
+                                         typ = None }))
+                                  ]));
+                          else_smt = None});
+                     (Ast.S
+                        (Ast.Return
+                           { Ast.e = (Ast.Constant (Ctype.ConstInt 0l));
+                             typ = None }))
+                     ]));
+          fun_type = Ctype.FunType {params = []; ret = Ctype.Int};
+          storage = None })
+     ])
