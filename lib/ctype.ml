@@ -11,6 +11,7 @@ type t =
   | ULong
   | Double
   | FunType of { params : t list; ret : t }
+  | Pointer of { referenced : t }
 [@@deriving show, ord, eq]
 
 type const =
@@ -37,6 +38,7 @@ let const_of_int64 t v =
   | ULong -> ConstULong v
   | Double -> ConstDouble (Int64.to_float v)
   | FunType _ -> failwith "internal error: constant with function type"
+  | Pointer _ -> ConstULong v
 
 let double_to_int (f : float) : int32 option =
   if Float.is_nan f then None
@@ -88,6 +90,8 @@ let const_convert_opt (target : t) (c : const) : const option =
   (* integer-to-integer conversion *)
   | (Int | Long | UInt | ULong), _ ->
       Some (const_of_int64 target (const_integer_to_int64 c))
+  | Pointer _, ConstDouble _ -> failwith "internal error: cannot convert double constant to pointer"
+  | Pointer _, _ -> Some (ConstULong (const_integer_to_int64 c))
 
 let const_convert (target : t) (c : const) : const =
   match const_convert_opt target c with
@@ -101,6 +105,7 @@ let const_one = function
   | ULong -> ConstULong 1L
   | Double -> ConstDouble 1.0
   | FunType _ -> failwith "internal error: no unit constant for function type"
+  | Pointer _ -> failwith "TODO: pointer increment support requires additional features"
 
 type static_init =
   | IntInit of int32
@@ -137,6 +142,7 @@ let integer_size_bytes = function
   | ULong -> 8
   | Double -> failwith "internal error: double type has no integer size"
   | FunType _ -> failwith "internal error: function type has no integer size"
+  | Pointer _ -> 8
 
 let compare_integer_size t1 t2 =
   Int.compare (integer_size_bytes t1) (integer_size_bytes t2)
@@ -150,6 +156,7 @@ let is_integer_signed = function
   | ULong -> false
   | Double -> failwith "internal error: double type has no sign"
   | FunType _ -> failwith "internal error: function type has no sign"
+  | Pointer _ -> false
 
 let compare_integer_const c1 c2 =
   match (c1, c2) with

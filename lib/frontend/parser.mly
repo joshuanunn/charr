@@ -1,34 +1,39 @@
 %{
-let mk_function_definition specs name params body =
-  let ds = Ast.extract_specifiers specs in
+
+let mk_fun_decl ds name typ param_names body =
   Ast.FunDecl
     {
-      name;
-      params = List.map snd params;
-      body = Some (Ast.Block body);
-      fun_type = Ctype.FunType { params = List.map fst params; ret = ds.spec_type };
+      name = Ast.Identifier name;
+      params = List.map (fun n -> Ast.Identifier n) param_names;
+      body;
+      fun_type = typ;
+      storage = ds.Ast.spec_storage;
+    }
+
+let mk_declaration specs d init =
+  let ds = Ast.extract_specifiers specs in
+  let name, typ, param_names = Ast.process_declarator d ds.spec_type in
+  match typ with
+  | Ctype.FunType _ ->
+    if Option.is_some init then
+      failwith "function declaration cannot have an initialiser";
+    mk_fun_decl ds name typ param_names None
+  | _ -> Ast.VarDecl
+    {
+      name = Ast.Identifier name;
+      init;
+      var_type = typ;
       storage = ds.spec_storage;
     }
 
-let mk_function_declaration specs name params =
+let mk_function_definition specs d body =
   let ds = Ast.extract_specifiers specs in
-  Ast.FunDecl
-    {
-      name;
-      params = List.map snd params;
-      body = None;
-      fun_type = Ctype.FunType { params = List.map fst params; ret = ds.spec_type };
-      storage = ds.spec_storage;
-    }
+  let name, typ, param_names = Ast.process_declarator d ds.spec_type in
+  match typ with
+  | Ctype.FunType _ -> mk_fun_decl ds name typ param_names (Some (Ast.Block body))
+  | _ -> failwith "function definition requires a function declarator"
 
-let mk_variable_declaration specs name init : Ast.var_decl =
-  let ds = Ast.extract_specifiers specs in
-  {
-    name = name;
-    init = init;
-    var_type = ds.spec_type;
-    storage = ds.spec_storage;
-  }
+let mk_param types name = Ast.Param (Ast.extract_type types, name)
 
 let mk_function_call (e : Ast.expr) args =
   match e.e with
@@ -51,10 +56,9 @@ let mk_switch_statement e s = Ast.Switch { cond = e; body = s; id = None }
 let mk_case_statement e s = Ast.Case { value = e; body = s; id = None }
 let mk_default_statement s = Ast.Default { body = s; id = None }
 
-let mk_param types name = (Ast.extract_type types, name)
-
-let mk_cast_expr types exp =
-  Ast.untyped_expr (Ast.Cast { target_type = Ast.extract_type types; exp })
+let mk_cast_expr types abstract exp =
+  Ast.untyped_expr (Ast.Cast {
+    target_type = Ast.process_abstract_declarator abstract (Ast.extract_type types); exp })
 
 let mk_binop_expr op left right = Ast.untyped_expr (Ast.Binary { op; left; right })
 let mk_unop_expr op exp = Ast.untyped_expr (Ast.Unary { op; exp })
@@ -63,23 +67,27 @@ let mk_cond_expr cond_exp then_exp else_exp =
 let mk_comma_expr left right = Ast.untyped_expr (Ast.Comma (left, right))
 let mk_empty_init_exp = Ast.InitExp None
 let mk_init_exp e = Ast.InitExp (Some e)
+let mk_for_decl_init_exp e =
+  match e with
+  | Ast.VarDecl v -> Ast.InclDecl v
+  | Ast.FunDecl _ -> failwith "function declaration in for-loop initialiser"
+
+let mk_addr_of_expr exp = Ast.untyped_expr (Ast.AddrOf exp)
+let mk_dereference_expr exp = Ast.untyped_expr (Ast.Dereference exp)
 
 let mk_comp_assign_expr op (left : Ast.expr) (right : Ast.expr) =
-  match left.e with
-  | Ast.Var _ ->
-      let result = mk_binop_expr op left right in
-      Ast.untyped_expr (Ast.Assignment (left, result))
-  | _ -> failwith "Can only compound assign to a variable"
+  if Ast.is_lvalue left then
+    let result = mk_binop_expr op left right in
+    Ast.untyped_expr (Ast.Assignment (left, result))
+  else failwith "operand of compound assignment must be an lvalue"
 
 let mk_unary_update_expr (op : Ast.unop) (exp : Ast.expr) =
-  match exp.e with
-  | Ast.Var _ -> mk_unop_expr op exp
-  | _ -> failwith "Unary increment/decrement can only be applied to variables"
+  if Ast.is_lvalue exp then mk_unop_expr op exp
+  else failwith "unary increment/decrement can only be applied to lvalues"
 
 let mk_assign_expr (left : Ast.expr) (right : Ast.expr) =
-  match left.e with
-  | Ast.Var _ -> Ast.untyped_expr (Ast.Assignment (left, right))
-  | _ -> failwith "Can only assign to a variable"
+  if Ast.is_lvalue left then Ast.untyped_expr (Ast.Assignment (left, right))
+  else failwith "left operand of assignment must be an lvalue"
 
 let mk_var_expr i = Ast.untyped_expr (Ast.Var i)
 
@@ -166,8 +174,11 @@ let mk_double_const f = Ast.untyped_expr (Ast.Constant (Ctype.ConstDouble f))
 %start <Ast.prog> program
 
 (* Type inference is fragile for optional lists, so declare upfront *)
-%type <(Ctype.t * Ast.ident) list> param_list_opt
 %type <Ast.expr list> argument_list_opt
+%type <Ast.declarator> declarator direct_declarator simple_declarator
+%type <Ast.param_info list> param_list_opt param_list
+%type <Ast.param_info> param
+%type <Ast.abstract_declarator> abstract_declarator_opt abstract_declarator direct_abstract_declarator
 
 %%
 
@@ -181,18 +192,28 @@ declaration_list:
   ;
 
 declaration:
-  | variable_declaration { Ast.VarDecl $1 }
-  | function_declaration { $1 }
+  | simple_declaration { $1 }
+  | function_definition { $1 }
   ;
 
-variable_declaration:
-  | specifier_list identifier ASSIGN expr SEMICOLON { mk_variable_declaration $1 $2 (Some $4) }
-  | specifier_list identifier SEMICOLON { mk_variable_declaration $1 $2 None }
+(* variable or function prototype *)
+simple_declaration:
+  | specifier_list declarator ASSIGN expr SEMICOLON { mk_declaration $1 $2 (Some $4) }
+  | specifier_list declarator SEMICOLON { mk_declaration $1 $2 None }
   ;
 
-function_declaration:
-  | specifier_list identifier LPAREN param_list_opt RPAREN block { mk_function_definition $1 $2 $4 $6 }
-  | specifier_list identifier LPAREN param_list_opt RPAREN SEMICOLON { mk_function_declaration $1 $2 $4 }
+function_definition:
+  | specifier_list declarator block { mk_function_definition $1 $2 $3 }
+  ;
+
+declarator:
+  | MUL declarator { Ast.PointerDeclarator $2 }
+  | direct_declarator { $1 }
+  ;
+
+direct_declarator:
+  | simple_declarator LPAREN param_list_opt RPAREN { Ast.FunDeclarator { params = $3; dec = $1 } }
+  | simple_declarator { $1 }
   ;
 
 param_list_opt:
@@ -202,12 +223,17 @@ param_list_opt:
   ;
 
 param_list:
-  | param_decl { [$1] }
-  | param_list COMMA param_decl { $1 @ [$3] }
+  | param { [$1] }
+  | param_list COMMA param { $1 @ [$3] }
   ;
 
-param_decl:
-  | type_specifier_list identifier { mk_param $1 $2 }
+param:
+  | type_specifier_list declarator { mk_param $1 $2 }
+  ;
+
+simple_declarator:
+  | IDENTIFIER { Ast.Ident $1 }
+  | LPAREN declarator RPAREN { $2 }
   ;
 
 type_specifier_list:
@@ -249,7 +275,7 @@ block_item:
   ;
 
 for_init:
-  | variable_declaration { Ast.InclDecl $1 }
+  | simple_declaration { mk_for_decl_init_exp $1 }
   | expr SEMICOLON { mk_init_exp $1 }
   | SEMICOLON { mk_empty_init_exp }
   ;
@@ -372,10 +398,24 @@ multiplicative_expr:
   | multiplicative_expr MOD cast_expr { mk_binop_expr Ast.Remainder $1 $3 }
   ;
 
+abstract_declarator_opt:
+  | /* empty */ { Ast.AbstractBase }
+  | abstract_declarator { $1 }
+  ;
+
+abstract_declarator:
+  | MUL abstract_declarator_opt { Ast.AbstractPointer $2 }
+  | direct_abstract_declarator { $1 }
+  ;
+
+direct_abstract_declarator:
+  | LPAREN abstract_declarator RPAREN { $2 }
+  ;
+
 (* Cast expression [right associative] *)
 cast_expr:
   | unary_expr { $1 }
-  | LPAREN type_specifier_list RPAREN cast_expr { mk_cast_expr $2 $4 }
+  | LPAREN type_specifier_list abstract_declarator_opt RPAREN cast_expr { mk_cast_expr $2 $3 $5 }
   ;
 
 (* Unary operators [right associative] *)
@@ -383,9 +423,11 @@ unary_expr:
   | postfix_expr { $1 }
   | INCREMENT unary_expr { mk_unary_update_expr Ast.PreIncrement $2 }
   | DECREMENT unary_expr { mk_unary_update_expr Ast.PreDecrement $2 }
-  | SUB unary_expr { mk_unop_expr Ast.Negate $2 }
-  | NOT unary_expr { mk_unop_expr Ast.Not $2 }
-  | BW_NOT unary_expr { mk_unop_expr Ast.BwNot $2 }
+  | BW_AND cast_expr { mk_addr_of_expr $2 }
+  | MUL cast_expr { mk_dereference_expr $2 }
+  | SUB cast_expr { mk_unop_expr Ast.Negate $2 }
+  | NOT cast_expr { mk_unop_expr Ast.Not $2 }
+  | BW_NOT cast_expr { mk_unop_expr Ast.BwNot $2 }
   ;
 
 argument_list_opt:

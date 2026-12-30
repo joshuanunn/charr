@@ -57,6 +57,8 @@ and expr_kind =
   | Conditional of { cond_exp : expr; then_exp : expr; else_exp : expr }
   | FunctionCall of { name : ident; args : expr list }
   | Comma of expr * expr
+  | Dereference of expr
+  | AddrOf of expr
 [@@deriving show]
 
 type stmt =
@@ -82,6 +84,17 @@ type stmt =
   | Label of ident * stmt
   | Null
 [@@deriving show]
+
+and declarator =
+  | Ident of string
+  | PointerDeclarator of declarator
+  | FunDeclarator of { params : param_info list; dec : declarator }
+
+and param_info = Param of Ctype.t * declarator
+
+and abstract_declarator =
+  | AbstractPointer of abstract_declarator
+  | AbstractBase
 
 and decl = FunDecl of fun_decl | VarDecl of var_decl [@@deriving show]
 and for_init = InclDecl of var_decl | InitExp of expr option [@@deriving show]
@@ -173,6 +186,40 @@ let extract_specifiers (sl : specifier list) : decl_specs =
     | _ -> failwith "Invalid storage specifier"
   in
   { spec_type = extract_type types; spec_storage }
+
+let rec process_declarator (concrete : declarator) (base : Ctype.t) :
+    string * Ctype.t * string list =
+  match concrete with
+  | Ident name -> (name, base, [])
+  | PointerDeclarator d ->
+      let derived_type = Ctype.Pointer { referenced = base } in
+      process_declarator d derived_type
+  | FunDeclarator { params; dec = Ident name } ->
+      let process_param (Param (p_base, p_declarator)) =
+        let p_name, p_type, _ = process_declarator p_declarator p_base in
+        (match p_type with
+        | Ctype.FunType _ ->
+            failwith "function pointers in parameters not supported"
+        | _ -> ());
+        (p_name, p_type)
+      in
+      let param_names, param_types =
+        List.split (List.map process_param params)
+      in
+      let derived_type = Ctype.FunType { params = param_types; ret = base } in
+      (name, derived_type, param_names)
+  | FunDeclarator _ ->
+      failwith "can't apply additional type derivations to function type"
+
+let rec process_abstract_declarator (abstract : abstract_declarator)
+    (base : Ctype.t) : Ctype.t =
+  match abstract with
+  | AbstractPointer p ->
+      process_abstract_declarator p (Ctype.Pointer { referenced = base })
+  | AbstractBase -> base
+
+let is_lvalue (e : expr) : bool =
+  match e.e with Var _ | Dereference _ -> true | _ -> false
 
 (** Unsuffixed int literals: int if value fits else long. *)
 let unsuffixed_int_const (i : int64) : expr =
