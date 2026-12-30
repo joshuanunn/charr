@@ -3,7 +3,7 @@ let preprocess defines source =
 
 let parse defines source =
   let lexbuf = Lexing.from_string (preprocess defines source) in
-  try Frontend.Parser.prog Frontend.Lexer.read lexbuf with
+  try Frontend.Parser.program Frontend.Lexer.read lexbuf with
   | Frontend.Lexer.Lexing_error msg -> Diagnostics.fail lexbuf msg
   | Frontend.Parser.Error -> Diagnostics.fail lexbuf "syntax error"
 

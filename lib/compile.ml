@@ -45,7 +45,7 @@ let show_tokens toks =
 
 let parse_preprocessed preprocessed =
   let lexbuf = Lexing.from_string preprocessed in
-  try Frontend.Parser.prog Frontend.Lexer.read lexbuf with
+  try Frontend.Parser.program Frontend.Lexer.read lexbuf with
   | Frontend.Lexer.Lexing_error msg -> Diagnostics.fail lexbuf msg
   | Frontend.Parser.Error -> Diagnostics.fail lexbuf "syntax error"
 
