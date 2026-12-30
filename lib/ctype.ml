@@ -90,7 +90,8 @@ let const_convert_opt (target : t) (c : const) : const option =
   (* integer-to-integer conversion *)
   | (Int | Long | UInt | ULong), _ ->
       Some (const_of_int64 target (const_integer_to_int64 c))
-  | Pointer _, ConstDouble _ -> failwith "internal error: cannot convert double constant to pointer"
+  | Pointer _, ConstDouble _ ->
+      failwith "internal error: cannot convert double constant to pointer"
   | Pointer _, _ -> Some (ConstULong (const_integer_to_int64 c))
 
 let const_convert (target : t) (c : const) : const =
@@ -105,7 +106,8 @@ let const_one = function
   | ULong -> ConstULong 1L
   | Double -> ConstDouble 1.0
   | FunType _ -> failwith "internal error: no unit constant for function type"
-  | Pointer _ -> failwith "TODO: pointer increment support requires additional features"
+  | Pointer _ ->
+      failwith "TODO: pointer increment support requires additional features"
 
 type static_init =
   | IntInit of int32
