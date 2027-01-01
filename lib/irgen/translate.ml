@@ -68,6 +68,7 @@ let cast_instruction (src_t : Ctype.t) (dst_t : Ctype.t) src dst :
       failwith "internal error: no-op cast in cast_instruction"
   | Ctype.FunType _, _ | _, Ctype.FunType _ ->
       failwith "internal error: cast involving function type"
+  | Ctype.Pointer _, _ | _, Ctype.Pointer _ -> failwith "TODO"
 
 (** Collect all [case] and [default] labels inside a statement AST node. *)
 let rec collect_cases (s : Ast.stmt) : (Ast.expr option * string) list =
@@ -215,6 +216,8 @@ let rec convert_expr (e : Ast.expr) (ns : Ir.Namespace.t) (te : Analysis.Tenv.t)
       (* Evaluate right, and return value *)
       let src2, src2_instructions = convert_expr right ns te in
       (src2, src1_instructions @ src2_instructions)
+  | Dereference _ -> failwith "TODO"
+  | AddrOf _ -> failwith "TODO"
 
 let rec convert_stmt (s : Ast.stmt) (ns : Ir.Namespace.t) (te : Analysis.Tenv.t)
     : Ir.instruction list =
@@ -473,16 +476,7 @@ let convert_symbols (te : Analysis.Tenv.t) : Ir.top_level list =
       | Analysis.Tenv.Initial init ->
           Some (Ir.StaticVariable { name; global; t; init })
       | Analysis.Tenv.Tentative ->
-          let init =
-            match t with
-            | Ctype.Int -> Ctype.IntInit 0l
-            | Ctype.Long -> Ctype.LongInit 0L
-            | Ctype.UInt -> Ctype.UIntInit 0l
-            | Ctype.ULong -> Ctype.ULongInit 0L
-            | Ctype.Double -> Ctype.DoubleInit 0.0
-            | Ctype.FunType _ ->
-                failwith "internal error: static variable with function type"
-          in
+          let init = Ctype.zero_init t in
           Some (Ir.StaticVariable { name; global; t; init })
       | Analysis.Tenv.NoInitialiser -> None)
 

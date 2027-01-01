@@ -75,19 +75,10 @@ let mk_for_decl_init_exp e =
 let mk_addr_of_expr exp = Ast.untyped_expr (Ast.AddrOf exp)
 let mk_dereference_expr exp = Ast.untyped_expr (Ast.Dereference exp)
 
-let mk_comp_assign_expr op (left : Ast.expr) (right : Ast.expr) =
-  if Ast.is_lvalue left then
-    let result = mk_binop_expr op left right in
-    Ast.untyped_expr (Ast.Assignment (left, result))
-  else failwith "operand of compound assignment must be an lvalue"
+let mk_comp_assign_expr op left right =
+  Ast.untyped_expr (Ast.Assignment (left, mk_binop_expr op left right))
 
-let mk_unary_update_expr (op : Ast.unop) (exp : Ast.expr) =
-  if Ast.is_lvalue exp then mk_unop_expr op exp
-  else failwith "unary increment/decrement can only be applied to lvalues"
-
-let mk_assign_expr (left : Ast.expr) (right : Ast.expr) =
-  if Ast.is_lvalue left then Ast.untyped_expr (Ast.Assignment (left, right))
-  else failwith "left operand of assignment must be an lvalue"
+let mk_assign_expr left right = Ast.untyped_expr (Ast.Assignment (left, right))
 
 let mk_var_expr i = Ast.untyped_expr (Ast.Var i)
 
@@ -421,8 +412,8 @@ cast_expr:
 (* Unary operators [right associative] *)
 unary_expr:
   | postfix_expr { $1 }
-  | INCREMENT unary_expr { mk_unary_update_expr Ast.PreIncrement $2 }
-  | DECREMENT unary_expr { mk_unary_update_expr Ast.PreDecrement $2 }
+  | INCREMENT unary_expr { mk_unop_expr Ast.PreIncrement $2 }
+  | DECREMENT unary_expr { mk_unop_expr Ast.PreDecrement $2 }
   | BW_AND cast_expr { mk_addr_of_expr $2 }
   | MUL cast_expr { mk_dereference_expr $2 }
   | SUB cast_expr { mk_unop_expr Ast.Negate $2 }
@@ -444,8 +435,8 @@ argument_list:
 postfix_expr:
   | primary_expr { $1 }
   | postfix_expr LPAREN argument_list_opt RPAREN { mk_function_call $1 $3 }
-  | postfix_expr INCREMENT { mk_unary_update_expr Ast.PostIncrement $1 }
-  | postfix_expr DECREMENT { mk_unary_update_expr Ast.PostDecrement $1 }
+  | postfix_expr INCREMENT { mk_unop_expr Ast.PostIncrement $1 }
+  | postfix_expr DECREMENT { mk_unop_expr Ast.PostDecrement $1 }
   ;
 
 (* Literals, identifiers, parentheses *)

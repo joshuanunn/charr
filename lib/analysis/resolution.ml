@@ -44,10 +44,8 @@ let rec resolve_expr (e : Ast.expr) (se : Senv.t) : Ast.expr =
     | Binary { op; left; right } ->
         Binary
           { op; left = resolve_expr left se; right = resolve_expr right se }
-    | Assignment (lvalue, rvalue) -> (
-        match lvalue.e with
-        | Var _ -> Assignment (resolve_expr lvalue se, resolve_expr rvalue se)
-        | _ -> failwith "lvalues in assignments must be variables")
+    | Assignment (lvalue, rvalue) ->
+        Assignment (resolve_expr lvalue se, resolve_expr rvalue se)
     | Conditional { cond_exp; then_exp; else_exp } ->
         Conditional
           {
@@ -63,6 +61,8 @@ let rec resolve_expr (e : Ast.expr) (se : Senv.t) : Ast.expr =
         let left' = resolve_expr left se in
         let right' = resolve_expr right se in
         Comma (left', right')
+    | Dereference e -> Dereference (resolve_expr e se)
+    | AddrOf e -> AddrOf (resolve_expr e se)
   in
   { e with e = kind }
 

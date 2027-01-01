@@ -131,6 +131,16 @@ let static_init_type = function
   | ULongInit _ -> ULong
   | DoubleInit _ -> Double
 
+let zero_init = function
+  | Int -> IntInit 0l
+  | Long -> LongInit 0L
+  | UInt -> UIntInit 0l
+  | ULong -> ULongInit 0L
+  | Double -> DoubleInit 0.0
+  | Pointer _ -> ULongInit 0L
+  | FunType _ ->
+      failwith "internal error: function type has no static initialiser"
+
 let is_integer_zero c = const_integer_to_int64 c = 0L
 
 let is_zero = function
@@ -173,3 +183,11 @@ let compare_const a b =
   | ConstDouble x, ConstDouble y ->
       Int64.compare (Int64.bits_of_float x) (Int64.bits_of_float y)
   | _ -> Stdlib.compare a b
+
+let is_arithmetic = function
+  | Int | UInt | Long | ULong | Double -> true
+  | FunType _ | Pointer _ -> false
+
+let is_pointer = function
+  | Int | UInt | Long | ULong | Double | FunType _ -> false
+  | Pointer _ -> true

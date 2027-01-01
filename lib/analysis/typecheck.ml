@@ -1,5 +1,7 @@
 (* Rules defined in "usual arithmetic conversions" from the C standard *)
-let get_common_type t1 t2 =
+let get_common_type e1 e2 =
+  let t1 = Ast.get_type e1 in
+  let t2 = Ast.get_type e2 in
   if Ctype.equal t1 t2 then t1
   else if Ctype.equal t1 Ctype.Double || Ctype.equal t2 Ctype.Double then
     Ctype.Double
@@ -9,9 +11,51 @@ let get_common_type t1 t2 =
     | n when n > 0 -> t1
     | _ -> t2
 
+let is_null_pointer_constant (e : Ast.expr) : bool =
+  match e.e with
+  | Constant c -> (
+      match c with
+      | ConstInt _ | ConstLong _ | ConstUInt _ | ConstULong _ ->
+          Ctype.is_integer_zero c
+      | _ -> false)
+  | _ -> false
+
+let static_init_of_expr (t : Ctype.t) (init : Ast.expr) : Ctype.static_init =
+  match init.e with
+  | Ast.Constant c -> (
+      if Ctype.is_pointer t && not (is_null_pointer_constant init) then
+        failwith
+          "static pointer must be initialised with a null pointer constant";
+      match Ctype.const_convert t c with
+      | ConstInt i -> Ctype.IntInit i
+      | ConstLong l -> Ctype.LongInit l
+      | ConstUInt i -> Ctype.UIntInit i
+      | ConstULong l -> Ctype.ULongInit l
+      | ConstDouble f -> Ctype.DoubleInit f)
+  | _ -> failwith "non-constant initialiser for static variable"
+
+let has_pointer_type (e : Ast.expr) : bool = Ctype.is_pointer (Ast.get_type e)
+
+let get_common_pointer_type e1 e2 =
+  let t1 = Ast.get_type e1 in
+  let t2 = Ast.get_type e2 in
+  if Ctype.equal t1 t2 then t1
+  else if is_null_pointer_constant e1 then t2
+  else if is_null_pointer_constant e2 then t1
+  else failwith "expressions have incompatible types"
+
 let convert_to e t =
   if Ctype.equal (Ast.get_type e) t then e
   else Ast.typed_expr (Ast.Cast { target_type = t; exp = e }) t
+
+let convert_by_assignment (e : Ast.expr) (target_type : Ctype.t) : Ast.expr =
+  let e_type = Ast.get_type e in
+  if Ctype.equal e_type target_type then e
+  else if Ctype.is_arithmetic e_type && Ctype.is_arithmetic target_type then
+    convert_to e target_type
+  else if is_null_pointer_constant e && Ctype.is_pointer target_type then
+    convert_to e target_type
+  else failwith "cannot convert type for assignment"
 
 (** Type check a file-scope variable declaration.
 
@@ -23,18 +67,11 @@ let rec type_fscope_var_decl (v : Ast.var_decl) (te : Tenv.t) : Ast.var_decl =
   let init = v.init in
   let init_val =
     match init with
-    | Some { e = Ast.Constant c; _ } -> (
-        match Ctype.const_convert v.var_type c with
-        | ConstInt i -> Tenv.Initial (Ctype.IntInit i)
-        | ConstLong l -> Tenv.Initial (Ctype.LongInit l)
-        | ConstUInt i -> Tenv.Initial (Ctype.UIntInit i)
-        | ConstULong l -> Tenv.Initial (Ctype.ULongInit l)
-        | ConstDouble f -> Tenv.Initial (Ctype.DoubleInit f))
+    | Some e -> Tenv.Initial (static_init_of_expr v.var_type e)
     | None -> (
         match storage with
         | Some Extern -> Tenv.NoInitialiser
         | _ -> Tenv.Tentative)
-    | Some _ -> failwith "non-constant initialiser!"
   in
 
   let global = storage <> Some Static in
@@ -110,23 +147,8 @@ and type_local_var_decl (v : Ast.var_decl) (te : Tenv.t) : Ast.var_decl =
   | Some Static ->
       let init =
         match v.init with
-        | None -> (
-            match v.var_type with
-            | Ctype.Int -> Tenv.Initial (Ctype.IntInit 0l)
-            | Ctype.Long -> Tenv.Initial (Ctype.LongInit 0L)
-            | Ctype.UInt -> Tenv.Initial (Ctype.UIntInit 0l)
-            | Ctype.ULong -> Tenv.Initial (Ctype.ULongInit 0L)
-            | Ctype.Double -> Tenv.Initial (Ctype.DoubleInit 0.0)
-            | Ctype.FunType _ ->
-                failwith "internal error: variable with function type")
-        | Some { e = Ast.Constant c; _ } -> (
-            match Ctype.const_convert v.var_type c with
-            | ConstInt i -> Tenv.Initial (Ctype.IntInit i)
-            | ConstLong l -> Tenv.Initial (Ctype.LongInit l)
-            | ConstUInt i -> Tenv.Initial (Ctype.UIntInit i)
-            | ConstULong l -> Tenv.Initial (Ctype.ULongInit l)
-            | ConstDouble f -> Tenv.Initial (Ctype.DoubleInit f))
-        | Some _ -> failwith "non-constant initialiser on local static variable"
+        | None -> Tenv.Initial (Ctype.zero_init v.var_type)
+        | Some e -> Tenv.Initial (static_init_of_expr v.var_type e)
       in
       Tenv.add te v.name
         {
@@ -139,7 +161,9 @@ and type_local_var_decl (v : Ast.var_decl) (te : Tenv.t) : Ast.var_decl =
       Tenv.add te v.name { c_type = v.var_type; attrs = Tenv.LocalAttr };
       (* typecheck initialiser AFTER declaration *)
       let init =
-        Option.map (fun e -> convert_to (type_expr e te) v.var_type) v.init
+        Option.map
+          (fun e -> convert_by_assignment (type_expr e te) v.var_type)
+          v.init
       in
       { v with init }
 
@@ -207,20 +231,36 @@ and type_expr (e : Ast.expr) (te : Tenv.t) : Ast.expr =
           failwith "Function name used as a variable"
       | Some { c_type; _ } -> Ast.set_type e c_type
       | None -> failwith "internal error: variable not in symbol table")
-  | Cast { target_type; exp } ->
+  | Cast { target_type; exp } -> (
       let typed_inner = type_expr exp te in
-      let cast_exp = Ast.Cast { target_type; exp = typed_inner } in
-      Ast.typed_expr cast_exp target_type
+      match (typed_inner.typ, target_type) with
+      | Some Ctype.Double, Ctype.Pointer _ ->
+          failwith "cannot cast double to pointer"
+      | Some (Ctype.Pointer _), Ctype.Double ->
+          failwith "cannot cast pointer to double"
+      | _ ->
+          let cast_exp = Ast.Cast { target_type; exp = typed_inner } in
+          Ast.typed_expr cast_exp target_type)
   | Unary { op; exp } -> (
       let typed_inner = type_expr exp te in
       let unary_exp = Ast.Unary { op; exp = typed_inner } in
       match op with
+      | Negate ->
+          if has_pointer_type typed_inner then failwith "can't negate a pointer"
+          else Ast.typed_expr unary_exp (Ast.get_type typed_inner)
       | Not -> Ast.typed_expr unary_exp Ctype.Int
       | BwNot ->
-          if Ctype.equal (Ast.get_type typed_inner) Ctype.Double then
+          if has_pointer_type typed_inner then
+            failwith "can't take the bitwise complement of a pointer"
+          else if Ctype.equal (Ast.get_type typed_inner) Ctype.Double then
             failwith "can't take the bitwise complement of a double"
           else Ast.typed_expr unary_exp (Ast.get_type typed_inner)
-      | _ -> Ast.typed_expr unary_exp (Ast.get_type typed_inner))
+      | PreIncrement | PreDecrement | PostIncrement | PostDecrement ->
+          if not (Ast.is_lvalue exp) then
+            failwith "increment/decrement operand must be an lvalue"
+          else if has_pointer_type typed_inner then
+            failwith "pointer increment/decrement not supported"
+          else Ast.typed_expr unary_exp (Ast.get_type typed_inner))
   | Binary { op; left; right } -> (
       let typed_left = type_expr left te in
       let typed_right = type_expr right te in
@@ -229,6 +269,17 @@ and type_expr (e : Ast.expr) (te : Tenv.t) : Ast.expr =
       in
       match op with
       | And | Or -> binary typed_left typed_right Ctype.Int
+      | Equal | NotEqual ->
+          let common_type =
+            if has_pointer_type typed_left || has_pointer_type typed_right then
+              get_common_pointer_type typed_left typed_right
+            else get_common_type typed_left typed_right
+          in
+          let converted_left = convert_to typed_left common_type in
+          let converted_right = convert_to typed_right common_type in
+          binary converted_left converted_right Ctype.Int
+      | _ when has_pointer_type typed_left || has_pointer_type typed_right ->
+          failwith "operator does not support pointer operands"
       | BwLeftShift | BwRightShift ->
           let l_type = Ast.get_type typed_left in
           let r_type = Ast.get_type typed_right in
@@ -237,9 +288,7 @@ and type_expr (e : Ast.expr) (te : Tenv.t) : Ast.expr =
           else
             binary typed_left typed_right l_type (* shifts retain left's type *)
       | _ ->
-          let common_type =
-            get_common_type (Ast.get_type typed_left) (Ast.get_type typed_right)
-          in
+          let common_type = get_common_type typed_left typed_right in
           let converted_left = convert_to typed_left common_type in
           let converted_right = convert_to typed_right common_type in
           let result =
@@ -250,30 +299,29 @@ and type_expr (e : Ast.expr) (te : Tenv.t) : Ast.expr =
                   failwith
                     "bitwise and remainder operators require integer operands"
                 else common_type
-            | Equal | NotEqual | LessOrEqual | GreaterOrEqual | LessThan
-            | GreaterThan ->
-                Ctype.Int (* comparisons *)
-            | And | Or | BwLeftShift | BwRightShift ->
+            | LessOrEqual | GreaterOrEqual | LessThan | GreaterThan -> Ctype.Int
+            | And | Or | BwLeftShift | BwRightShift | Equal | NotEqual ->
                 failwith "internal error: unreachable as handled by outer match"
           in
           binary converted_left converted_right result)
-  | Assignment (lvalue, rvalue) -> (
-      match lvalue.e with
-      | Var _ ->
-          let typed_lvalue = type_expr lvalue te in
-          let typed_rvalue = type_expr rvalue te in
-          let converted_rvalue =
-            convert_to typed_rvalue (Ast.get_type typed_lvalue)
-          in
-          let assign_exp = Ast.Assignment (typed_lvalue, converted_rvalue) in
-          Ast.typed_expr assign_exp (Ast.get_type typed_lvalue)
-      | _ -> failwith "lvalues in assignments must be variables")
+  | Assignment (lvalue, rvalue) ->
+      if Ast.is_lvalue lvalue then
+        let typed_lvalue = type_expr lvalue te in
+        let typed_rvalue = type_expr rvalue te in
+        let converted_rvalue =
+          convert_by_assignment typed_rvalue (Ast.get_type typed_lvalue)
+        in
+        let assign_exp = Ast.Assignment (typed_lvalue, converted_rvalue) in
+        Ast.typed_expr assign_exp (Ast.get_type typed_lvalue)
+      else failwith "left operand of assignment must be an lvalue"
   | Conditional { cond_exp; then_exp; else_exp } ->
       let typed_cond = type_expr cond_exp te in
       let typed_then = type_expr then_exp te in
       let typed_else = type_expr else_exp te in
       let common_type =
-        get_common_type (Ast.get_type typed_then) (Ast.get_type typed_else)
+        if has_pointer_type typed_then || has_pointer_type typed_else then
+          get_common_pointer_type typed_then typed_else
+        else get_common_type typed_then typed_else
       in
       let converted_then = convert_to typed_then common_type in
       let converted_else = convert_to typed_else common_type in
@@ -291,7 +339,9 @@ and type_expr (e : Ast.expr) (te : Tenv.t) : Ast.expr =
           if List.length params <> List.length args then
             failwith "function called with the wrong number of arguments";
           let converted_args =
-            List.map2 (fun arg t -> convert_to (type_expr arg te) t) args params
+            List.map2
+              (fun arg t -> convert_by_assignment (type_expr arg te) t)
+              args params
           in
           Ast.typed_expr (Ast.FunctionCall { name; args = converted_args }) ret
       | Some _ -> failwith "variable used as function name"
@@ -302,6 +352,18 @@ and type_expr (e : Ast.expr) (te : Tenv.t) : Ast.expr =
       Ast.typed_expr
         (Ast.Comma (typed_left, typed_right))
         (Ast.get_type typed_right)
+  | Dereference inner -> (
+      let typed_inner = type_expr inner te in
+      match Ast.get_type typed_inner with
+      | Pointer { referenced } ->
+          Ast.typed_expr (Ast.Dereference typed_inner) referenced
+      | _ -> failwith "cannot dereference non-pointer")
+  | AddrOf inner ->
+      if Ast.is_lvalue inner then
+        let typed_inner = type_expr inner te in
+        let referenced = Ast.get_type typed_inner in
+        Ast.typed_expr (Ast.AddrOf typed_inner) (Ctype.Pointer { referenced })
+      else failwith "cannot take address of a non-lvalue"
 
 (** Type check an optional expression, if present. *)
 and type_opt_expr (e : Ast.expr option) (te : Tenv.t) : Ast.expr option =
@@ -316,7 +378,7 @@ and type_stmt (s : Ast.stmt) (ret : Ctype.t) (swt : Ctype.t option)
   match s with
   | Return expr ->
       (* Function return values are implicitly converted to return type *)
-      Ast.Return (convert_to (type_expr expr te) ret)
+      Ast.Return (convert_by_assignment (type_expr expr te) ret)
   | Expression expr -> Expression (type_expr expr te)
   | If { cond_exp; then_smt; else_smt = None } ->
       let cond_exp' = type_expr cond_exp te in
@@ -349,7 +411,8 @@ and type_stmt (s : Ast.stmt) (ret : Ctype.t) (swt : Ctype.t option)
       let cond' = type_expr cond te in
       (match Ast.get_type cond' with
       | Ctype.Int | Ctype.Long | Ctype.UInt | Ctype.ULong -> ()
-      | Ctype.Double -> failwith "switch condition must have integer type"
+      | Ctype.Double | Ctype.Pointer _ ->
+          failwith "switch condition must have integer type"
       | Ctype.FunType _ ->
           failwith "internal error: switch condition resolved to function type");
       let switch_type = Some (Ast.get_type cond') in
