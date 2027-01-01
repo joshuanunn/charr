@@ -1,0 +1,445 @@
+(Ast.Program
+   [(Ast.VarDecl
+       { Ast.name = (Ast.Identifier "i");
+         init =
+         (Some { Ast.e = (Ast.Constant (Ctype.ConstInt 128l)); typ = None });
+         var_type = Ctype.Int; storage = None });
+     (Ast.VarDecl
+        { Ast.name = (Ast.Identifier "l");
+          init =
+          (Some { Ast.e = (Ast.Constant (Ctype.ConstLong 128L)); typ = None });
+          var_type = Ctype.Long; storage = None });
+     (Ast.FunDecl
+        { Ast.name = (Ast.Identifier "int_to_pointer"); params = [];
+          body =
+          (Some (Ast.Block
+                   [(Ast.D
+                       (Ast.VarDecl
+                          { Ast.name = (Ast.Identifier "a.0");
+                            init =
+                            (Some { Ast.e =
+                                    Ast.Cast {
+                                      target_type =
+                                      Ctype.Pointer {referenced = Ctype.Int};
+                                      exp =
+                                      { Ast.e =
+                                        (Ast.Var (Ast.Identifier "i"));
+                                        typ = (Some Ctype.Int) }};
+                                    typ =
+                                    (Some Ctype.Pointer {
+                                            referenced = Ctype.Int})
+                                    });
+                            var_type = Ctype.Pointer {referenced = Ctype.Int};
+                            storage = None }));
+                     (Ast.D
+                        (Ast.VarDecl
+                           { Ast.name = (Ast.Identifier "b.1");
+                             init =
+                             (Some { Ast.e =
+                                     Ast.Cast {
+                                       target_type =
+                                       Ctype.Pointer {referenced = Ctype.Int};
+                                       exp =
+                                       { Ast.e =
+                                         (Ast.Var (Ast.Identifier "l"));
+                                         typ = (Some Ctype.Long) }};
+                                     typ =
+                                     (Some Ctype.Pointer {
+                                             referenced = Ctype.Int})
+                                     });
+                             var_type =
+                             Ctype.Pointer {referenced = Ctype.Int};
+                             storage = None }));
+                     (Ast.S
+                        (Ast.Return
+                           { Ast.e =
+                             Ast.Binary {op = Ast.Equal;
+                               left =
+                               { Ast.e = (Ast.Var (Ast.Identifier "a.0"));
+                                 typ =
+                                 (Some Ctype.Pointer {referenced = Ctype.Int})
+                                 };
+                               right =
+                               { Ast.e = (Ast.Var (Ast.Identifier "b.1"));
+                                 typ =
+                                 (Some Ctype.Pointer {referenced = Ctype.Int})
+                                 }};
+                             typ = (Some Ctype.Int) }))
+                     ]));
+          fun_type = Ctype.FunType {params = []; ret = Ctype.Int};
+          storage = None });
+     (Ast.FunDecl
+        { Ast.name = (Ast.Identifier "pointer_to_int"); params = [];
+          body =
+          (Some (Ast.Block
+                   [(Ast.D
+                       (Ast.VarDecl
+                          { Ast.name = (Ast.Identifier "l.2"); init = None;
+                            var_type = Ctype.Long;
+                            storage = (Some Ast.Static) }));
+                     (Ast.D
+                        (Ast.VarDecl
+                           { Ast.name = (Ast.Identifier "ptr.3");
+                             init =
+                             (Some { Ast.e =
+                                     (Ast.AddrOf
+                                        { Ast.e =
+                                          (Ast.Var (Ast.Identifier "l.2"));
+                                          typ = (Some Ctype.Long) });
+                                     typ =
+                                     (Some Ctype.Pointer {
+                                             referenced = Ctype.Long})
+                                     });
+                             var_type =
+                             Ctype.Pointer {referenced = Ctype.Long};
+                             storage = None }));
+                     (Ast.D
+                        (Ast.VarDecl
+                           { Ast.name = (Ast.Identifier "ptr_as_long.4");
+                             init =
+                             (Some { Ast.e =
+                                     Ast.Cast {target_type = Ctype.ULong;
+                                       exp =
+                                       { Ast.e =
+                                         (Ast.Var (Ast.Identifier "ptr.3"));
+                                         typ =
+                                         (Some Ctype.Pointer {
+                                                 referenced = Ctype.Long})
+                                         }};
+                                     typ = (Some Ctype.ULong) });
+                             var_type = Ctype.ULong; storage = None }));
+                     (Ast.S
+                        (Ast.Return
+                           { Ast.e =
+                             Ast.Binary {op = Ast.Equal;
+                               left =
+                               { Ast.e =
+                                 Ast.Binary {op = Ast.Remainder;
+                                   left =
+                                   { Ast.e =
+                                     (Ast.Var
+                                        (Ast.Identifier "ptr_as_long.4"));
+                                     typ = (Some Ctype.ULong) };
+                                   right =
+                                   { Ast.e =
+                                     Ast.Cast {target_type = Ctype.ULong;
+                                       exp =
+                                       { Ast.e =
+                                         (Ast.Constant (Ctype.ConstInt 8l));
+                                         typ = (Some Ctype.Int) }};
+                                     typ = (Some Ctype.ULong) }};
+                                 typ = (Some Ctype.ULong) };
+                               right =
+                               { Ast.e =
+                                 Ast.Cast {target_type = Ctype.ULong;
+                                   exp =
+                                   { Ast.e =
+                                     (Ast.Constant (Ctype.ConstInt 0l));
+                                     typ = (Some Ctype.Int) }};
+                                 typ = (Some Ctype.ULong) }};
+                             typ = (Some Ctype.Int) }))
+                     ]));
+          fun_type = Ctype.FunType {params = []; ret = Ctype.Int};
+          storage = None });
+     (Ast.FunDecl
+        { Ast.name = (Ast.Identifier "cast_long_round_trip"); params = [];
+          body =
+          (Some (Ast.Block
+                   [(Ast.D
+                       (Ast.VarDecl
+                          { Ast.name = (Ast.Identifier "ptr.5");
+                            init =
+                            (Some { Ast.e =
+                                    Ast.Cast {
+                                      target_type =
+                                      Ctype.Pointer {referenced = Ctype.Int};
+                                      exp =
+                                      { Ast.e =
+                                        (Ast.Var (Ast.Identifier "l"));
+                                        typ = (Some Ctype.Long) }};
+                                    typ =
+                                    (Some Ctype.Pointer {
+                                            referenced = Ctype.Int})
+                                    });
+                            var_type = Ctype.Pointer {referenced = Ctype.Int};
+                            storage = None }));
+                     (Ast.D
+                        (Ast.VarDecl
+                           { Ast.name = (Ast.Identifier "l2.6");
+                             init =
+                             (Some { Ast.e =
+                                     Ast.Cast {target_type = Ctype.Long;
+                                       exp =
+                                       { Ast.e =
+                                         (Ast.Var (Ast.Identifier "ptr.5"));
+                                         typ =
+                                         (Some Ctype.Pointer {
+                                                 referenced = Ctype.Int})
+                                         }};
+                                     typ = (Some Ctype.Long) });
+                             var_type = Ctype.Long; storage = None }));
+                     (Ast.S
+                        (Ast.Return
+                           { Ast.e =
+                             Ast.Binary {op = Ast.Equal;
+                               left =
+                               { Ast.e = (Ast.Var (Ast.Identifier "l"));
+                                 typ = (Some Ctype.Long) };
+                               right =
+                               { Ast.e = (Ast.Var (Ast.Identifier "l2.6"));
+                                 typ = (Some Ctype.Long) }};
+                             typ = (Some Ctype.Int) }))
+                     ]));
+          fun_type = Ctype.FunType {params = []; ret = Ctype.Int};
+          storage = None });
+     (Ast.FunDecl
+        { Ast.name = (Ast.Identifier "cast_ulong_round_trip"); params = [];
+          body =
+          (Some (Ast.Block
+                   [(Ast.D
+                       (Ast.VarDecl
+                          { Ast.name = (Ast.Identifier "ptr.7");
+                            init =
+                            (Some { Ast.e =
+                                    (Ast.AddrOf
+                                       { Ast.e =
+                                         (Ast.Var (Ast.Identifier "l"));
+                                         typ = (Some Ctype.Long) });
+                                    typ =
+                                    (Some Ctype.Pointer {
+                                            referenced = Ctype.Long})
+                                    });
+                            var_type =
+                            Ctype.Pointer {referenced = Ctype.Long};
+                            storage = None }));
+                     (Ast.D
+                        (Ast.VarDecl
+                           { Ast.name = (Ast.Identifier "ptr_as_ulong.8");
+                             init =
+                             (Some { Ast.e =
+                                     Ast.Cast {target_type = Ctype.ULong;
+                                       exp =
+                                       { Ast.e =
+                                         (Ast.Var (Ast.Identifier "ptr.7"));
+                                         typ =
+                                         (Some Ctype.Pointer {
+                                                 referenced = Ctype.Long})
+                                         }};
+                                     typ = (Some Ctype.ULong) });
+                             var_type = Ctype.ULong; storage = None }));
+                     (Ast.D
+                        (Ast.VarDecl
+                           { Ast.name = (Ast.Identifier "ptr2.9");
+                             init =
+                             (Some { Ast.e =
+                                     Ast.Cast {
+                                       target_type =
+                                       Ctype.Pointer {referenced = Ctype.Long};
+                                       exp =
+                                       { Ast.e =
+                                         (Ast.Var
+                                            (Ast.Identifier "ptr_as_ulong.8"));
+                                         typ = (Some Ctype.ULong) }};
+                                     typ =
+                                     (Some Ctype.Pointer {
+                                             referenced = Ctype.Long})
+                                     });
+                             var_type =
+                             Ctype.Pointer {referenced = Ctype.Long};
+                             storage = None }));
+                     (Ast.S
+                        (Ast.Return
+                           { Ast.e =
+                             Ast.Binary {op = Ast.Equal;
+                               left =
+                               { Ast.e = (Ast.Var (Ast.Identifier "ptr.7"));
+                                 typ =
+                                 (Some Ctype.Pointer {referenced = Ctype.Long})
+                                 };
+                               right =
+                               { Ast.e = (Ast.Var (Ast.Identifier "ptr2.9"));
+                                 typ =
+                                 (Some Ctype.Pointer {referenced = Ctype.Long})
+                                 }};
+                             typ = (Some Ctype.Int) }))
+                     ]));
+          fun_type = Ctype.FunType {params = []; ret = Ctype.Int};
+          storage = None });
+     (Ast.FunDecl
+        { Ast.name = (Ast.Identifier "cast_int_round_trip"); params = [];
+          body =
+          (Some (Ast.Block
+                   [(Ast.D
+                       (Ast.VarDecl
+                          { Ast.name = (Ast.Identifier "a.10");
+                            init =
+                            (Some { Ast.e =
+                                    Ast.Cast {
+                                      target_type =
+                                      Ctype.Pointer {
+                                        referenced = Ctype.Double};
+                                      exp =
+                                      { Ast.e =
+                                        (Ast.Var (Ast.Identifier "i"));
+                                        typ = (Some Ctype.Int) }};
+                                    typ =
+                                    (Some Ctype.Pointer {
+                                            referenced = Ctype.Double})
+                                    });
+                            var_type =
+                            Ctype.Pointer {referenced = Ctype.Double};
+                            storage = None }));
+                     (Ast.D
+                        (Ast.VarDecl
+                           { Ast.name = (Ast.Identifier "i2.11");
+                             init =
+                             (Some { Ast.e =
+                                     Ast.Cast {target_type = Ctype.Int;
+                                       exp =
+                                       { Ast.e =
+                                         (Ast.Var (Ast.Identifier "a.10"));
+                                         typ =
+                                         (Some Ctype.Pointer {
+                                                 referenced = Ctype.Double})
+                                         }};
+                                     typ = (Some Ctype.Int) });
+                             var_type = Ctype.Int; storage = None }));
+                     (Ast.S
+                        (Ast.Return
+                           { Ast.e =
+                             Ast.Binary {op = Ast.Equal;
+                               left =
+                               { Ast.e = (Ast.Var (Ast.Identifier "i2.11"));
+                                 typ = (Some Ctype.Int) };
+                               right =
+                               { Ast.e = (Ast.Constant (Ctype.ConstInt 128l));
+                                 typ = (Some Ctype.Int) }};
+                             typ = (Some Ctype.Int) }))
+                     ]));
+          fun_type = Ctype.FunType {params = []; ret = Ctype.Int};
+          storage = None });
+     (Ast.FunDecl
+        { Ast.name = (Ast.Identifier "main"); params = [];
+          body =
+          (Some (Ast.Block
+                   [(Ast.S
+                       Ast.If {
+                         cond_exp =
+                         { Ast.e =
+                           Ast.Unary {op = Ast.Not;
+                             exp =
+                             { Ast.e =
+                               Ast.FunctionCall {
+                                 name = (Ast.Identifier "int_to_pointer");
+                                 args = []};
+                               typ = (Some Ctype.Int) }};
+                           typ = (Some Ctype.Int) };
+                         then_smt =
+                         (Ast.Compound
+                            (Ast.Block
+                               [(Ast.S
+                                   (Ast.Return
+                                      { Ast.e =
+                                        (Ast.Constant (Ctype.ConstInt 1l));
+                                        typ = (Some Ctype.Int) }))
+                                 ]));
+                         else_smt = None});
+                     (Ast.S
+                        Ast.If {
+                          cond_exp =
+                          { Ast.e =
+                            Ast.Unary {op = Ast.Not;
+                              exp =
+                              { Ast.e =
+                                Ast.FunctionCall {
+                                  name = (Ast.Identifier "pointer_to_int");
+                                  args = []};
+                                typ = (Some Ctype.Int) }};
+                            typ = (Some Ctype.Int) };
+                          then_smt =
+                          (Ast.Compound
+                             (Ast.Block
+                                [(Ast.S
+                                    (Ast.Return
+                                       { Ast.e =
+                                         (Ast.Constant (Ctype.ConstInt 2l));
+                                         typ = (Some Ctype.Int) }))
+                                  ]));
+                          else_smt = None});
+                     (Ast.S
+                        Ast.If {
+                          cond_exp =
+                          { Ast.e =
+                            Ast.Unary {op = Ast.Not;
+                              exp =
+                              { Ast.e =
+                                Ast.FunctionCall {
+                                  name =
+                                  (Ast.Identifier "cast_long_round_trip");
+                                  args = []};
+                                typ = (Some Ctype.Int) }};
+                            typ = (Some Ctype.Int) };
+                          then_smt =
+                          (Ast.Compound
+                             (Ast.Block
+                                [(Ast.S
+                                    (Ast.Return
+                                       { Ast.e =
+                                         (Ast.Constant (Ctype.ConstInt 3l));
+                                         typ = (Some Ctype.Int) }))
+                                  ]));
+                          else_smt = None});
+                     (Ast.S
+                        Ast.If {
+                          cond_exp =
+                          { Ast.e =
+                            Ast.Unary {op = Ast.Not;
+                              exp =
+                              { Ast.e =
+                                Ast.FunctionCall {
+                                  name =
+                                  (Ast.Identifier "cast_ulong_round_trip");
+                                  args = []};
+                                typ = (Some Ctype.Int) }};
+                            typ = (Some Ctype.Int) };
+                          then_smt =
+                          (Ast.Compound
+                             (Ast.Block
+                                [(Ast.S
+                                    (Ast.Return
+                                       { Ast.e =
+                                         (Ast.Constant (Ctype.ConstInt 4l));
+                                         typ = (Some Ctype.Int) }))
+                                  ]));
+                          else_smt = None});
+                     (Ast.S
+                        Ast.If {
+                          cond_exp =
+                          { Ast.e =
+                            Ast.Unary {op = Ast.Not;
+                              exp =
+                              { Ast.e =
+                                Ast.FunctionCall {
+                                  name =
+                                  (Ast.Identifier "cast_int_round_trip");
+                                  args = []};
+                                typ = (Some Ctype.Int) }};
+                            typ = (Some Ctype.Int) };
+                          then_smt =
+                          (Ast.Compound
+                             (Ast.Block
+                                [(Ast.S
+                                    (Ast.Return
+                                       { Ast.e =
+                                         (Ast.Constant (Ctype.ConstInt 5l));
+                                         typ = (Some Ctype.Int) }))
+                                  ]));
+                          else_smt = None});
+                     (Ast.S
+                        (Ast.Return
+                           { Ast.e = (Ast.Constant (Ctype.ConstInt 0l));
+                             typ = (Some Ctype.Int) }))
+                     ]));
+          fun_type = Ctype.FunType {params = []; ret = Ctype.Int};
+          storage = None })
+     ])

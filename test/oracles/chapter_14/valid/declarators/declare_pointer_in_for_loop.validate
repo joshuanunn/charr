@@ -1,0 +1,118 @@
+(Ast.Program
+   [(Ast.FunDecl
+       { Ast.name = (Ast.Identifier "main"); params = [];
+         body =
+         (Some (Ast.Block
+                  [(Ast.D
+                      (Ast.VarDecl
+                         { Ast.name = (Ast.Identifier "x.0");
+                           init =
+                           (Some { Ast.e =
+                                   (Ast.Constant (Ctype.ConstInt 10l));
+                                   typ = (Some Ctype.Int) });
+                           var_type = Ctype.Int; storage = None }));
+                    (Ast.S
+                       Ast.For {
+                         init =
+                         (Ast.InclDecl
+                            { Ast.name = (Ast.Identifier "i.1");
+                              init =
+                              (Some { Ast.e =
+                                      (Ast.AddrOf
+                                         { Ast.e =
+                                           (Ast.Var (Ast.Identifier "x.0"));
+                                           typ = (Some Ctype.Int) });
+                                      typ =
+                                      (Some Ctype.Pointer {
+                                              referenced = Ctype.Int})
+                                      });
+                              var_type =
+                              Ctype.Pointer {referenced = Ctype.Int};
+                              storage = None });
+                         cond =
+                         (Some { Ast.e =
+                                 Ast.Binary {op = Ast.NotEqual;
+                                   left =
+                                   { Ast.e = (Ast.Var (Ast.Identifier "i.1"));
+                                     typ =
+                                     (Some Ctype.Pointer {
+                                             referenced = Ctype.Int})
+                                     };
+                                   right =
+                                   { Ast.e =
+                                     Ast.Cast {
+                                       target_type =
+                                       Ctype.Pointer {referenced = Ctype.Int};
+                                       exp =
+                                       { Ast.e =
+                                         (Ast.Constant (Ctype.ConstInt 0l));
+                                         typ = (Some Ctype.Int) }};
+                                     typ =
+                                     (Some Ctype.Pointer {
+                                             referenced = Ctype.Int})
+                                     }};
+                                 typ = (Some Ctype.Int) });
+                         post = None;
+                         body =
+                         (Ast.Compound
+                            (Ast.Block
+                               [(Ast.S
+                                   (Ast.Expression
+                                      { Ast.e =
+                                        (Ast.Assignment (
+                                           { Ast.e =
+                                             (Ast.Dereference
+                                                { Ast.e =
+                                                  (Ast.Var
+                                                     (Ast.Identifier "i.1"));
+                                                  typ =
+                                                  (Some Ctype.Pointer {
+                                                          referenced =
+                                                          Ctype.Int})
+                                                  });
+                                             typ = (Some Ctype.Int) },
+                                           { Ast.e =
+                                             (Ast.Constant
+                                                (Ctype.ConstInt 5l));
+                                             typ = (Some Ctype.Int) }
+                                           ));
+                                        typ = (Some Ctype.Int) }));
+                                 (Ast.S
+                                    (Ast.Expression
+                                       { Ast.e =
+                                         (Ast.Assignment (
+                                            { Ast.e =
+                                              (Ast.Var (Ast.Identifier "i.1"));
+                                              typ =
+                                              (Some Ctype.Pointer {
+                                                      referenced = Ctype.Int})
+                                              },
+                                            { Ast.e =
+                                              Ast.Cast {
+                                                target_type =
+                                                Ctype.Pointer {
+                                                  referenced = Ctype.Int};
+                                                exp =
+                                                { Ast.e =
+                                                  (Ast.Constant
+                                                     (Ctype.ConstInt 0l));
+                                                  typ = (Some Ctype.Int) }};
+                                              typ =
+                                              (Some Ctype.Pointer {
+                                                      referenced = Ctype.Int})
+                                              }
+                                            ));
+                                         typ =
+                                         (Some Ctype.Pointer {
+                                                 referenced = Ctype.Int})
+                                         }))
+                                 ]));
+                         id = (Some (Ast.LoopLabel "1"))});
+                    (Ast.S
+                       (Ast.Return
+                          { Ast.e = (Ast.Var (Ast.Identifier "x.0"));
+                            typ = (Some Ctype.Int) }))
+                    ]));
+         fun_type = Ctype.FunType {params = []; ret = Ctype.Int};
+         storage = None })
+     ])

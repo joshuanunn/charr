@@ -1,0 +1,237 @@
+(Ast.Program
+   [(Ast.VarDecl
+       { Ast.name = (Ast.Identifier "ui");
+         init =
+         (Some { Ast.e = (Ast.Constant (Ctype.ConstLong 4294967295L));
+                 typ = None });
+         var_type = Ctype.UInt; storage = None });
+     (Ast.FunDecl
+        { Ast.name = (Ast.Identifier "get_ui_ptr"); params = [];
+          body =
+          (Some (Ast.Block
+                   [(Ast.S
+                       (Ast.Return
+                          { Ast.e =
+                            (Ast.AddrOf
+                               { Ast.e = (Ast.Var (Ast.Identifier "ui"));
+                                 typ = (Some Ctype.UInt) });
+                            typ =
+                            (Some Ctype.Pointer {referenced = Ctype.UInt}) }))
+                     ]));
+          fun_type =
+          Ctype.FunType {params = [];
+            ret = Ctype.Pointer {referenced = Ctype.UInt}};
+          storage = None });
+     (Ast.VarDecl
+        { Ast.name = (Ast.Identifier "shiftcount");
+          init =
+          (Some { Ast.e = (Ast.Constant (Ctype.ConstInt 5l)); typ = None });
+          var_type = Ctype.Int; storage = None });
+     (Ast.FunDecl
+        { Ast.name = (Ast.Identifier "main"); params = [];
+          body =
+          (Some (Ast.Block
+                   [(Ast.S
+                       Ast.If {
+                         cond_exp =
+                         { Ast.e =
+                           Ast.Binary {op = Ast.NotEqual;
+                             left =
+                             { Ast.e =
+                               Ast.Cast {target_type = Ctype.Long;
+                                 exp =
+                                 { Ast.e =
+                                   Ast.Binary {op = Ast.BwLeftShift;
+                                     left =
+                                     { Ast.e =
+                                       (Ast.Dereference
+                                          { Ast.e =
+                                            Ast.FunctionCall {
+                                              name =
+                                              (Ast.Identifier "get_ui_ptr");
+                                              args = []};
+                                            typ =
+                                            (Some Ctype.Pointer {
+                                                    referenced = Ctype.UInt})
+                                            });
+                                       typ = (Some Ctype.UInt) };
+                                     right =
+                                     { Ast.e =
+                                       (Ast.Constant (Ctype.ConstLong 2L));
+                                       typ = (Some Ctype.Long) }};
+                                   typ = (Some Ctype.UInt) }};
+                               typ = (Some Ctype.Long) };
+                             right =
+                             { Ast.e =
+                               (Ast.Constant (Ctype.ConstLong 4294967292L));
+                               typ = (Some Ctype.Long) }};
+                           typ = (Some Ctype.Int) };
+                         then_smt =
+                         (Ast.Compound
+                            (Ast.Block
+                               [(Ast.S
+                                   (Ast.Return
+                                      { Ast.e =
+                                        (Ast.Constant (Ctype.ConstInt 1l));
+                                        typ = (Some Ctype.Int) }))
+                                 ]));
+                         else_smt = None});
+                     (Ast.S
+                        Ast.If {
+                          cond_exp =
+                          { Ast.e =
+                            Ast.Binary {op = Ast.NotEqual;
+                              left =
+                              { Ast.e =
+                                Ast.Binary {op = Ast.BwRightShift;
+                                  left =
+                                  { Ast.e =
+                                    (Ast.Dereference
+                                       { Ast.e =
+                                         Ast.FunctionCall {
+                                           name =
+                                           (Ast.Identifier "get_ui_ptr");
+                                           args = []};
+                                         typ =
+                                         (Some Ctype.Pointer {
+                                                 referenced = Ctype.UInt})
+                                         });
+                                    typ = (Some Ctype.UInt) };
+                                  right =
+                                  { Ast.e =
+                                    (Ast.Constant (Ctype.ConstInt 2l));
+                                    typ = (Some Ctype.Int) }};
+                                typ = (Some Ctype.UInt) };
+                              right =
+                              { Ast.e =
+                                Ast.Cast {target_type = Ctype.UInt;
+                                  exp =
+                                  { Ast.e =
+                                    (Ast.Constant
+                                       (Ctype.ConstInt 1073741823l));
+                                    typ = (Some Ctype.Int) }};
+                                typ = (Some Ctype.UInt) }};
+                            typ = (Some Ctype.Int) };
+                          then_smt =
+                          (Ast.Compound
+                             (Ast.Block
+                                [(Ast.S
+                                    (Ast.Return
+                                       { Ast.e =
+                                         (Ast.Constant (Ctype.ConstInt 2l));
+                                         typ = (Some Ctype.Int) }))
+                                  ]));
+                          else_smt = None});
+                     (Ast.D
+                        (Ast.VarDecl
+                           { Ast.name = (Ast.Identifier "shiftcount_ptr.0");
+                             init =
+                             (Some { Ast.e =
+                                     (Ast.AddrOf
+                                        { Ast.e =
+                                          (Ast.Var
+                                             (Ast.Identifier "shiftcount"));
+                                          typ = (Some Ctype.Int) });
+                                     typ =
+                                     (Some Ctype.Pointer {
+                                             referenced = Ctype.Int})
+                                     });
+                             var_type =
+                             Ctype.Pointer {referenced = Ctype.Int};
+                             storage = None }));
+                     (Ast.S
+                        Ast.If {
+                          cond_exp =
+                          { Ast.e =
+                            Ast.Binary {op = Ast.NotEqual;
+                              left =
+                              { Ast.e =
+                                Ast.Binary {op = Ast.BwRightShift;
+                                  left =
+                                  { Ast.e =
+                                    (Ast.Constant (Ctype.ConstUInt 1000000l));
+                                    typ = (Some Ctype.UInt) };
+                                  right =
+                                  { Ast.e =
+                                    (Ast.Dereference
+                                       { Ast.e =
+                                         (Ast.Var
+                                            (Ast.Identifier
+                                               "shiftcount_ptr.0"));
+                                         typ =
+                                         (Some Ctype.Pointer {
+                                                 referenced = Ctype.Int})
+                                         });
+                                    typ = (Some Ctype.Int) }};
+                                typ = (Some Ctype.UInt) };
+                              right =
+                              { Ast.e =
+                                Ast.Cast {target_type = Ctype.UInt;
+                                  exp =
+                                  { Ast.e =
+                                    (Ast.Constant (Ctype.ConstInt 31250l));
+                                    typ = (Some Ctype.Int) }};
+                                typ = (Some Ctype.UInt) }};
+                            typ = (Some Ctype.Int) };
+                          then_smt =
+                          (Ast.Compound
+                             (Ast.Block
+                                [(Ast.S
+                                    (Ast.Return
+                                       { Ast.e =
+                                         (Ast.Constant (Ctype.ConstInt 3l));
+                                         typ = (Some Ctype.Int) }))
+                                  ]));
+                          else_smt = None});
+                     (Ast.S
+                        Ast.If {
+                          cond_exp =
+                          { Ast.e =
+                            Ast.Binary {op = Ast.NotEqual;
+                              left =
+                              { Ast.e =
+                                Ast.Binary {op = Ast.BwLeftShift;
+                                  left =
+                                  { Ast.e =
+                                    (Ast.Constant (Ctype.ConstUInt 1000000l));
+                                    typ = (Some Ctype.UInt) };
+                                  right =
+                                  { Ast.e =
+                                    (Ast.Dereference
+                                       { Ast.e =
+                                         (Ast.Var
+                                            (Ast.Identifier
+                                               "shiftcount_ptr.0"));
+                                         typ =
+                                         (Some Ctype.Pointer {
+                                                 referenced = Ctype.Int})
+                                         });
+                                    typ = (Some Ctype.Int) }};
+                                typ = (Some Ctype.UInt) };
+                              right =
+                              { Ast.e =
+                                Ast.Cast {target_type = Ctype.UInt;
+                                  exp =
+                                  { Ast.e =
+                                    (Ast.Constant (Ctype.ConstInt 32000000l));
+                                    typ = (Some Ctype.Int) }};
+                                typ = (Some Ctype.UInt) }};
+                            typ = (Some Ctype.Int) };
+                          then_smt =
+                          (Ast.Compound
+                             (Ast.Block
+                                [(Ast.S
+                                    (Ast.Return
+                                       { Ast.e =
+                                         (Ast.Constant (Ctype.ConstInt 4l));
+                                         typ = (Some Ctype.Int) }))
+                                  ]));
+                          else_smt = None});
+                     (Ast.S
+                        (Ast.Return
+                           { Ast.e = (Ast.Constant (Ctype.ConstInt 0l));
+                             typ = (Some Ctype.Int) }))
+                     ]));
+          fun_type = Ctype.FunType {params = []; ret = Ctype.Int};
+          storage = None })
+     ])

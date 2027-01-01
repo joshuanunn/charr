@@ -1,0 +1,40 @@
+(Ast.Program
+   [(Ast.FunDecl
+       { Ast.name = (Ast.Identifier "main"); params = [];
+         body =
+         (Some (Ast.Block
+                  [(Ast.D
+                      (Ast.VarDecl
+                         { Ast.name = (Ast.Identifier "x.0");
+                           init =
+                           (Some { Ast.e = (Ast.Constant (Ctype.ConstInt 3l));
+                                   typ = (Some Ctype.Int) });
+                           var_type = Ctype.Int; storage = None }));
+                    (Ast.D
+                       (Ast.VarDecl
+                          { Ast.name = (Ast.Identifier "ptr.1");
+                            init =
+                            (Some { Ast.e =
+                                    (Ast.AddrOf
+                                       { Ast.e =
+                                         (Ast.Var (Ast.Identifier "x.0"));
+                                         typ = (Some Ctype.Int) });
+                                    typ =
+                                    (Some Ctype.Pointer {
+                                            referenced = Ctype.Int})
+                                    });
+                            var_type = Ctype.Pointer {referenced = Ctype.Int};
+                            storage = None }));
+                    (Ast.S
+                       (Ast.Return
+                          { Ast.e =
+                            (Ast.Dereference
+                               { Ast.e = (Ast.Var (Ast.Identifier "ptr.1"));
+                                 typ =
+                                 (Some Ctype.Pointer {referenced = Ctype.Int})
+                                 });
+                            typ = (Some Ctype.Int) }))
+                    ]));
+         fun_type = Ctype.FunType {params = []; ret = Ctype.Int};
+         storage = None })
+     ])
